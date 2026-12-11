@@ -60,3 +60,13 @@ Sources du projet ArUco_Docking et comparaison avec `ennaji1/ghaweslni`, commit 
 | ![Arrivée neuronale](medias/N3_arrivee.jpg) | ![Arrivée IA PnP](medias/P1_arrivee.jpg) |
 
 Pour récupérer le dossier : `git clone https://github.com/ennaji1/retour.git`.
+
+
+## Correspondance caméra réelle – Gazebo (26 photos)
+
+Le dossier [Conformite_Camera_20261211](Conformite_Camera_20261211/README.md) explique la méthode complète avec deux schémas, les graphes des 104 coins et six comparaisons d’images. Résultat sur les 26 photos : **0,925 px RMS**, maximum **1,659 px**. Les poses sont estimées par PnP avec la même calibration que celle du rendu.
+
+- [Lire l’étude PDF (7 pages)](Conformite_Camera_20261211/etude_camera.pdf)
+- [Voir le déroulement de la méthode](Conformite_Camera_20261211/figures/01_deroulement_methode.png)
+- [Voir les comparaisons d’images](Conformite_Camera_20261211/figures/07_comparaisons_images.jpg)
+

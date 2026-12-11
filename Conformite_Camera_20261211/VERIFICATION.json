@@ -1,0 +1,13 @@
+{
+  "session": "pnp_arbitraire_20261211T192840Z_73b896",
+  "photos": 26,
+  "coins": 104,
+  "figures": 7,
+  "schemas_methode": 2,
+  "pdf_pages": 7,
+  "calcul_rms_verifie": true,
+  "aucun_cas_exclu": true,
+  "table_erreurs_lignes": 104,
+  "scripts_python_et_bash_verifies": true,
+  "graphiques_regeneres_depuis_donnees_compactes": true
+}

@@ -1,0 +1,152 @@
+
+Cette étude reproduit \textbf{26 photographies réelles} dans Gazebo Classic. Pour chaque photographie, la pose complète de la caméra est estimée à partir du marqueur ArUco, puis une caméra virtuelle est placée à cette pose. Les quatre coins détectés dans le rendu sont comparés aux quatre coins réels rectifiés.
+
+\subsection*{Résultats}
+
+\begin{center}\small\begin{tabularx}{\linewidth}{Xr}\toprule
+Grandeur & Valeur\\\midrule
+Photos analysées, poses PnP valides et rendus comparés & 26 / 26\\
+Correspondances de coins & 104\\
+RMS global des distances entre coins & \textbf{0,925 px}\\
+Distance médiane & 0,795 px\\
+Percentile 95 des distances & 1,499 px\\
+Plus grande distance entre deux coins correspondants & \textbf{1,659 px}\\
+Coins sous 1 pixel & 70 / 104\\
+Coins sous 2 pixels & 104 / 104\\
+\bottomrule\end{tabularx}\end{center}
+
+Ces valeurs sont calculées sur les \textbf{26 photos}, sans retrait d'un cas défavorable. Les six paires d'images de la planche illustrent des distances, des côtés et des résidus différents ; elles ne définissent pas le sous-ensemble utilisé pour calculer les résultats.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.88\linewidth]{figures/01_deroulement_methode.pdf}\caption{Déroulement de la méthode}\end{figure}
+
+\subsection*{1. Acquisition des observations réelles}
+
+La caméra est installée sur un support. L'utilisateur prend plusieurs photographies à des positions et orientations libres, avec le marqueur entièrement visible. Aucun déplacement du robot n'est commandé. Le repère est \textbf{ArUco ID 23, DICT\_4X4\_100}, avec un carré noir de \textbf{10 cm} de côté.
+
+Les images et la calibration sont utilisées à \textbf{1920 $\times$ 1080 pixels}. Un appui sur Espace enregistre une image brute ; Q termine la capture et lance les calculs. Les mesures au mètre de la campagne précédente ne sont pas utilisées ici. L'inclinaison fixe précédemment estimée n'est pas imposée non plus : chaque photo possède sa propre rotation PnP.
+
+Les intrinsèques proviennent de la calibration de Zhang du 9 décembre 2026. La matrice utilisée est :
+
+\begin{verbatim}
+K = [1409.272436     0          993.852394
+        0        1412.091283   525.036944
+        0           0            1      ]
+\end{verbatim}
+
+Les coefficients de distorsion sont conservés dans \texttt{donnees/calibration.yaml}. Les coordonnées sont comparées dans le repère pixel associé à ce K, avant toute réduction d'image destinée à la présentation.
+
+\subsection*{2. Détection des quatre coins et estimation PnP}
+
+Le détecteur fournit les quatre coins ordonnés du carré. Ils sont associés aux quatre points métriques du marqueur, dans un repère centré sur le carré : X vers la droite, Y vers le haut et Z sortant de la face imprimée.
+
+Pour un côté a = 0,10 m, les points sont :
+
+\begin{verbatim}
+P0 = (-a/2, +a/2, 0)       P1 = (+a/2, +a/2, 0)
+P3 = (-a/2, -a/2, 0)       P2 = (+a/2, -a/2, 0)
+\end{verbatim}
+
+PnP recherche une rotation R et une translation t reliant les points du marqueur au repère optique :
+
+\begin{verbatim}
+P_optique = R P_marqueur + t
+\end{verbatim}
+
+La projection de ces points, avec K et la distorsion, doit approcher les pixels détectés. Le solveur examine les solutions planes IPPE\_SQUARE et une solution itérative ; un raffinement local réduit la reprojection. Les profondeurs doivent être positives et la caméra devant la face imprimée. La solution retenue minimise le résidu parmi les candidats admissibles. Les ambiguïtés d'une pose plane ne disparaissent pas parce que ce résidu est petit.
+
+\subsection*{3. Passage de la pose PnP à Gazebo}
+
+La translation t n'est pas directement la position de la caméra dans le repère du marqueur. Celle-ci est obtenue par inversion de la transformation :
+
+\begin{verbatim}
+C_marqueur = -R^T t
+\end{verbatim}
+
+\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{figures/02_pose_camera.pdf}\caption{Passage de la pose PnP à Gazebo}\end{figure}
+
+Le repère optique utilise les axes droite, bas, avant. La caméra Gazebo utilise avant, gauche, haut. La matrice A convertit un vecteur caméra Gazebo en vecteur optique :
+
+\begin{verbatim}
+A = [[0, -1, 0], [0, 0, -1], [1, 0, 0]]
+R_camera_Gazebo_dans_marqueur = R^T A
+\end{verbatim}
+
+La position C et le quaternion de cette rotation sont transmis au service de placement de Gazebo. Le monde contient un marqueur fixe et une caméra libre. Il ne contient pas de châssis à compenser : aucun décalage essieu–caméra n'intervient dans ce test.
+
+La caméra virtuelle rend une nouvelle image après chaque placement. Plusieurs images nouvelles sont attendues avant la sauvegarde pour ne pas comparer la photographie précédente à la pose suivante. Les coins simulés proviennent d'une nouvelle détection dans le \textbf{rendu Gazebo}, et non simplement de la projection analytique des points 3D.
+
+\subsection*{4. Comparer les deux images dans le même repère pixel}
+
+La photographie réelle contient la distorsion de l'objectif, alors que ce monde Gazebo emploie un rendu pinhole. Les coins réels sont donc rectifiés par \texttt{undistortPoints(K, distorsion, P=K)}.
+
+Les intrinsèques natives publiées par Gazebo sont lues dans \texttt{camera\_info}. Si elles diffèrent des valeurs demandées, les coins simulés sont convertis de K\_native vers K. Les pixels comparés ont ainsi la même signification. Les images destinées à la planche sont rectifiées de la même manière.
+
+Cette distinction évite de mélanger une erreur de rendu, un changement d'intrinsèques et la distorsion réelle. Le contrôle « rendu / projection idéale » est enregistré séparément du contrôle « réel rectifié / rendu ».
+
+\subsection*{5. Lecture des erreurs}
+
+Pour la photo j et le coin i, on définit :
+
+\begin{verbatim}
+Deltau = u_Gazebo - u_réel_rectifié
+Deltav = v_Gazebo - v_réel_rectifié
+e(j,i) = sqrt(Deltau^2 + Deltav^2)
+RMS_global = sqrt( somme e(j,i)^2 / 104 )
+\end{verbatim}
+
+Le RMS global porte sur des distances \textbf{euclidiennes de coins}, exprimées en pixels. Il ne s'agit ni d'une erreur métrique en centimètres, ni d'un taux de réussite de docking. Le maximum de 1,659 px est le maximum des 104 distances entre coins correspondants.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{figures/03_erreurs_par_photo.pdf}\caption{Erreurs par photo}\end{figure}
+
+Le premier panneau présente le RMS de chaque photo et son coin le plus éloigné. Le second sépare deux résidus : l'ajustement PnP sur l'image réelle et l'écart entre le rendu et la projection idéale de sa pose. Ces mesures ne doivent pas être confondues avec le RMS global réel–Gazebo.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{figures/04_distribution_erreurs.pdf}\caption{Distribution des erreurs}\end{figure}
+
+La moitié des coins présente un écart inférieur à 0,795 px ; 95 \% des écarts sont inférieurs à 1,499 px. Les 104 correspondances restent sous 2 px.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{figures/05_correspondance_pixels.pdf}\caption{Correspondances et résidus signés}\end{figure}
+
+Les coordonnées horizontales et verticales suivent la diagonale réel = Gazebo. Le nuage des résidus signés permet de rechercher un décalage systématique, qui serait moins visible dans une seule valeur RMS.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{figures/06_positions_observees.pdf}\caption{Positions et distances observées}\end{figure}
+
+Les distances normales estimées par PnP s'étendent approximativement de \textbf{0,263 à 1,144 m}. Elles décrivent la couverture reconstruite de cette campagne, pas des distances indépendamment mesurées.
+
+\subsection*{6. Exemples d'images}
+
+\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{figures/07_comparaisons_images.jpg}\caption{Six reproductions de photographies}\end{figure}
+
+Chaque paire montre la même région dans l'image réelle rectifiée et le rendu Gazebo. Les contours sont ceux détectés dans chaque image. L'éclairage et les couleurs ne sont pas reproduits à l'identique : l'évaluation porte sur la géométrie des coins. Le recadrage et la réduction servent uniquement à rendre les coins lisibles ; les erreurs numériques restent calculées à la résolution d'origine.
+
+\subsection*{Conclusion de l'essai}
+
+Le rendu Gazebo reproduit les coins des 26 photographies avec un écart global de \textbf{0,925 pixel RMS}. La chaîne détection $\rightarrow$ PnP $\rightarrow$ conversion des repères $\rightarrow$ placement $\rightarrow$ rendu $\rightarrow$ rectification est donc cohérente sur ces observations.
+
+La pose PnP est calculée avec la même matrice K que celle utilisée pour reconstruire la scène. Le résultat évalue cette cohérence conditionnée par K ; il ne fournit pas une validation métrique indépendante des positions, ni une performance de navigation. Les résultats de la précédente campagne au mètre restent distincts.
+
+\subsection*{Contenu du dossier}
+
+\begin{itemize}
+\item \texttt{figures/} : six figures en PNG/PDF et une planche d'images.
+\item \texttt{donnees/} : les 104 écarts, les résultats par photo, les poses compactes, les coins simulés et la calibration.
+\item \texttt{code/} : les scripts utiles à la capture, au calcul PnP, au rendu et à la comparaison ; régénération des figures numériques incluse.
+\item \texttt{etude\_camera.tex} et \texttt{main.tex} : texte et figures compilables en PDF avec pdfLaTeX.
+\end{itemize}
+
+Les 26 photographies originales, les rendus bruts et les longues listes de candidats PnP restent dans la session locale \texttt{pnp\_arbitraire\_20261211T192840Z\_73b896}. Le dossier publié conserve les données numériques complètes et des exemples visuels, sans dupliquer toute la collecte.
+
+\subsection*{Réutiliser le programme}
+
+Dans un environnement équipé de Gazebo Classic et ROS 2 Humble (ou avec le conteneur \texttt{ewslni\_gpu} utilisé dans le projet) :
+
+\begin{verbatim}
+bash code/lancer_photos_pnp.sh
+\end{verbatim}
+
+Espace enregistre une photo, Q lance l'analyse et les rendus. \texttt{PYTHON\_CAMERA} permet de choisir le Python contenant OpenCV ArUco, NumPy, SciPy, PyYAML et Matplotlib. Dans ce dossier autonome, la calibration fournie est utilisée par défaut. La nouvelle capture s'enregistre dans \texttt{captures/} et ne remplace pas les résultats des 26 photos.
+
+\begin{verbatim}
+python code/regenerer_graphiques.py
+\end{verbatim}
+
+Cette seconde commande régénère les figures numériques et les schémas à partir des fichiers compacts fournis. La planche de six comparaisons est livrée comme image ; sa régénération demande les photographies originales et les rendus de la session locale.

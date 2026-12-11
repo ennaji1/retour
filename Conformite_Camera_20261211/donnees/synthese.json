@@ -1,0 +1,302 @@
+{
+  "photos_soumises": 26,
+  "poses_pnp_valides": 26,
+  "photos_rendues": 26,
+  "photos_comparees": 26,
+  "rms_global_rectifie_px": 0.9245351844036118,
+  "erreur_max_rectifie_px": 1.6585648391702232,
+  "par_photo": [
+    {
+      "image": "photo_001.png",
+      "rms_gazebo_rectifie_px": 0.6922047257605976,
+      "max_gazebo_rectifie_px": 0.8322891318935456,
+      "rms_pnp_brut_px": 0.228263424408593,
+      "camera_position_marker_m": [
+        0.14302737924901215,
+        -0.004860128469427648,
+        0.3140138095502639
+      ]
+    },
+    {
+      "image": "photo_002.png",
+      "rms_gazebo_rectifie_px": 0.6330117490892524,
+      "max_gazebo_rectifie_px": 0.9911812700197968,
+      "rms_pnp_brut_px": 0.18520807013324966,
+      "camera_position_marker_m": [
+        0.16681534786523514,
+        0.2310726850245896,
+        0.5704316999220143
+      ]
+    },
+    {
+      "image": "photo_003.png",
+      "rms_gazebo_rectifie_px": 0.8526909708736048,
+      "max_gazebo_rectifie_px": 1.1901409830989997,
+      "rms_pnp_brut_px": 0.29200134195133076,
+      "camera_position_marker_m": [
+        -0.04639315543843162,
+        0.4107609224767137,
+        0.651732330520745
+      ]
+    },
+    {
+      "image": "photo_004.png",
+      "rms_gazebo_rectifie_px": 0.6594873269067539,
+      "max_gazebo_rectifie_px": 0.8566858214668512,
+      "rms_pnp_brut_px": 0.15250836714791527,
+      "camera_position_marker_m": [
+        0.6646517962294605,
+        -0.019662900368701608,
+        0.5125487803481186
+      ]
+    },
+    {
+      "image": "photo_005.png",
+      "rms_gazebo_rectifie_px": 0.7359386206597555,
+      "max_gazebo_rectifie_px": 0.8090399941775027,
+      "rms_pnp_brut_px": 0.11320903944302319,
+      "camera_position_marker_m": [
+        -0.3286590235332579,
+        0.006870564317959182,
+        0.8701319034231837
+      ]
+    },
+    {
+      "image": "photo_006.png",
+      "rms_gazebo_rectifie_px": 0.6543669258522553,
+      "max_gazebo_rectifie_px": 0.7431708587524605,
+      "rms_pnp_brut_px": 0.17986861944912438,
+      "camera_position_marker_m": [
+        -0.19543171698436757,
+        -0.008343470536777392,
+        0.8358052625426152
+      ]
+    },
+    {
+      "image": "photo_007.png",
+      "rms_gazebo_rectifie_px": 0.6294818988070108,
+      "max_gazebo_rectifie_px": 0.7489825101079435,
+      "rms_pnp_brut_px": 0.1108633110065695,
+      "camera_position_marker_m": [
+        -0.20669258942253937,
+        -0.013201969289703186,
+        1.0411015035004618
+      ]
+    },
+    {
+      "image": "photo_008.png",
+      "rms_gazebo_rectifie_px": 1.0070096623372768,
+      "max_gazebo_rectifie_px": 1.4362091042406917,
+      "rms_pnp_brut_px": 0.11651855943969519,
+      "camera_position_marker_m": [
+        -0.362684561185843,
+        0.006148504423318477,
+        0.5932923843572121
+      ]
+    },
+    {
+      "image": "photo_009.png",
+      "rms_gazebo_rectifie_px": 0.9437458567341833,
+      "max_gazebo_rectifie_px": 1.1621645480870477,
+      "rms_pnp_brut_px": 0.5907673298910598,
+      "camera_position_marker_m": [
+        0.006676902285339001,
+        -0.002377992020083,
+        0.5652950076933996
+      ]
+    },
+    {
+      "image": "photo_010.png",
+      "rms_gazebo_rectifie_px": 0.6152521768012607,
+      "max_gazebo_rectifie_px": 0.6559189000046425,
+      "rms_pnp_brut_px": 0.1702317488067615,
+      "camera_position_marker_m": [
+        -0.21540025364285426,
+        -0.019610625807982313,
+        1.1444108582863164
+      ]
+    },
+    {
+      "image": "photo_011.png",
+      "rms_gazebo_rectifie_px": 0.5667908857103493,
+      "max_gazebo_rectifie_px": 0.6734144184654052,
+      "rms_pnp_brut_px": 0.3084771699589593,
+      "camera_position_marker_m": [
+        0.15693416400038857,
+        0.08162888263758156,
+        0.425554221748218
+      ]
+    },
+    {
+      "image": "photo_012.png",
+      "rms_gazebo_rectifie_px": 1.227766162768355,
+      "max_gazebo_rectifie_px": 1.484133504988207,
+      "rms_pnp_brut_px": 0.6830590837973556,
+      "camera_position_marker_m": [
+        0.03703695478729123,
+        0.04276835238589534,
+        0.26294721421067363
+      ]
+    },
+    {
+      "image": "photo_013.png",
+      "rms_gazebo_rectifie_px": 0.9953761440777715,
+      "max_gazebo_rectifie_px": 1.4188175181987572,
+      "rms_pnp_brut_px": 0.36548244509072736,
+      "camera_position_marker_m": [
+        -0.072819140613999,
+        0.2670351851915931,
+        0.5132607794627422
+      ]
+    },
+    {
+      "image": "photo_014.png",
+      "rms_gazebo_rectifie_px": 1.106050274158158,
+      "max_gazebo_rectifie_px": 1.5689671497458384,
+      "rms_pnp_brut_px": 0.26937503710324584,
+      "camera_position_marker_m": [
+        -0.1330394123141954,
+        0.27698505770833276,
+        0.524401464828204
+      ]
+    },
+    {
+      "image": "photo_015.png",
+      "rms_gazebo_rectifie_px": 1.0713267380423004,
+      "max_gazebo_rectifie_px": 1.613218150152607,
+      "rms_pnp_brut_px": 0.26453845392914455,
+      "camera_position_marker_m": [
+        -0.06494036774105241,
+        0.4399203304719601,
+        0.5658594185699486
+      ]
+    },
+    {
+      "image": "photo_016.png",
+      "rms_gazebo_rectifie_px": 0.9694717589199631,
+      "max_gazebo_rectifie_px": 1.4876187702528363,
+      "rms_pnp_brut_px": 0.33025382053093333,
+      "camera_position_marker_m": [
+        0.21980021322827936,
+        0.2226937775495127,
+        0.534912094943492
+      ]
+    },
+    {
+      "image": "photo_017.png",
+      "rms_gazebo_rectifie_px": 0.8989392683713875,
+      "max_gazebo_rectifie_px": 1.5288389724384066,
+      "rms_pnp_brut_px": 0.4473265296176705,
+      "camera_position_marker_m": [
+        0.23961022375643604,
+        0.0751386915345595,
+        0.3647390961061213
+      ]
+    },
+    {
+      "image": "photo_018.png",
+      "rms_gazebo_rectifie_px": 1.0541812700041102,
+      "max_gazebo_rectifie_px": 1.3960068757836521,
+      "rms_pnp_brut_px": 0.8413454147615149,
+      "camera_position_marker_m": [
+        0.08327836521255756,
+        0.06295662586087775,
+        0.3621595891079574
+      ]
+    },
+    {
+      "image": "photo_019.png",
+      "rms_gazebo_rectifie_px": 1.1576810265773743,
+      "max_gazebo_rectifie_px": 1.475724583219698,
+      "rms_pnp_brut_px": 0.3321659479171124,
+      "camera_position_marker_m": [
+        -0.04557333732073223,
+        0.2733313530379062,
+        0.5596960573674561
+      ]
+    },
+    {
+      "image": "photo_020.png",
+      "rms_gazebo_rectifie_px": 1.1116220244671184,
+      "max_gazebo_rectifie_px": 1.6585648391702232,
+      "rms_pnp_brut_px": 0.33477597326068476,
+      "camera_position_marker_m": [
+        -0.06581033649692923,
+        0.2605997951931747,
+        0.5924425594276632
+      ]
+    },
+    {
+      "image": "photo_021.png",
+      "rms_gazebo_rectifie_px": 1.1174855682252076,
+      "max_gazebo_rectifie_px": 1.5009587612300108,
+      "rms_pnp_brut_px": 0.2466635726109595,
+      "camera_position_marker_m": [
+        -0.00032954411358127045,
+        0.2715269289347553,
+        0.5852227919172303
+      ]
+    },
+    {
+      "image": "photo_022.png",
+      "rms_gazebo_rectifie_px": 1.0945934863412121,
+      "max_gazebo_rectifie_px": 1.5584389343553842,
+      "rms_pnp_brut_px": 0.3767585297554639,
+      "camera_position_marker_m": [
+        -0.08988686452234364,
+        0.25855793409329647,
+        0.8110935009066876
+      ]
+    },
+    {
+      "image": "photo_023.png",
+      "rms_gazebo_rectifie_px": 0.9609993420632243,
+      "max_gazebo_rectifie_px": 1.3298302176054513,
+      "rms_pnp_brut_px": 0.3819152213985975,
+      "camera_position_marker_m": [
+        -0.08211194099546121,
+        0.27299845452664073,
+        0.8104784435546578
+      ]
+    },
+    {
+      "image": "photo_024.png",
+      "rms_gazebo_rectifie_px": 0.7723469536400115,
+      "max_gazebo_rectifie_px": 1.1194971572591548,
+      "rms_pnp_brut_px": 0.21056356257887143,
+      "camera_position_marker_m": [
+        -0.04300961198905688,
+        0.2943549570615166,
+        0.7902014453725341
+      ]
+    },
+    {
+      "image": "photo_025.png",
+      "rms_gazebo_rectifie_px": 0.9433101335782961,
+      "max_gazebo_rectifie_px": 1.319675802087463,
+      "rms_pnp_brut_px": 0.2535718382865837,
+      "camera_position_marker_m": [
+        0.10888394742509777,
+        0.31763331621114327,
+        0.6867664239771045
+      ]
+    },
+    {
+      "image": "photo_026.png",
+      "rms_gazebo_rectifie_px": 1.0248082101604363,
+      "max_gazebo_rectifie_px": 1.3275160690655483,
+      "rms_pnp_brut_px": 0.3291953926969892,
+      "camera_position_marker_m": [
+        0.14154812788797944,
+        0.2927715268173719,
+        0.6552908784535343
+      ]
+    }
+  ],
+  "interpretation": "Test de coherence conditionne par K : les poses PnP sont estimees avec ce meme K. Une validation independante demande des poses physiques mesurees.",
+  "gazebo_distorsion": "Rendu pinhole, meme K ; comparaison principale aux coins reels rectifies. Image redistordue generee separement avec OpenCV.",
+  "photos_non_comparees": [],
+  "source_images": "Photos reelles arbitraires ; pose complete estimee par PnP pour chaque photo",
+  "projection_rendu_max_px": 1.586911292074591,
+  "reproduction_projection_sous_5px": true
+}

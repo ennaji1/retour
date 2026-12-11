@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+captures/
+.venv/
+*.aux
+*.log
+*.out
+code/derniere_session_pnp.txt

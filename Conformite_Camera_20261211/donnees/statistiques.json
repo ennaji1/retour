@@ -1,0 +1,17 @@
+{
+  "photos": 26,
+  "coins": 104,
+  "rms_euclidien_px": 0.9245351844036118,
+  "erreur_mediane_px": 0.7947958991516734,
+  "percentile_95_px": 1.4989577625834345,
+  "erreur_max_px": 1.6585648391702232,
+  "coins_sous_1px": 70,
+  "coins_sous_2px": 104,
+  "biais_u_px": -0.42310984726423856,
+  "biais_v_px": -0.365257814659894,
+  "rms_reprojection_pnp_mediane_px": 0.2806881895272883,
+  "ecart_rendu_projection_max_px": 1.586911292074591,
+  "distance_normale_pnp_min_m": 0.26294721421067363,
+  "distance_normale_pnp_max_m": 1.1444108582863164,
+  "precision_metrique": "Non mesuree dans cette campagne : les poses proviennent du meme K et des memes pixels."
+}
