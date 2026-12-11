@@ -1,0 +1,5 @@
+Compilation Overleaf : main.tex, pdfLaTeX. Aucun chapitre introductif ni couverture.
+Dans le rapport collectif : copier le contenu de chapitre_retour_station.tex à la place du chapitre Retour station. Reprendre les packages/macros utiles du préambule, sans documentclass ni réglage des fontes si le rapport les possède déjà. La numérotation et les fontes héritent alors du rapport collectif.
+Palette des schémas : titres #13522E, sous-titres #1F774A, gris #212B33, extraits du PDF de définition. Aperçu : corps Times 12 points, titre 22 points, sections 16 points et sous-sections 13,33 points, légendes small.
+La sous-section Test de calibrage est volontairement vide ; ses commentaires LaTeX indiquent où insérer les mesures ultérieures.
+Les départs de démonstration sont sélectionnés après les essais ; les campagnes complètes restent archivées.

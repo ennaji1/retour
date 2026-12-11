@@ -1,0 +1,9 @@
+{
+  "solution": "distance",
+  "modele": "modeles/distance_angle/modele.npz",
+  "sha256": "6dfd8e993b0d9505e737216791ca4047e5a4f98bdbd054ac7f20b0c91c74b3e1",
+  "world_sha256": "47fdcd767e57c52e88be1019bb9fbf9a233e335380ca226da31bef6bc27bc43e",
+  "source": "Nouvelles simulations Gazebo du 11 décembre ; images détectées, joints mesurés ; aucun accès matériel",
+  "pnp": "IPPE sur coins rectifies, puis ajustement plan",
+  "criteres": "RMS coordonnées <8px quatre images et vitesses faibles pour réseau ; critères Sequence pour distance"
+}

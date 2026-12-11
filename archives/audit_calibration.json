@@ -1,0 +1,372 @@
+{
+  "source": "Calibration_Zhang_7x8_20261209/resultats/calibration_20261209T125928_305424Z/calibration.json",
+  "rms_global_archive": 0.278313501142115,
+  "rms_global_recalcule": 0.2783140773921515,
+  "cause": "Soustraction avant reshape : diffusion de tableaux de formes differentes dans le calcul des erreurs par vue ; K et les poses conserves",
+  "vues": [
+    {
+      "image": "vue_20261209T125510_457643Z.png",
+      "rms_corrige_px": 0.36427491903305054,
+      "rms_archive_px": 216.13868713378906,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125514_893421Z.png",
+      "rms_corrige_px": 0.3343740999698639,
+      "rms_archive_px": 238.71551513671875,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125524_161352Z.png",
+      "rms_corrige_px": 0.23003001511096954,
+      "rms_archive_px": 230.4413299560547,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125529_397255Z.png",
+      "rms_corrige_px": 0.1980152130126953,
+      "rms_archive_px": 226.82754516601562,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125538_465184Z.png",
+      "rms_corrige_px": 0.13919030129909515,
+      "rms_archive_px": 115.235595703125,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125553_942272Z.png",
+      "rms_corrige_px": 0.26561814546585083,
+      "rms_archive_px": 198.3456573486328,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125558_259915Z.png",
+      "rms_corrige_px": 0.46698713302612305,
+      "rms_archive_px": 297.02581787109375,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125605_382717Z.png",
+      "rms_corrige_px": 0.2644563615322113,
+      "rms_archive_px": 250.10093688964844,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125611_676910Z.png",
+      "rms_corrige_px": 0.17302101850509644,
+      "rms_archive_px": 147.32789611816406,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125615_133919Z.png",
+      "rms_corrige_px": 0.8372704982757568,
+      "rms_archive_px": 145.8360137939453,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125619_707210Z.png",
+      "rms_corrige_px": 0.2329655885696411,
+      "rms_archive_px": 162.8792266845703,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125630_217849Z.png",
+      "rms_corrige_px": 0.20275461673736572,
+      "rms_archive_px": 192.8287811279297,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125640_147515Z.png",
+      "rms_corrige_px": 0.24816931784152985,
+      "rms_archive_px": 336.52764892578125,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125655_139164Z.png",
+      "rms_corrige_px": 0.20100191235542297,
+      "rms_archive_px": 208.03314208984375,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125700_607566Z.png",
+      "rms_corrige_px": 0.19598707556724548,
+      "rms_archive_px": 240.54940795898438,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125709_734844Z.png",
+      "rms_corrige_px": 0.27560165524482727,
+      "rms_archive_px": 187.28834533691406,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125715_142321Z.png",
+      "rms_corrige_px": 0.2327529639005661,
+      "rms_archive_px": 187.10549926757812,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125722_872517Z.png",
+      "rms_corrige_px": 0.2152446061372757,
+      "rms_archive_px": 196.3932342529297,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125732_727486Z.png",
+      "rms_corrige_px": 0.08754663169384003,
+      "rms_archive_px": 118.77070617675781,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125741_705884Z.png",
+      "rms_corrige_px": 0.08435392379760742,
+      "rms_archive_px": 94.59286499023438,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125745_108581Z.png",
+      "rms_corrige_px": 0.0904727578163147,
+      "rms_archive_px": 102.07378387451172,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125751_864311Z.png",
+      "rms_corrige_px": 0.10628710687160492,
+      "rms_archive_px": 111.03007507324219,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125757_631198Z.png",
+      "rms_corrige_px": 0.17584232985973358,
+      "rms_archive_px": 130.19017028808594,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125802_807404Z.png",
+      "rms_corrige_px": 0.17923156917095184,
+      "rms_archive_px": 128.0022735595703,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125809_049226Z.png",
+      "rms_corrige_px": 0.17781010270118713,
+      "rms_archive_px": 158.73939514160156,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    },
+    {
+      "image": "vue_20261209T125822_135246Z.png",
+      "rms_corrige_px": 0.1650296449661255,
+      "rms_archive_px": 158.45498657226562,
+      "forme_detection": [
+        56,
+        2
+      ],
+      "forme_projection": [
+        56,
+        1,
+        2
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "neuronal": {
+    "success": 5,
+    "n": 6
+  },
+  "historique": {
+    "success": 5,
+    "n": 6
+  },
+  "distance": {
+    "success": 4,
+    "n": 4
+  }
+}

@@ -1,0 +1,35 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx,microtype}
+\usepackage[a4paper,margin=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools}
+\usepackage{graphicx,booktabs,longtable,array,tabularx}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\usepackage{caption,subcaption,float}
+\usepackage{fancyhdr,titlesec,enumitem}
+\usepackage{listings}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\usepackage{xurl}
+\definecolor{encre}{HTML}{13522E}
+\definecolor{bleu}{HTML}{1F774A}
+\definecolor{terre}{HTML}{212B33}
+\titleformat{\chapter}[hang]{\fontsize{22}{26}\selectfont\bfseries\color{encre}}{\thechapter\ ---}{.6em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{1em}
+\titleformat{\section}{\fontsize{16}{20}\selectfont\bfseries\color{terre}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\fontsize{13.33}{17}\selectfont\bfseries\color{bleu}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.2em}{1em}
+\titlespacing*{\subsection}{0pt}{1.3em}{.6em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{2}
+\pagestyle{fancy}\fancyhf{}\lhead{Guide Intelligent}\rhead{Retour autonome à la station}\cfoot{\thepage}
+\captionsetup{font=small,labelfont=bf}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,columns=fullflexible,showstringspaces=false}
+\newcommand{\src}[1]{\par{\footnotesize\textit{Implémentation :} \path{#1}.}\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\wrap}{\operatorname{wrap}}
+\newcommand{\fig}[4]{\begin{figure}[htbp]\centering\includegraphics[width=#2\linewidth]{figures/#1}\caption{#3}\label{#4}\end{figure}}
+\tikzset{bloc/.style={draw=encre,rounded corners=2pt,fill=bleu!5,align=center,minimum height=10mm,text width=32mm,font=\small},fleche/.style={-{Latex},thick,encre}}

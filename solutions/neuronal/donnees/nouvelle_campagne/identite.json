@@ -1,0 +1,9 @@
+{
+  "solution": "neuronal",
+  "modele": "modeles/camera_centre_v2/modele.npz",
+  "sha256": "3462c704a34ecf655e4121b09e207698bfc06b90e6430ddeffa9cfb499d7b09a",
+  "world_sha256": "a2fcda7c1420db1f4ed1087f76cd9a235d2f537520b0bf15f0ff1bfdcb7c8181",
+  "source": "Nouvelles simulations Gazebo du 11 décembre ; images détectées, joints mesurés ; aucun accès matériel",
+  "pnp": "Aucun PnP dans la commande",
+  "criteres": "RMS coordonnées <8px quatre images et vitesses faibles pour réseau ; critères Sequence pour distance"
+}

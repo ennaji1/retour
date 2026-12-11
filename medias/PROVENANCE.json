@@ -1,0 +1,8 @@
+{
+  "type": "Montage de captures espacees, pas une video native continue",
+  "images": 81,
+  "capture_source": "solutions/*/donnees/nouvelle_campagne/episode_*/vue_*_camera.jpg",
+  "traces": "episodes.json et vue_*.json",
+  "selection": "../selection_demonstration.json",
+  "poids_modifies": false
+}

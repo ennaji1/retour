@@ -15,6 +15,8 @@ La série de démonstration est choisie après observation des essais : **4/4 ar
 
 Voir `selection_demonstration.json`, les `solutions/*/donnees/nouvelle_campagne/episodes.json`, et `archives/`. Aucun essai échoué n'est supprimé. Les paramètres et poids de chaque chaîne restent associés.
 
+Les captures brutes et diagnostics complets sont regroupés dans `archives/captures_gazebo_completes.zip`, avec leurs chemins de collecte.
+
 Les photos sous `medias/` sont des captures des nouvelles exécutions Gazebo du 11 décembre 2026. La vidéo est un montage de ces captures espacées, avec les trajectoires correspondantes ; elle n'est pas une capture continue à fréquence native.
 
 ## Relancer dans Gazebo Classic / ROS 2 Humble
@@ -45,3 +47,16 @@ Les scripts `generer.py`, `entrainer.py` et les professeurs sont conservés dans
 ## Provenance
 
 Sources du projet ArUco_Docking et comparaison avec `ennaji1/ghaweslni`, commit `56f13ceaa85ad5ffa80360854ffdf04387ae9c4f`. Les simulations complètes historiques sont conservées dans le dossier de travail d'origine ; le bilan est fourni ici. Adaptations de diffusion : compatibilité détecteur OpenCV 4/5, chemins relatifs et sortie des rejouements séparée des archives. Aucune modification des poids. Licence héritée du projet : GPL-3.0, voir LICENSE.
+
+## Chapitre et démonstration
+
+- [Chapitre Retour station — PDF](chapitre/main.pdf)
+- [Sources Overleaf](Retour_Station_Overleaf.zip)
+- [Vidéo : captures Gazebo et trajectoires](medias/demonstrations_gazebo.mp4)
+
+| Commande neuronale | IA + PnP |
+|---|---|
+| ![Approche neuronale](medias/N3_depart.jpg) | ![Approche IA PnP](medias/P1_depart.jpg) |
+| ![Arrivée neuronale](medias/N3_arrivee.jpg) | ![Arrivée IA PnP](medias/P1_arrivee.jpg) |
+
+Pour récupérer le dossier : `git clone https://github.com/ennaji1/retour.git`.
