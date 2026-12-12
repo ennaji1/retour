@@ -1,0 +1,20 @@
+{
+  "model_sha256": "2f8b92fa08e1d037a0edcb994ce38c5663894aaff0421f329db624500ade7281",
+  "firmware_cible": "Arduino Mega2560",
+  "compilation": {
+    "flash_octets": 10704,
+    "ram_octets": 415,
+    "televersement": false
+  },
+  "tests_logiciels": 3,
+  "essai_moteurs": false,
+  "brochage_confirme": "photo sans MPU, 2026-12-12",
+  "sources": {
+    "reel/lancer.py": "ea490f739ee08ebf803c4a1ec9b781018fd5d3d2ff38e4520f0e0596ebc1974b",
+    "reel/liaison.py": "029796d3aba8c7ae8df828d43f0fe3275a9c8233c154248a7b7968f6fb76f3d7",
+    "reel/camera.py": "5e4687643cdacd36a0a4264dc731a8791b3ec767de8946d539d427c3a25483cb",
+    "reel/arduino_retour/arduino_retour.ino": "f6adbca59f674b6f17d7b19a31eb9d991e249a18fda2544c89562bcaeaba9522",
+    "reel/provenance/arduino_origine.ino": "fdd0492f297c2519a6f7e8136a8bcd1e544ad30d2fd06875da387c35c38f1bf4"
+  },
+  "camera": "Acquisition calibree 1920x1080 ; reduction numerique 1280x720 avant detection"
+}

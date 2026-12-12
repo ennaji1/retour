@@ -1,72 +1,84 @@
 # Retour station par vision
 
-Deux solutions documentées, un modèle retenu pour chacune :
+## Modèle retenu — 12 décembre 2026
 
-| Solution | Poids | Entrée | Sortie |
-|---|---|---|---|
-| Bézier + résiduel | `solutions/neuronal/modeles/camera_centre_v2/modele.npz` | 4 coins et 10 couples de vitesses mesurées | v, ω |
-| IA + PnP | `solutions/distance/modeles/distance_angle/modele.npz` | 4 coins rectifiés | longueur et correction de cap, puis séquence PnP |
+La nouvelle chaîne **réseau V2 + supervision géométrique visuelle** a réussi **30 essais Gazebo consécutifs**, avec des départs tirés avant exécution, sans suppression de cas et sans symétrisation. Le réseau seul obtient 187/200 départs numériques ; la chaîne complète 200/200 numériques. Le résiduel appris n’est pas retenu.
 
-Le chapitre LaTeX intégrable est dans `chapitre/`. Il regroupe calibration, cinématique, simulation, apprentissage et essais dans « Retour station ». La rubrique **Test de calibrage** est réservée à la comparaison réelle–Gazebo ultérieure.
+Entrées : quatre coins rectifiés et dix couples de vitesses mesurées aux roues. Sorties : v et ω. La pose mondiale sert uniquement à l’évaluation. Géométrie : entraxe 51,5 cm, rayon 10 cm, caméra centrée 17 cm devant l’essieu et 31 cm au-dessus du sol, roue folle arrière.
 
-## Résultats et images
+- [Chapitre PDF mis à jour, 28 pages](chapitre/main.pdf)
+- [Sources Overleaf](Retour_Station_Overleaf.zip)
+- [Modèle, configuration et code](solutions/neuronal/)
+- [Sélection et empreintes](solutions/neuronal/selection.json)
+- [Les 30 essais : images, traces et contrôle indépendant](archives/resultats_30_Gazebo_20261212.zip)
+- [Vidéo de la caméra Gazebo](medias/demonstrations_gazebo.mp4)
 
-La série de démonstration est choisie après observation des essais : **4/4 arrivées par solution sur les départs sélectionnés**. Elle n'est pas un taux sur tous les départs. La campagne neuronale complète donne 5/6 ; IA–PnP donne 4/4 avec son propre critère terminal. Les critères diffèrent : seuil visuel de 8 px pour le réseau, distance/lateral/observation récente pour la séquence. Les erreurs finales complètes sont conservées.
+## Lancer la simulation et la vue caméra
 
-Voir `selection_demonstration.json`, les `solutions/*/donnees/nouvelle_campagne/episodes.json`, et `archives/`. Aucun essai échoué n'est supprimé. Les paramètres et poids de chaque chaîne restent associés.
-
-Les captures brutes et diagnostics complets sont regroupés dans `archives/captures_gazebo_completes.zip`, avec leurs chemins de collecte.
-
-Les photos sous `medias/` sont des captures des nouvelles exécutions Gazebo du 11 décembre 2026. La vidéo est un montage de ces captures espacées, avec les trajectoires correspondantes ; elle n'est pas une capture continue à fréquence native.
-
-## Relancer dans Gazebo Classic / ROS 2 Humble
-
-Ubuntu 22.04 avec ROS 2 Humble, Gazebo Classic et `ros-humble-gazebo-ros-pkgs`, Python NumPy/SciPy/OpenCV contrib. Le monde est inclus ; aucun téléchargement de modèle n'est nécessaire.
+Avec le conteneur du projet `ewslni_gpu` (ROS 2 Humble / Gazebo Classic) :
 
 ```bash
-bash lancer_simulation.sh neuronal 4
-bash lancer_simulation.sh distance 4
+cd solutions/neuronal
+bash installer_vision_gazebo.sh
+bash lancer_gazebo.sh --episodes 30 --seed 121234
 ```
 
-Ces commandes lancent le serveur Gazebo, exécutent les modèles et enregistrent les nouvelles traces dans un dossier daté. Elles utilisent des domaines ROS et ports Gazebo distincts. Elles n'ouvrent aucun port Arduino. Avec un affichage X11 compatible, ajouter un client `gzclient` sur le même `GAZEBO_MASTER_URI` est possible ; le rendu des caméras exige aussi un serveur X ou Xvfb même sans interface.
+Dans un deuxième terminal, depuis le même dossier :
 
-### Conteneur reproductible
+```bash
+bash voir_camera.sh
+```
+
+Q ferme la vue. Elle enregistre les images reçues dans `medias/`. La vidéo principale est un montage accéléré des vues caméra archivées des 30 essais, du départ à la cible. Une capture continue supplémentaire de la vue ouverte est fournie dans `medias/camera_directe.mp4`, avec v et ω. L’encodage à 15 images/s ne mesure pas le temps physique.
+
+Pour construire l’environnement depuis ce dépôt :
 
 ```bash
 docker build -t retour-station .
 xhost +si:localuser:root
-docker run --rm -it -e DISPLAY="$DISPLAY" -e LIBGL_ALWAYS_SOFTWARE=1 -v /tmp/.X11-unix:/tmp/.X11-unix -v "$PWD":/travail retour-station -lc 'bash lancer_simulation.sh neuronal 4'
+docker run --rm -it -e DISPLAY="$DISPLAY" -e LIBGL_ALWAYS_SOFTWARE=1 -v /tmp/.X11-unix:/tmp/.X11-unix -v "$PWD":/travail retour-station -lc 'bash lancer_simulation.sh neuronal 30 121234'
 ```
 
-Pour un serveur sans écran, installer `xvfb` dans le conteneur et lancer le script sous `xvfb-run`. Le fonctionnement dépend de la disponibilité du rendu OpenGL dans l'environnement.
+## Calibration et comparaison réelle–Gazebo
 
-## Entraînement
+L’étude [Conformite_Camera_20261211](Conformite_Camera_20261211/README.md) conserve les 26 photos comparées, 104 coins, RMS 0,925 px et maximum 1,659 px. Elle est intégrée de manière condensée au nouveau chapitre. Les poses PnP utilisent le même K que le rendu : il s’agit d’une cohérence géométrique conditionnée par cette calibration.
 
-Les scripts `generer.py`, `entrainer.py` et les professeurs sont conservés dans la solution correspondante. Les données de toutes les étapes historiques ne sont pas distribuées ici : les poids retenus permettent directement l'inférence et la reproduction des parcours. Pour réentraîner, générer un jeu dans la même géométrie et conserver une validation par départ. Dépendances supplémentaires : `requirements_entrainement.txt`. Modifier la géométrie impose de régénérer les données et les poids ; le chargeur contrôle son empreinte.
+## Préparer le robot réel
 
-## Provenance
+Le portage conserve les poids et le contrôleur de la campagne des 30 essais ; le contexte vient cette fois des encodeurs Arduino, à environ 100 ms. Le firmware reprend les PID du robot et le brochage confirmé (gauche DIR2/PWM3/encodeur19–18 ; droite DIR4/PWM5/encodeur20–21), sans MPU. Il a été compilé pour Mega 2560 ; les nouveaux essais moteurs restent à réaliser.
 
-Sources du projet ArUco_Docking et comparaison avec `ennaji1/ghaweslni`, commit `56f13ceaa85ad5ffa80360854ffdf04387ae9c4f`. Les simulations complètes historiques sont conservées dans le dossier de travail d'origine ; le bilan est fourni ici. Adaptations de diffusion : compatibilité détecteur OpenCV 4/5, chemins relatifs et sortie des rejouements séparée des archives. Aucune modification des poids. Licence héritée du projet : GPL-3.0, voir LICENSE.
+Depuis `solutions/neuronal` :
 
-## Chapitre et démonstration
+```bash
+bash installer_reel.sh
+```
 
-- [Chapitre Retour station — PDF](chapitre/main.pdf)
-- [Sources Overleaf](Retour_Station_Overleaf.zip)
-- [Vidéo : captures Gazebo et trajectoires](medias/demonstrations_gazebo.mp4)
+Téléverser [`reel/arduino_retour/arduino_retour.ino`](solutions/neuronal/reel/arduino_retour/arduino_retour.ino) sur la Mega, puis fermer le moniteur série.
 
-| Commande neuronale | IA + PnP |
-|---|---|
-| ![Approche neuronale](medias/N3_depart.jpg) | ![Approche IA PnP](medias/P1_depart.jpg) |
-| ![Arrivée neuronale](medias/N3_arrivee.jpg) | ![Arrivée IA PnP](medias/P1_arrivee.jpg) |
+Aperçu caméra et encodeurs :
 
-Pour récupérer le dossier : `git clone https://github.com/ennaji1/retour.git`.
+```bash
+bash lancer_reel.sh --duree 120
+```
 
+Pour le jour de l’essai réel :
 
-## Correspondance caméra réelle – Gazebo (26 photos)
+```bash
+bash lancer_reel.sh --execute --vitesse 0.15 --duree 120
+```
 
-Le dossier [Conformite_Camera_20261211](Conformite_Camera_20261211/README.md) explique la méthode complète avec deux schémas, les graphes des 104 coins et six comparaisons d’images. Résultat sur les 26 photos : **0,925 px RMS**, maximum **1,659 px**. Les poses sont estimées par PnP avec la même calibration que celle du rendu.
+R démarre, Espace suspend, Q quitte. La Logitech et l’Arduino sont recherchés automatiquement ; `--camera` et `--port` permettent de préciser les périphériques. Voir [le protocole, les paramètres et les enregistrements](solutions/neuronal/reel/README.md).
 
-- [Lire l’étude PDF (7 pages)](Conformite_Camera_20261211/etude_camera.pdf)
-- [Voir le déroulement de la méthode](Conformite_Camera_20261211/figures/01_deroulement_methode.png)
-- [Voir les comparaisons d’images](Conformite_Camera_20261211/figures/07_comparaisons_images.jpg)
+## Rapport Word modifiable
 
+- [Document Word principal — thème clair et texte automatique](chapitre/Retour_station_editable.docx)
+- [Variante Word sombre](chapitre/Retour_station_sombre.docx)
+- [Guide des versions et de l’édition](chapitre/README_WORD.md)
+
+Même contenu et notations que le PDF : 21 figures, 9 tableaux, équations Word éditables et numérotation conservée. Le rendu de contrôle fait 27 pages pour Word et 28 pour le PDF LaTeX ; la pagination dépend du lecteur et des polices.
+
+## Deuxième solution historique : IA + PnP
+
+Le dossier `solutions/distance/` conserve son modèle longueur/cap puis alignement PnP, distinct de la chaîne retenue ci-dessus. Ses résultats historiques ne sont pas les 30 essais du nouveau modèle. `bash lancer_simulation.sh distance 4` rejoue sa campagne.
+
+Le chapitre conserve les observations de terrain des anciennes plateformes et réserve les tableaux des prochains essais réels. Licence GPL-3.0.

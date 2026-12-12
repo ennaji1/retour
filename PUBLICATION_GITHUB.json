@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/ennaji1/retour",
+  "branche": "main",
+  "date": "2026-12-12",
+  "modele": "solutions/neuronal/modeles/manoeuvres_base_v2/modele_numpy.npz",
+  "pdf": "chapitre/main.pdf",
+  "word": [
+    "chapitre/Retour_station_editable.docx",
+    "chapitre/Retour_station_sombre.docx"
+  ],
+  "video": "medias/demonstrations_gazebo.mp4",
+  "robot_reel": "solutions/neuronal/reel/README.md"
+}

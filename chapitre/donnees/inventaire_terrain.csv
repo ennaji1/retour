@@ -1,0 +1,5 @@
+date,support,travail,source,constat,photo
+2026-12-09,Plateforme de developpement,Essais IA + PnP et collecte de premiers segments,Retour_Station_Chapitre_20261211/sources/selection_segments_reels.json,Plusieurs arrivees observees a courte distance; journal de segments disponible,photos_plateforme/plateforme_20261119.jpeg
+2026-12-10,Plateforme de developpement,Synchronisation roues et essai un metre,Retour_Station_Chapitre_20261211/sources/synchronisation.json,"Derniere pose encodeurs: X=.996389 m, Y=.004026 m, theta=-.206215 deg; mesure odometrique",
+2026-12-11,Logitech C920 sur support,Correspondance photos arbitraires / Gazebo,Retour_Station_Conformite_Camera/synthese_26_photos_20261211/donnees/statistiques.json,26 photos; 104 coins; RMS .924535 px,photos_robot/dispositif_validation_camera_20261211.jpeg
+2026-12-11/12,Robot origine; nouveau montage,Capture pose cible et mesures de geometrie,../donnees/cible_20261211T230125_997547Z/pose_finale.json,30 observations; dispersion maximale .146308 px; hauteur camera .31 m,photos_robot/robot_montage_camera_20261211.jpeg

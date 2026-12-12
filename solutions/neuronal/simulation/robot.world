@@ -1,0 +1,1798 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.6">
+  <world name="nouvel_apprentissage_20261212">
+    <scene>
+      <ambient>0.5 0.5 0.5 1</ambient>
+      <background>0.75 0.8 0.85 1</background>
+      <shadows>false</shadows>
+    </scene>
+    <light name="soleil" type="directional">
+      <pose>0 0 5 0 0 0</pose>
+      <diffuse>0.7 0.7 0.7 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0 -1</direction>
+    </light>
+    <model name="sol">
+      <static>true</static>
+      <link name="sol">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.65 0.65 0.65 1</ambient>
+            <diffuse>0.65 0.65 0.65 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <gui>
+      <camera name="vue_station">
+        <pose>2.6 -2.5 1.5 0 0.35 2.4</pose>
+      </camera>
+    </gui>
+    <physics name="legere" type="ode">
+      <max_step_size>0.002</max_step_size>
+      <real_time_update_rate>500</real_time_update_rate>
+    </physics>
+    <model name="station_fixe">
+      <static>true</static>
+      <link name="station">
+        <visual name="socle">
+          <pose>-0.06 0 0.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.22 0.3 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.62 0.64 0.66 1</ambient>
+            <diffuse>0.62 0.64 0.66 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <collision name="socle_collision">
+          <pose>-0.06 0 0.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.22 0.3 0.02</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="support_vertical">
+          <pose>0 0 0.165 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.025 0.2 0.29</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.67 0.69 1</ambient>
+            <diffuse>0.65 0.67 0.69 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <collision name="support_vertical_collision">
+          <pose>0 0 0.165 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.025 0.2 0.29</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="isolant_contact_0">
+          <pose>0.0185 -0.05 0.2 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.085 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.18 0.18 0.20 1</ambient>
+            <diffuse>0.18 0.18 0.20 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <collision name="isolant_contact_0_collision">
+          <pose>0.0185 -0.05 0.2 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.085 0.04</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="contact_station_0">
+          <pose>0.0305 -0.05 0.2 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.07 0.025</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.70 0.42 0.18 1</ambient>
+            <diffuse>0.70 0.42 0.18 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <collision name="contact_station_0_collision">
+          <pose>0.0305 -0.05 0.2 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.07 0.025</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="vis_0_-1">
+          <pose>0.0368 -0.05 0.2 0.0 1.5707963267948966 0.0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.003</radius>
+              <length>0.0005</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.1 0.1 0.1 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="vis_0_1">
+          <pose>0.0368 -0.05 0.2 0.0 1.5707963267948966 0.0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.003</radius>
+              <length>0.0005</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.1 0.1 0.1 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="isolant_contact_1">
+          <pose>0.0185 0.05 0.2 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.085 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.18 0.18 0.20 1</ambient>
+            <diffuse>0.18 0.18 0.20 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <collision name="isolant_contact_1_collision">
+          <pose>0.0185 0.05 0.2 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.085 0.04</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="contact_station_1">
+          <pose>0.0305 0.05 0.2 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.07 0.025</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.70 0.42 0.18 1</ambient>
+            <diffuse>0.70 0.42 0.18 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <collision name="contact_station_1_collision">
+          <pose>0.0305 0.05 0.2 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.07 0.025</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="vis_1_-1">
+          <pose>0.0368 0.05 0.2 0.0 1.5707963267948966 0.0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.003</radius>
+              <length>0.0005</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.1 0.1 0.1 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="vis_1_1">
+          <pose>0.0368 0.05 0.2 0.0 1.5707963267948966 0.0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.003</radius>
+              <length>0.0005</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.1 0.1 0.1 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <collision name="panneau_blanc_collision">
+          <pose>0.025 0.0 0.3180653300545501 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.008 0.14 0.14</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="panneau_blanc">
+          <pose>0.025 0.0 0.3180653300545501 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.008 0.14 0.14</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r0_c0">
+          <pose>0.0293 -0.041666666666666664 0.35973199672121675 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r0_c1">
+          <pose>0.0293 -0.025 0.35973199672121675 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r0_c2">
+          <pose>0.0293 -0.008333333333333333 0.35973199672121675 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r0_c3">
+          <pose>0.0293 0.008333333333333333 0.35973199672121675 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r0_c4">
+          <pose>0.0293 0.025 0.35973199672121675 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r0_c5">
+          <pose>0.0293 0.041666666666666664 0.35973199672121675 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r1_c0">
+          <pose>0.0293 -0.041666666666666664 0.34306533005455014 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r1_c3">
+          <pose>0.0293 0.008333333333333333 0.34306533005455014 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r1_c5">
+          <pose>0.0293 0.041666666666666664 0.34306533005455014 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r2_c0">
+          <pose>0.0293 -0.041666666666666664 0.3263986633878834 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r2_c3">
+          <pose>0.0293 0.008333333333333333 0.3263986633878834 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r2_c5">
+          <pose>0.0293 0.041666666666666664 0.3263986633878834 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r3_c0">
+          <pose>0.0293 -0.041666666666666664 0.3097319967212167 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r3_c2">
+          <pose>0.0293 -0.008333333333333333 0.3097319967212167 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r3_c3">
+          <pose>0.0293 0.008333333333333333 0.3097319967212167 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r3_c4">
+          <pose>0.0293 0.025 0.3097319967212167 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r3_c5">
+          <pose>0.0293 0.041666666666666664 0.3097319967212167 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r4_c0">
+          <pose>0.0293 -0.041666666666666664 0.2930653300545501 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r4_c1">
+          <pose>0.0293 -0.025 0.2930653300545501 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r4_c2">
+          <pose>0.0293 -0.008333333333333333 0.2930653300545501 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r4_c4">
+          <pose>0.0293 0.025 0.2930653300545501 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r4_c5">
+          <pose>0.0293 0.041666666666666664 0.2930653300545501 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r5_c0">
+          <pose>0.0293 -0.041666666666666664 0.2763986633878834 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r5_c1">
+          <pose>0.0293 -0.025 0.2763986633878834 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r5_c2">
+          <pose>0.0293 -0.008333333333333333 0.2763986633878834 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r5_c3">
+          <pose>0.0293 0.008333333333333333 0.2763986633878834 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r5_c4">
+          <pose>0.0293 0.025 0.2763986633878834 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="aruco_noir_r5_c5">
+          <pose>0.0293 0.041666666666666664 0.2763986633878834 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.0005 0.016666666666666666 0.016666666666666666</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="montant_marqueur">
+          <pose>-0.018 0 0.37 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.018 0.018 0.2</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.52 1</ambient>
+            <diffuse>0.5 0.5 0.52 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <collision name="montant_marqueur_collision">
+          <pose>-0.018 0 0.37 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.018 0.018 0.2</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+      </link>
+      <pose>0.47308598983950995 0.00015846864306260332 0 0 0 3.141592653589793</pose>
+    </model>
+    <model name="robot_camera_mobile">
+      <self_collide>false</self_collide>
+      <link name="base_link">
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <mass>10.4</mass>
+          <pose>-0.025 0.0 0.18 0.0 0.0 0.0</pose>
+          <inertia>
+            <ixx>0.2107083333333333</ixx>
+            <iyy>0.22966666666666669</iyy>
+            <izz>0.3320416666666667</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="plateau_0">
+          <pose>-0.075 0.0 0.12 0.0 0.0 0.0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://robot_maquette/meshes/plateau.stl</uri>
+              <scale>1 .9882352941176471 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.78 0.72 0.55 1</ambient>
+            <diffuse>0.78 0.72 0.55 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="plateau_1">
+          <pose>-0.075 0.0 0.23 0.0 0.0 0.0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://robot_maquette/meshes/plateau.stl</uri>
+              <scale>1 .9882352941176471 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.78 0.72 0.55 1</ambient>
+            <diffuse>0.78 0.72 0.55 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="plateau_2">
+          <pose>-0.075 0.0 0.34 0.0 0.0 0.0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://robot_maquette/meshes/plateau.stl</uri>
+              <scale>1 .9882352941176471 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.78 0.72 0.55 1</ambient>
+            <diffuse>0.78 0.72 0.55 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <collision name="plateau_0_collision">
+          <pose>-0.075 0.0 0.12 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>.45 .42 .018</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <collision name="plateau_1_collision">
+          <pose>-0.075 0.0 0.23 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>.45 .42 .018</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <collision name="plateau_2_collision">
+          <pose>-0.075 0.0 0.34 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>.45 .42 .018</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="montant_-0.11_-0.15">
+          <pose>-0.185 -0.15 0.23 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.22</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.58 0.62 1</ambient>
+            <diffuse>0.55 0.58 0.62 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="montant_-0.11_0.15">
+          <pose>-0.185 0.15 0.23 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.22</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.58 0.62 1</ambient>
+            <diffuse>0.55 0.58 0.62 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="montant_0.12_-0.15">
+          <pose>0.045 -0.15 0.23 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.22</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.58 0.62 1</ambient>
+            <diffuse>0.55 0.58 0.62 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="montant_0.12_0.15">
+          <pose>0.045 0.15 0.23 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.22</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.58 0.62 1</ambient>
+            <diffuse>0.55 0.58 0.62 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="batterie_moteurs">
+          <pose>-0.14500000000000002 -0.065 0.1615 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.1 0.065</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.15 0.18 1</ambient>
+            <diffuse>0.15 0.15 0.18 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <collision name="batterie_moteurs_collision">
+          <pose>-0.14500000000000002 -0.065 0.1615 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.1 0.065</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="batterie_pc">
+          <pose>-0.14500000000000002 0.065 0.154 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.08 0.05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.18 0.24 1</ambient>
+            <diffuse>0.12 0.18 0.24 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <collision name="batterie_pc_collision">
+          <pose>-0.14500000000000002 0.065 0.154 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.08 0.05</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="mini_pc">
+          <pose>-0.075 0.0 0.272 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.16 0.14 0.045</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.18 0.18 0.20 1</ambient>
+            <diffuse>0.18 0.18 0.20 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <collision name="mini_pc_collision">
+          <pose>-0.075 0.0 0.272 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.16 0.14 0.045</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="support_contacts">
+          <pose>0.15 0 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.012 .18 .05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.57 0.60 1</ambient>
+            <diffuse>0.55 0.57 0.60 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <collision name="support_contacts_collision">
+          <pose>0.15 0 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.012 .18 .05</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="contact_robot_0">
+          <pose>0.156 -0.05 0.2 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.07 0.025</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.70 0.42 0.18 1</ambient>
+            <diffuse>0.70 0.42 0.18 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <collision name="contact_robot_0_collision">
+          <pose>0.156 -0.05 0.2 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.07 0.025</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="vis_contact_0_-1">
+          <pose>0.1592 -0.05 0.2 0.0 1.5707963267948966 0.0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.003</radius>
+              <length>0.0005</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.12 0.12 0.12 1</ambient>
+            <diffuse>0.12 0.12 0.12 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="vis_contact_0_1">
+          <pose>0.1592 -0.05 0.2 0.0 1.5707963267948966 0.0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.003</radius>
+              <length>0.0005</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.12 0.12 0.12 1</ambient>
+            <diffuse>0.12 0.12 0.12 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="contact_robot_1">
+          <pose>0.156 0.05 0.2 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.07 0.025</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.70 0.42 0.18 1</ambient>
+            <diffuse>0.70 0.42 0.18 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <collision name="contact_robot_1_collision">
+          <pose>0.156 0.05 0.2 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.07 0.025</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="vis_contact_1_-1">
+          <pose>0.1592 0.05 0.2 0.0 1.5707963267948966 0.0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.003</radius>
+              <length>0.0005</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.12 0.12 0.12 1</ambient>
+            <diffuse>0.12 0.12 0.12 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="vis_contact_1_1">
+          <pose>0.1592 0.05 0.2 0.0 1.5707963267948966 0.0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.003</radius>
+              <length>0.0005</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.12 0.12 0.12 1</ambient>
+            <diffuse>0.12 0.12 0.12 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="support_roulette">
+          <pose>-0.245 0.0 0.08299999999999999 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.014 0.014 0.056</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1</ambient>
+            <diffuse>0.5 0.5 0.5 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="colonne_ecran">
+          <pose>-0.05499999999999999 0.0 0.439 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.035 0.045 0.18</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.1 0.15 0.55 1</ambient>
+            <diffuse>0.1 0.15 0.55 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="support_camera">
+          <pose>0.145 0 0.218 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.012 .025 .15</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.25 0.3 1</ambient>
+            <diffuse>0.25 0.25 0.3 1</diffuse>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="boitier_camera">
+          <pose>0.15225437612216405 0.0003651688959268296 0.30700676013927614 0.02234319190749119 -0.16706720077287707 -0.02057506501892386</pose>
+          <geometry>
+            <box>
+              <size>.035 .07 .035</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.08 0.08 0.08 1</ambient>
+            <diffuse>0.08 0.08 0.08 1</diffuse>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <sensor name="camera" type="camera">
+          <pose>0.17 0.0 0.31 0.02234319190749119 -0.16706720077287707 -0.02057506501892386</pose>
+          <always_on>true</always_on>
+          <update_rate>15</update_rate>
+          <visualize>false</visualize>
+          <camera name="camera">
+            <horizontal_fov>1.1959970441203325</horizontal_fov>
+            <image>
+              <width>1280</width>
+              <height>720</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.005</near>
+              <far>10</far>
+            </clip>
+            <distortion>
+              <k1>0</k1>
+              <k2>0</k2>
+              <k3>0</k3>
+              <p1>0</p1>
+              <p2>0</p2>
+              <center>0.5 0.5</center>
+            </distortion>
+            <lens>
+              <intrinsics>
+                <fx>939.5149574360745</fx>
+                <fy>941.3941884358467</fy>
+                <cx>662.5682626716413</cx>
+                <cy>350.02462928995067</cy>
+                <s>0</s>
+              </intrinsics>
+            </lens>
+          </camera>
+          <plugin name="camera_ros" filename="libgazebo_ros_camera.so">
+            <ros>
+              <namespace>/</namespace>
+              <remapping>camera/image_raw:=/camera/image_raw</remapping>
+              <remapping>camera/camera_info:=/camera/camera_info</remapping>
+            </ros>
+            <camera_name>camera</camera_name>
+            <frame_name>camera_optical_frame</frame_name>
+            <cx>662.5682626716413</cx>
+            <cy>350.02462928995067</cy>
+            <focal_length>939.5149574360745</focal_length>
+            <P_fx>939.5149574360745</P_fx>
+            <P_fy>941.3941884358467</P_fy>
+            <P_cx>662.5682626716413</P_cx>
+            <P_cy>350.02462928995067</P_cy>
+          </plugin>
+        </sensor>
+      </link>
+      <link name="left_wheel">
+        <pose>0.0 0.2575 0.1 1.5707963267948966 0.0 0.0</pose>
+        <inertial>
+          <mass>2</mass>
+          <inertia>
+            <ixx>0.005416666666666668</ixx>
+            <iyy>0.005416666666666668</iyy>
+            <izz>0.010000000000000002</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="left_pneu">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.1</radius>
+              <length>0.05</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.07 0.07 0.07 1</ambient>
+            <diffuse>0.07 0.07 0.07 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <collision name="left_pneu_collision">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.1</radius>
+              <length>0.05</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.2</mu>
+                <mu2>1.2</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="left_jante">
+          <pose>0 0 -0.0255 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.073</radius>
+              <length>0.001</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.65 0.67 0.70 1</ambient>
+            <diffuse>0.65 0.67 0.70 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+      </link>
+      <joint name="left_wheel_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>left_wheel</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <use_parent_model_frame>true</use_parent_model_frame>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+            <effort>8</effort>
+            <velocity>20</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="right_wheel">
+        <pose>0.0 -0.2575 0.1 1.5707963267948966 0.0 0.0</pose>
+        <inertial>
+          <mass>2</mass>
+          <inertia>
+            <ixx>0.005416666666666668</ixx>
+            <iyy>0.005416666666666668</iyy>
+            <izz>0.010000000000000002</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="right_pneu">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.1</radius>
+              <length>0.05</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.07 0.07 0.07 1</ambient>
+            <diffuse>0.07 0.07 0.07 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <collision name="right_pneu_collision">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.1</radius>
+              <length>0.05</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.2</mu>
+                <mu2>1.2</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="right_jante">
+          <pose>0 0 0.0255 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.073</radius>
+              <length>0.001</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.65 0.67 0.70 1</ambient>
+            <diffuse>0.65 0.67 0.70 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+      </link>
+      <joint name="right_wheel_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>right_wheel</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <use_parent_model_frame>true</use_parent_model_frame>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+            <effort>8</effort>
+            <velocity>20</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="caster">
+        <pose>-0.27 0.0 0.035 0.0 0.0 0.0</pose>
+        <inertial>
+          <mass>0.3</mass>
+          <inertia>
+            <ixx>0.00024500000000000005</ixx>
+            <iyy>0.00024500000000000005</iyy>
+            <izz>0.00024500000000000005</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="roulette_arriere">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.035</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.25 0.25 0.27 1</ambient>
+            <diffuse>0.25 0.25 0.27 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <collision name="roulette_arriere_collision">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.035</radius>
+            </sphere>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.02</mu>
+                <mu2>0.02</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+      </link>
+      <joint name="caster_fixed" type="fixed">
+        <parent>base_link</parent>
+        <child>caster</child>
+      </joint>
+      <link name="screen">
+        <pose>-0.08 0.0 0.6 0.0 -0.18 0.0</pose>
+        <inertial>
+          <mass>0.3</mass>
+          <inertia>
+            <ixx>0.0014900000000000002</ixx>
+            <iyy>0.000520625</iyy>
+            <izz>0.001030625</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="boitier">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.035 0.2 0.14</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.08 0.12 0.55 1</ambient>
+            <diffuse>0.08 0.12 0.55 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <collision name="boitier_collision">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.035 0.2 0.14</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+                <max_vel>0.1</max_vel>
+                <min_depth>0.0002</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="face">
+          <pose>0.018 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.175 0.115</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.025 0.025 0.04 1</ambient>
+            <diffuse>0.025 0.025 0.04 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="oeil_gauche">
+          <pose>0.019 -0.04 0.018 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.018 0.035</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.8 0.8 1</ambient>
+            <diffuse>0.05 0.8 0.8 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+        <visual name="oeil_droit">
+          <pose>0.019 0.04 0.018 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.018 0.035</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.8 0.8 1</ambient>
+            <diffuse>0.05 0.8 0.8 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+      </link>
+      <joint name="screen_fixed" type="fixed">
+        <parent>base_link</parent>
+        <child>screen</child>
+      </joint>
+      <plugin name="drive" filename="libgazebo_ros_diff_drive.so">
+        <ros>
+          <namespace>/</namespace>
+          <remapping>cmd_vel:=/cmd_vel</remapping>
+          <remapping>odom:=/odom</remapping>
+        </ros>
+        <update_rate>30</update_rate>
+        <left_joint>left_wheel_joint</left_joint>
+        <right_joint>right_wheel_joint</right_joint>
+        <wheel_separation>0.515</wheel_separation>
+        <wheel_diameter>0.2</wheel_diameter>
+        <max_wheel_torque>8</max_wheel_torque>
+        <max_wheel_acceleration>0.3</max_wheel_acceleration>
+        <publish_odom>true</publish_odom>
+        <publish_odom_tf>true</publish_odom_tf>
+        <publish_wheel_tf>true</publish_wheel_tf>
+        <odometry_frame>odom</odometry_frame>
+        <robot_base_frame>base_link</robot_base_frame>
+        <odometry_source>1</odometry_source>
+      </plugin>
+      <plugin name="wheel_states" filename="libgazebo_ros_joint_state_publisher.so">
+        <update_rate>20</update_rate>
+        <joint_name>left_wheel_joint</joint_name>
+        <joint_name>right_wheel_joint</joint_name>
+      </plugin>
+      <pose>-1 0 0.0002 0 0 0</pose>
+    </model>
+    <plugin name="etat_evaluation" filename="libgazebo_ros_state.so">
+      <update_rate>50</update_rate>
+    </plugin>
+    <model name="vue_ensemble">
+      <static>true</static>
+      <pose>-1.1 0 4.5 0 1.5707963267948966 0</pose>
+      <link name="vue">
+        <sensor name="camera_ensemble" type="camera">
+          <always_on>true</always_on>
+          <update_rate>2</update_rate>
+          <camera>
+            <horizontal_fov>1.35</horizontal_fov>
+            <image>
+              <width>1024</width>
+              <height>768</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.01</near>
+              <far>30</far>
+            </clip>
+          </camera>
+          <plugin name="ensemble_ros" filename="libgazebo_ros_camera.so">
+            <ros>
+              <namespace>/</namespace>
+              <remapping>camera_ensemble/image_raw:=/ensemble/image_raw</remapping>
+              <remapping>camera_ensemble/camera_info:=/ensemble/camera_info</remapping>
+            </ros>
+            <camera_name>camera_ensemble</camera_name>
+            <frame_name>ensemble</frame_name>
+          </plugin>
+        </sensor>
+      </link>
+    </model>
+  </world>
+</sdf>

@@ -1,66 +1,66 @@
 {
-  "entraxe_m": 0.4,
-  "longueur_chassis_m": 0.6,
-  "largeur_chassis_m": 0.4,
-  "rayon_roue_m": 0.11,
-  "camera_devant_essieu_m": 0.23,
-  "hauteur_camera_m": 0.2804999565394827,
-  "hauteur_centre_marqueur_m": 0.314,
-  "marqueur_cote_m": 0.1,
-  "aruco_id": 23,
-  "aruco_dictionnaire": "DICT_4X4_100",
-  "roue_folle": "avant",
-  "roue_folle_x_m": 0.26,
-  "marche_arriere_autorisee": false,
-  "v_max_m_s": 0.15,
-  "omega_max_rad_s": 0.25,
-  "deceleration_m_s2": 0.1,
-  "periode_controle_s": 0.2,
-  "resolution_simulation": [
-    1280,
-    720
+  "repere": "origine essieu final; X avant, Y gauche, Z haut; angles positifs antihoraires",
+  "entraxe_m": 0.515,
+  "rayon_roue_m": 0.1,
+  "largeur_plateau_m": 0.42,
+  "longueur_plateau_m": 0.45,
+  "bord_avant_x_m": 0.15,
+  "bord_arriere_x_m": -0.3,
+  "camera_xyz_essieu_m": [
+    0.17,
+    0.0,
+    0.31
   ],
-  "camera_hz": 15,
-  "historique_mesures": 10,
-  "encodeur_comptes_tour_g": 531,
-  "encodeur_comptes_tour_d": 594,
-  "masse_simulation_kg": 12,
-  "couple_roue_simulation_nm": 12,
-  "source_mesures": "Utilisateur, 8 decembre 2026 ; rayon et comptes encodeurs conserves des essais precedents",
-  "hypotheses_construction": "Camera x=0.23 y=0 ; chassis [-0.10,+0.50] ; masse, inertie et hauteur camera ajustee conservees.",
-  "centre_masse_simulation_xyz_m": [
-    0.1,
-    0,
-    0.18
-  ],
-  "acceleration_roue_m_s2": 0.3,
-  "orientation_chassis_connue": true,
-  "statut_orientation": "Nouvelle cible alignee par utilisateur ; ajustement commun cible et 14 observations reelles",
-  "K_reel": [
+  "roue_folle": "arriere",
+  "camera_centree_lateralement": true,
+  "camera_rotation_locale": [
     [
-      1409.2724361541118,
-      0.0,
-      993.852394007462
+      0.9858679932131084,
+      0.0168540996614813,
+      -0.16667405101742513
     ],
     [
-      0.0,
-      1412.0912826537701,
-      525.0369439349261
+      -0.02028716088482387,
+      0.9996152292845821,
+      -0.018916249246778878
     ],
     [
-      0.0,
-      0.0,
-      1.0
+      0.16629110337354688,
+      0.022030267972356715,
+      0.9858305819114532
     ]
   ],
-  "dist_reel": [
-    0.02583253301688609,
-    -0.17809053234885996,
-    -0.00021517036542624624,
-    -0.0014548334730139258,
-    0.11311990598133188
+  "camera_rpy_rad": [
+    0.02234319190749119,
+    -0.16706720077287707,
+    -0.02057506501892386
   ],
-  "K_sim": [
+  "marqueur_position_m": [
+    0.4435359898395099,
+    0.00015846864306260332,
+    0.3180653300545501
+  ],
+  "marqueur_rotation_locale": [
+    [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "marqueur_cote_m": 0.1,
+  "aruco_id": 23,
+  "dictionnaire": "DICT_4X4_100",
+  "K": [
     [
       939.5149574360745,
       0.0,
@@ -77,61 +77,44 @@
       1.0
     ]
   ],
-  "taille_image_reelle": [
-    1920,
-    1080
+  "resolution": [
+    1280,
+    720
   ],
-  "montage_camera_rpy_rad": [
-    0.014312600782262394,
-    -0.0717334527407231,
-    0.024662304068929383
-  ],
-  "pose_cible_essieu_xy_yaw": [
-    0.552,
+  "distorsion_rendu": [
     0,
-    3.141592653589793
-  ],
-  "camera_cible_position_monde": [
-    0.322,
     0,
-    0.2804999565394827
-  ],
-  "marqueur_xyz": [
-    0.002,
     0,
-    0.314
+    0,
+    0
   ],
-  "cible_pixels_rectifies": [
+  "cible_capture": {
+    "capture": "donnees/cible_20261211T230125_997547Z/pose_finale.json",
+    "sha256": "b7d2dd87966814f486eaa1ab4bd769899e6270b4cdbb4377626225d418ef2a1a"
+  },
+  "cible_coins_normalises": [
     [
-      538.8947606177585,
-      177.8984115447186
+      0.36924645757666935,
+      0.43619579950974136
     ],
     [
-      827.9518490188059,
-      171.91801928629923
+      0.6328843938575517,
+      0.4283653579758165
     ],
     [
-      835.9303186659567,
-      464.3735182769052
+      0.6465301967760827,
+      0.9122538870784214
     ],
     [
-      540.3198793451717,
-      468.2341534408936
+      0.36655102048461796,
+      0.924265450606593
     ]
   ],
-  "erreur_ajustement_capture_reelle_rms_px": null,
-  "erreur_ajustement_rectifiee_sim_rms_px": 0.8650701355186646,
-  "schema_camera": "Gazebo pinhole rectifie K_sim ; reel : undistortPoints(K_reel,dist_reel,P=K_sim)",
-  "historique": "dix couples vitesses encodeurs mesurees toutes les 0.2 s ; aucune commande precedente dans X",
-  "objectif": "Huit pixels de la nouvelle cible reelle ; montage ajuste sur plusieurs observations",
-  "source_nouvelle_cible": "Cible virtuelle 2026-12-10 : translation horizontale, chassis aligne, bord avant a 5 cm du plan marqueur",
-  "zone_depart_essieu_m": {
-    "x_min": 0.75,
-    "x_max": 3.0,
-    "y_min": -1.5,
-    "y_max": 1.5
-  },
-  "centre_chassis_x_m": 0.2,
-  "camera_bord_avant_m": 0.27,
-  "tolerance_encombrement_m": 0.001
+  "hypothese_orientation": "Chassis final perpendiculaire a la station. Rotation PnP attribuee au montage camera; a distinguer dune mesure mecanique independante.",
+  "hauteur_marqueur_provenance": "Inferree de PnP et de la hauteur camera mesuree de 31 cm",
+  "masse_et_inertie": "Non mesurees",
+  "position_roue_folle": "Arriere; position exacte non mesuree",
+  "periode_controle_s": 0.1,
+  "historique_mesures": 10,
+  "statut": "Geometrie optique preparee; entrainement et Gazebo non encore executes"
 }

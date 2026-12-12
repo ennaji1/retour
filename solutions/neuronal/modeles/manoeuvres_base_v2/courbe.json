@@ -1,0 +1,1802 @@
+[
+  {
+    "epoch": 0,
+    "score_validation": 0.871343981474638,
+    "accuracy_manoeuvre": 0.7016000151634216,
+    "mse_commandes": 0.0603223480284214
+  },
+  {
+    "epoch": 1,
+    "score_validation": 0.7699468620121479,
+    "accuracy_manoeuvre": 0.7296000123023987,
+    "mse_commandes": 0.04937606677412987
+  },
+  {
+    "epoch": 2,
+    "score_validation": 0.6935042217373848,
+    "accuracy_manoeuvre": 0.7469333410263062,
+    "mse_commandes": 0.04246034473180771
+  },
+  {
+    "epoch": 3,
+    "score_validation": 0.631158322095871,
+    "accuracy_manoeuvre": 0.8107333183288574,
+    "mse_commandes": 0.04034104943275452
+  },
+  {
+    "epoch": 4,
+    "score_validation": 0.5707554593682289,
+    "accuracy_manoeuvre": 0.8284000158309937,
+    "mse_commandes": 0.0397355780005455
+  },
+  {
+    "epoch": 5,
+    "score_validation": 0.5232604444026947,
+    "accuracy_manoeuvre": 0.8518000245094299,
+    "mse_commandes": 0.03806760907173157
+  },
+  {
+    "epoch": 6,
+    "score_validation": 0.484497357159853,
+    "accuracy_manoeuvre": 0.8600999712944031,
+    "mse_commandes": 0.03657352551817894
+  },
+  {
+    "epoch": 7,
+    "score_validation": 0.4466891326010227,
+    "accuracy_manoeuvre": 0.8777999877929688,
+    "mse_commandes": 0.03379712626338005
+  },
+  {
+    "epoch": 8,
+    "score_validation": 0.42467593401670456,
+    "accuracy_manoeuvre": 0.8503999710083008,
+    "mse_commandes": 0.03437960892915726
+  },
+  {
+    "epoch": 9,
+    "score_validation": 0.3842646162956953,
+    "accuracy_manoeuvre": 0.8939333558082581,
+    "mse_commandes": 0.030927250161767006
+  },
+  {
+    "epoch": 10,
+    "score_validation": 0.381956335157156,
+    "accuracy_manoeuvre": 0.8880000114440918,
+    "mse_commandes": 0.0336797721683979
+  },
+  {
+    "epoch": 11,
+    "score_validation": 0.35438189655542374,
+    "accuracy_manoeuvre": 0.9074333310127258,
+    "mse_commandes": 0.031199388206005096
+  },
+  {
+    "epoch": 12,
+    "score_validation": 0.34644370153546333,
+    "accuracy_manoeuvre": 0.9351000189781189,
+    "mse_commandes": 0.03309189900755882
+  },
+  {
+    "epoch": 13,
+    "score_validation": 0.3274360578507185,
+    "accuracy_manoeuvre": 0.9100666642189026,
+    "mse_commandes": 0.030370036140084267
+  },
+  {
+    "epoch": 14,
+    "score_validation": 0.3300468400120735,
+    "accuracy_manoeuvre": 0.9090666770935059,
+    "mse_commandes": 0.03338777273893356
+  },
+  {
+    "epoch": 15,
+    "score_validation": 0.29937721230089664,
+    "accuracy_manoeuvre": 0.9371333122253418,
+    "mse_commandes": 0.029535872861742973
+  },
+  {
+    "epoch": 16,
+    "score_validation": 0.29768218100070953,
+    "accuracy_manoeuvre": 0.9233999848365784,
+    "mse_commandes": 0.030166760087013245
+  },
+  {
+    "epoch": 17,
+    "score_validation": 0.2937018144875765,
+    "accuracy_manoeuvre": 0.9242666959762573,
+    "mse_commandes": 0.029089098796248436
+  },
+  {
+    "epoch": 18,
+    "score_validation": 0.29839787632226944,
+    "accuracy_manoeuvre": 0.9246000051498413,
+    "mse_commandes": 0.031940214335918427
+  },
+  {
+    "epoch": 19,
+    "score_validation": 0.2807245794683695,
+    "accuracy_manoeuvre": 0.9130333065986633,
+    "mse_commandes": 0.026535270735621452
+  },
+  {
+    "epoch": 20,
+    "score_validation": 0.2744944989681244,
+    "accuracy_manoeuvre": 0.919700026512146,
+    "mse_commandes": 0.029176518321037292
+  },
+  {
+    "epoch": 21,
+    "score_validation": 0.2752919942140579,
+    "accuracy_manoeuvre": 0.9194333553314209,
+    "mse_commandes": 0.02801412343978882
+  },
+  {
+    "epoch": 22,
+    "score_validation": 0.2777771167457104,
+    "accuracy_manoeuvre": 0.923799991607666,
+    "mse_commandes": 0.03005068376660347
+  },
+  {
+    "epoch": 23,
+    "score_validation": 0.2547418177127838,
+    "accuracy_manoeuvre": 0.9232666492462158,
+    "mse_commandes": 0.025389879941940308
+  },
+  {
+    "epoch": 24,
+    "score_validation": 0.23376732878386974,
+    "accuracy_manoeuvre": 0.946399986743927,
+    "mse_commandes": 0.024071166291832924
+  },
+  {
+    "epoch": 25,
+    "score_validation": 0.2695698644965887,
+    "accuracy_manoeuvre": 0.918066680431366,
+    "mse_commandes": 0.0260517168790102
+  },
+  {
+    "epoch": 26,
+    "score_validation": 0.2342827059328556,
+    "accuracy_manoeuvre": 0.9470333456993103,
+    "mse_commandes": 0.026012133806943893
+  },
+  {
+    "epoch": 27,
+    "score_validation": 0.23951853066682816,
+    "accuracy_manoeuvre": 0.9337999820709229,
+    "mse_commandes": 0.02554144710302353
+  },
+  {
+    "epoch": 28,
+    "score_validation": 0.22474346309900284,
+    "accuracy_manoeuvre": 0.9451333284378052,
+    "mse_commandes": 0.023771680891513824
+  },
+  {
+    "epoch": 29,
+    "score_validation": 0.2169996201992035,
+    "accuracy_manoeuvre": 0.944766640663147,
+    "mse_commandes": 0.023804619908332825
+  },
+  {
+    "epoch": 30,
+    "score_validation": 0.22416448220610619,
+    "accuracy_manoeuvre": 0.9476333260536194,
+    "mse_commandes": 0.026116032153367996
+  },
+  {
+    "epoch": 31,
+    "score_validation": 0.2274562418460846,
+    "accuracy_manoeuvre": 0.9467333555221558,
+    "mse_commandes": 0.02539852261543274
+  },
+  {
+    "epoch": 32,
+    "score_validation": 0.20911832340061665,
+    "accuracy_manoeuvre": 0.9635666608810425,
+    "mse_commandes": 0.023987596854567528
+  },
+  {
+    "epoch": 33,
+    "score_validation": 0.21504558436572552,
+    "accuracy_manoeuvre": 0.960266649723053,
+    "mse_commandes": 0.023749107494950294
+  },
+  {
+    "epoch": 34,
+    "score_validation": 0.23665772750973701,
+    "accuracy_manoeuvre": 0.9370666742324829,
+    "mse_commandes": 0.025517743080854416
+  },
+  {
+    "epoch": 35,
+    "score_validation": 0.20735936053097248,
+    "accuracy_manoeuvre": 0.9645000100135803,
+    "mse_commandes": 0.025964563712477684
+  },
+  {
+    "epoch": 36,
+    "score_validation": 0.21415436826646328,
+    "accuracy_manoeuvre": 0.9493333101272583,
+    "mse_commandes": 0.02437068708240986
+  },
+  {
+    "epoch": 37,
+    "score_validation": 0.20672827772796154,
+    "accuracy_manoeuvre": 0.9504333138465881,
+    "mse_commandes": 0.023531103506684303
+  },
+  {
+    "epoch": 38,
+    "score_validation": 0.19228595308959484,
+    "accuracy_manoeuvre": 0.9649999737739563,
+    "mse_commandes": 0.024116793647408485
+  },
+  {
+    "epoch": 39,
+    "score_validation": 0.19427202828228474,
+    "accuracy_manoeuvre": 0.9666666388511658,
+    "mse_commandes": 0.022131433710455894
+  },
+  {
+    "epoch": 40,
+    "score_validation": 0.18294696137309074,
+    "accuracy_manoeuvre": 0.9523000121116638,
+    "mse_commandes": 0.021925415843725204
+  },
+  {
+    "epoch": 41,
+    "score_validation": 0.20403285510838032,
+    "accuracy_manoeuvre": 0.9352333545684814,
+    "mse_commandes": 0.02226715348660946
+  },
+  {
+    "epoch": 42,
+    "score_validation": 0.18623476661741734,
+    "accuracy_manoeuvre": 0.968666672706604,
+    "mse_commandes": 0.021872131153941154
+  },
+  {
+    "epoch": 43,
+    "score_validation": 0.21018353663384914,
+    "accuracy_manoeuvre": 0.944433331489563,
+    "mse_commandes": 0.0220701415091753
+  },
+  {
+    "epoch": 44,
+    "score_validation": 0.18976649641990662,
+    "accuracy_manoeuvre": 0.9466999769210815,
+    "mse_commandes": 0.021696381270885468
+  },
+  {
+    "epoch": 45,
+    "score_validation": 0.188667681068182,
+    "accuracy_manoeuvre": 0.9595999717712402,
+    "mse_commandes": 0.021720435470342636
+  },
+  {
+    "epoch": 46,
+    "score_validation": 0.1890568882226944,
+    "accuracy_manoeuvre": 0.9495333433151245,
+    "mse_commandes": 0.02075377106666565
+  },
+  {
+    "epoch": 47,
+    "score_validation": 0.18374573811888695,
+    "accuracy_manoeuvre": 0.9520333409309387,
+    "mse_commandes": 0.019868362694978714
+  },
+  {
+    "epoch": 48,
+    "score_validation": 0.17172557301819324,
+    "accuracy_manoeuvre": 0.9542333483695984,
+    "mse_commandes": 0.019424764439463615
+  },
+  {
+    "epoch": 49,
+    "score_validation": 0.1901177354156971,
+    "accuracy_manoeuvre": 0.9528666734695435,
+    "mse_commandes": 0.0225631482899189
+  },
+  {
+    "epoch": 50,
+    "score_validation": 0.1938772276043892,
+    "accuracy_manoeuvre": 0.9404000043869019,
+    "mse_commandes": 0.022886060178279877
+  },
+  {
+    "epoch": 51,
+    "score_validation": 0.16587522625923157,
+    "accuracy_manoeuvre": 0.9703666567802429,
+    "mse_commandes": 0.019641369581222534
+  },
+  {
+    "epoch": 52,
+    "score_validation": 0.18830395489931107,
+    "accuracy_manoeuvre": 0.9517666697502136,
+    "mse_commandes": 0.02049710601568222
+  },
+  {
+    "epoch": 53,
+    "score_validation": 0.17805201187729836,
+    "accuracy_manoeuvre": 0.968666672706604,
+    "mse_commandes": 0.020904194563627243
+  },
+  {
+    "epoch": 54,
+    "score_validation": 0.1697539407759905,
+    "accuracy_manoeuvre": 0.9704999923706055,
+    "mse_commandes": 0.02118566446006298
+  },
+  {
+    "epoch": 55,
+    "score_validation": 0.18441410921514034,
+    "accuracy_manoeuvre": 0.944433331489563,
+    "mse_commandes": 0.019837597385048866
+  },
+  {
+    "epoch": 56,
+    "score_validation": 0.17715253680944443,
+    "accuracy_manoeuvre": 0.9549000263214111,
+    "mse_commandes": 0.019672267138957977
+  },
+  {
+    "epoch": 57,
+    "score_validation": 0.18173168040812016,
+    "accuracy_manoeuvre": 0.9463333487510681,
+    "mse_commandes": 0.021483039483428
+  },
+  {
+    "epoch": 58,
+    "score_validation": 0.15316233225166798,
+    "accuracy_manoeuvre": 0.9570666551589966,
+    "mse_commandes": 0.018156496807932854
+  },
+  {
+    "epoch": 59,
+    "score_validation": 0.1708965301513672,
+    "accuracy_manoeuvre": 0.9536333084106445,
+    "mse_commandes": 0.019978821277618408
+  },
+  {
+    "epoch": 60,
+    "score_validation": 0.15995039604604244,
+    "accuracy_manoeuvre": 0.9722999930381775,
+    "mse_commandes": 0.02044730819761753
+  },
+  {
+    "epoch": 61,
+    "score_validation": 0.17879723943769932,
+    "accuracy_manoeuvre": 0.968666672706604,
+    "mse_commandes": 0.02178592048585415
+  },
+  {
+    "epoch": 62,
+    "score_validation": 0.16545925848186016,
+    "accuracy_manoeuvre": 0.9710000157356262,
+    "mse_commandes": 0.020238282158970833
+  },
+  {
+    "epoch": 63,
+    "score_validation": 0.16018620133399963,
+    "accuracy_manoeuvre": 0.9562000036239624,
+    "mse_commandes": 0.020693674683570862
+  },
+  {
+    "epoch": 64,
+    "score_validation": 0.15994996391236782,
+    "accuracy_manoeuvre": 0.9576666951179504,
+    "mse_commandes": 0.01840202696621418
+  },
+  {
+    "epoch": 65,
+    "score_validation": 0.16293359734117985,
+    "accuracy_manoeuvre": 0.9502000212669373,
+    "mse_commandes": 0.01972704939544201
+  },
+  {
+    "epoch": 66,
+    "score_validation": 0.164754593744874,
+    "accuracy_manoeuvre": 0.9571999907493591,
+    "mse_commandes": 0.019488459452986717
+  },
+  {
+    "epoch": 67,
+    "score_validation": 0.15814055129885674,
+    "accuracy_manoeuvre": 0.9523666501045227,
+    "mse_commandes": 0.019244294613599777
+  },
+  {
+    "epoch": 68,
+    "score_validation": 0.16092406027019024,
+    "accuracy_manoeuvre": 0.9570000171661377,
+    "mse_commandes": 0.01918494887650013
+  },
+  {
+    "epoch": 69,
+    "score_validation": 0.1565137580037117,
+    "accuracy_manoeuvre": 0.9713000059127808,
+    "mse_commandes": 0.018725506961345673
+  },
+  {
+    "epoch": 70,
+    "score_validation": 0.17818577773869038,
+    "accuracy_manoeuvre": 0.9537666440010071,
+    "mse_commandes": 0.01906420849263668
+  },
+  {
+    "epoch": 71,
+    "score_validation": 0.14868539571762085,
+    "accuracy_manoeuvre": 0.9731666445732117,
+    "mse_commandes": 0.018665790557861328
+  },
+  {
+    "epoch": 72,
+    "score_validation": 0.1546373199671507,
+    "accuracy_manoeuvre": 0.9566333293914795,
+    "mse_commandes": 0.017796659842133522
+  },
+  {
+    "epoch": 73,
+    "score_validation": 0.15101262740790844,
+    "accuracy_manoeuvre": 0.9509000182151794,
+    "mse_commandes": 0.01797967590391636
+  },
+  {
+    "epoch": 74,
+    "score_validation": 0.16473888605833054,
+    "accuracy_manoeuvre": 0.9565666913986206,
+    "mse_commandes": 0.019861958920955658
+  },
+  {
+    "epoch": 75,
+    "score_validation": 0.15255704894661903,
+    "accuracy_manoeuvre": 0.9592000246047974,
+    "mse_commandes": 0.018081944435834885
+  },
+  {
+    "epoch": 76,
+    "score_validation": 0.147640073671937,
+    "accuracy_manoeuvre": 0.9728666543960571,
+    "mse_commandes": 0.0187970157712698
+  },
+  {
+    "epoch": 77,
+    "score_validation": 0.16611881740391254,
+    "accuracy_manoeuvre": 0.9507333040237427,
+    "mse_commandes": 0.018443448469042778
+  },
+  {
+    "epoch": 78,
+    "score_validation": 0.13588430173695087,
+    "accuracy_manoeuvre": 0.9610666632652283,
+    "mse_commandes": 0.01621520332992077
+  },
+  {
+    "epoch": 79,
+    "score_validation": 0.15413234196603298,
+    "accuracy_manoeuvre": 0.9577666521072388,
+    "mse_commandes": 0.01957559771835804
+  },
+  {
+    "epoch": 80,
+    "score_validation": 0.15288075432181358,
+    "accuracy_manoeuvre": 0.9667666554450989,
+    "mse_commandes": 0.019160326570272446
+  },
+  {
+    "epoch": 81,
+    "score_validation": 0.15277412347495556,
+    "accuracy_manoeuvre": 0.9661333560943604,
+    "mse_commandes": 0.018575312569737434
+  },
+  {
+    "epoch": 82,
+    "score_validation": 0.13583855889737606,
+    "accuracy_manoeuvre": 0.9754999876022339,
+    "mse_commandes": 0.017194123938679695
+  },
+  {
+    "epoch": 83,
+    "score_validation": 0.1440480574965477,
+    "accuracy_manoeuvre": 0.9682999849319458,
+    "mse_commandes": 0.019265279173851013
+  },
+  {
+    "epoch": 84,
+    "score_validation": 0.15617500245571136,
+    "accuracy_manoeuvre": 0.973466694355011,
+    "mse_commandes": 0.020722001791000366
+  },
+  {
+    "epoch": 85,
+    "score_validation": 0.1511622630059719,
+    "accuracy_manoeuvre": 0.9610666632652283,
+    "mse_commandes": 0.018260326236486435
+  },
+  {
+    "epoch": 86,
+    "score_validation": 0.15179087780416012,
+    "accuracy_manoeuvre": 0.9673666954040527,
+    "mse_commandes": 0.017751196399331093
+  },
+  {
+    "epoch": 87,
+    "score_validation": 0.14015627093613148,
+    "accuracy_manoeuvre": 0.9739333391189575,
+    "mse_commandes": 0.01818673126399517
+  },
+  {
+    "epoch": 88,
+    "score_validation": 0.13305122032761574,
+    "accuracy_manoeuvre": 0.9756666421890259,
+    "mse_commandes": 0.01655016466975212
+  },
+  {
+    "epoch": 89,
+    "score_validation": 0.16360130347311497,
+    "accuracy_manoeuvre": 0.9538000226020813,
+    "mse_commandes": 0.016803083941340446
+  },
+  {
+    "epoch": 90,
+    "score_validation": 0.1556830257177353,
+    "accuracy_manoeuvre": 0.9659333229064941,
+    "mse_commandes": 0.01776282489299774
+  },
+  {
+    "epoch": 91,
+    "score_validation": 0.14332339353859425,
+    "accuracy_manoeuvre": 0.9740333557128906,
+    "mse_commandes": 0.018004490062594414
+  },
+  {
+    "epoch": 92,
+    "score_validation": 0.141069108620286,
+    "accuracy_manoeuvre": 0.9740999937057495,
+    "mse_commandes": 0.01701887510716915
+  },
+  {
+    "epoch": 93,
+    "score_validation": 0.15782950818538666,
+    "accuracy_manoeuvre": 0.9509999752044678,
+    "mse_commandes": 0.01753491908311844
+  },
+  {
+    "epoch": 94,
+    "score_validation": 0.15267188102006912,
+    "accuracy_manoeuvre": 0.9674999713897705,
+    "mse_commandes": 0.017612189054489136
+  },
+  {
+    "epoch": 95,
+    "score_validation": 0.132836839184165,
+    "accuracy_manoeuvre": 0.974399983882904,
+    "mse_commandes": 0.017800593748688698
+  },
+  {
+    "epoch": 96,
+    "score_validation": 0.16003012657165527,
+    "accuracy_manoeuvre": 0.9537000060081482,
+    "mse_commandes": 0.016286075115203857
+  },
+  {
+    "epoch": 97,
+    "score_validation": 0.14050143957138062,
+    "accuracy_manoeuvre": 0.9601666927337646,
+    "mse_commandes": 0.01776016503572464
+  },
+  {
+    "epoch": 98,
+    "score_validation": 0.12982245907187462,
+    "accuracy_manoeuvre": 0.9737333059310913,
+    "mse_commandes": 0.016996849328279495
+  },
+  {
+    "epoch": 99,
+    "score_validation": 0.14213853888213634,
+    "accuracy_manoeuvre": 0.9601333141326904,
+    "mse_commandes": 0.017999308183789253
+  },
+  {
+    "epoch": 100,
+    "score_validation": 0.15098032169044018,
+    "accuracy_manoeuvre": 0.9678666591644287,
+    "mse_commandes": 0.01717541553080082
+  },
+  {
+    "epoch": 101,
+    "score_validation": 0.1311134360730648,
+    "accuracy_manoeuvre": 0.9748666882514954,
+    "mse_commandes": 0.018274303525686264
+  },
+  {
+    "epoch": 102,
+    "score_validation": 0.12459973804652691,
+    "accuracy_manoeuvre": 0.9707666635513306,
+    "mse_commandes": 0.015059256926178932
+  },
+  {
+    "epoch": 103,
+    "score_validation": 0.13765227608382702,
+    "accuracy_manoeuvre": 0.9535333514213562,
+    "mse_commandes": 0.016878636553883553
+  },
+  {
+    "epoch": 104,
+    "score_validation": 0.13258889317512512,
+    "accuracy_manoeuvre": 0.9755333065986633,
+    "mse_commandes": 0.01649056375026703
+  },
+  {
+    "epoch": 105,
+    "score_validation": 0.14524324424564838,
+    "accuracy_manoeuvre": 0.9519000053405762,
+    "mse_commandes": 0.01645837537944317
+  },
+  {
+    "epoch": 106,
+    "score_validation": 0.14323131926357746,
+    "accuracy_manoeuvre": 0.9726999998092651,
+    "mse_commandes": 0.01805025152862072
+  },
+  {
+    "epoch": 107,
+    "score_validation": 0.13103176839649677,
+    "accuracy_manoeuvre": 0.9750666618347168,
+    "mse_commandes": 0.017524821683764458
+  },
+  {
+    "epoch": 108,
+    "score_validation": 0.11417374946177006,
+    "accuracy_manoeuvre": 0.9775000214576721,
+    "mse_commandes": 0.014827443286776543
+  },
+  {
+    "epoch": 109,
+    "score_validation": 0.14516919292509556,
+    "accuracy_manoeuvre": 0.9537000060081482,
+    "mse_commandes": 0.01644599251449108
+  },
+  {
+    "epoch": 110,
+    "score_validation": 0.1401630938053131,
+    "accuracy_manoeuvre": 0.9596333503723145,
+    "mse_commandes": 0.017026573419570923
+  },
+  {
+    "epoch": 111,
+    "score_validation": 0.1382614430040121,
+    "accuracy_manoeuvre": 0.9617000222206116,
+    "mse_commandes": 0.015657955780625343
+  },
+  {
+    "epoch": 112,
+    "score_validation": 0.125558128580451,
+    "accuracy_manoeuvre": 0.9759666919708252,
+    "mse_commandes": 0.01612633652985096
+  },
+  {
+    "epoch": 113,
+    "score_validation": 0.12385743856430054,
+    "accuracy_manoeuvre": 0.972000002861023,
+    "mse_commandes": 0.01604495942592621
+  },
+  {
+    "epoch": 114,
+    "score_validation": 0.1269995030015707,
+    "accuracy_manoeuvre": 0.9701333045959473,
+    "mse_commandes": 0.01598130352795124
+  },
+  {
+    "epoch": 115,
+    "score_validation": 0.14770209975540638,
+    "accuracy_manoeuvre": 0.9555000066757202,
+    "mse_commandes": 0.015636494383215904
+  },
+  {
+    "epoch": 116,
+    "score_validation": 0.13754595257341862,
+    "accuracy_manoeuvre": 0.9689666628837585,
+    "mse_commandes": 0.016604235395789146
+  },
+  {
+    "epoch": 117,
+    "score_validation": 0.15122856758534908,
+    "accuracy_manoeuvre": 0.9609666466712952,
+    "mse_commandes": 0.01841610111296177
+  },
+  {
+    "epoch": 118,
+    "score_validation": 0.13387074880301952,
+    "accuracy_manoeuvre": 0.9686999917030334,
+    "mse_commandes": 0.016510890796780586
+  },
+  {
+    "epoch": 119,
+    "score_validation": 0.11773980502039194,
+    "accuracy_manoeuvre": 0.9773333072662354,
+    "mse_commandes": 0.015504944138228893
+  },
+  {
+    "epoch": 120,
+    "score_validation": 0.1279203537851572,
+    "accuracy_manoeuvre": 0.9763333201408386,
+    "mse_commandes": 0.016570357605814934
+  },
+  {
+    "epoch": 121,
+    "score_validation": 0.1382430773228407,
+    "accuracy_manoeuvre": 0.9680333137512207,
+    "mse_commandes": 0.0166619960218668
+  },
+  {
+    "epoch": 122,
+    "score_validation": 0.135868476703763,
+    "accuracy_manoeuvre": 0.9691666960716248,
+    "mse_commandes": 0.016107892617583275
+  },
+  {
+    "epoch": 123,
+    "score_validation": 0.1225104546174407,
+    "accuracy_manoeuvre": 0.9762333035469055,
+    "mse_commandes": 0.014786054380238056
+  },
+  {
+    "epoch": 124,
+    "score_validation": 0.12000550236552954,
+    "accuracy_manoeuvre": 0.9632999897003174,
+    "mse_commandes": 0.01500962395220995
+  },
+  {
+    "epoch": 125,
+    "score_validation": 0.13005024380981922,
+    "accuracy_manoeuvre": 0.9552666544914246,
+    "mse_commandes": 0.014669818803668022
+  },
+  {
+    "epoch": 126,
+    "score_validation": 0.1328293439000845,
+    "accuracy_manoeuvre": 0.9675666689872742,
+    "mse_commandes": 0.015777291730046272
+  },
+  {
+    "epoch": 127,
+    "score_validation": 0.14103123731911182,
+    "accuracy_manoeuvre": 0.955133318901062,
+    "mse_commandes": 0.01807483099400997
+  },
+  {
+    "epoch": 128,
+    "score_validation": 0.1255686590448022,
+    "accuracy_manoeuvre": 0.9764999747276306,
+    "mse_commandes": 0.015603008680045605
+  },
+  {
+    "epoch": 129,
+    "score_validation": 0.12746954709291458,
+    "accuracy_manoeuvre": 0.9760666489601135,
+    "mse_commandes": 0.016292408108711243
+  },
+  {
+    "epoch": 130,
+    "score_validation": 0.11365736462175846,
+    "accuracy_manoeuvre": 0.9774666428565979,
+    "mse_commandes": 0.01540004275739193
+  },
+  {
+    "epoch": 131,
+    "score_validation": 0.1434466252103448,
+    "accuracy_manoeuvre": 0.9550333619117737,
+    "mse_commandes": 0.015504221431910992
+  },
+  {
+    "epoch": 132,
+    "score_validation": 0.12416352890431881,
+    "accuracy_manoeuvre": 0.9625999927520752,
+    "mse_commandes": 0.01464013196527958
+  },
+  {
+    "epoch": 133,
+    "score_validation": 0.12496393639594316,
+    "accuracy_manoeuvre": 0.970466673374176,
+    "mse_commandes": 0.015112235210835934
+  },
+  {
+    "epoch": 134,
+    "score_validation": 0.12788463942706585,
+    "accuracy_manoeuvre": 0.9617000222206116,
+    "mse_commandes": 0.01580834574997425
+  },
+  {
+    "epoch": 135,
+    "score_validation": 0.14636639691889286,
+    "accuracy_manoeuvre": 0.9538666605949402,
+    "mse_commandes": 0.015580346807837486
+  },
+  {
+    "epoch": 136,
+    "score_validation": 0.12757080234587193,
+    "accuracy_manoeuvre": 0.9559000134468079,
+    "mse_commandes": 0.015077030286192894
+  },
+  {
+    "epoch": 137,
+    "score_validation": 0.1349153220653534,
+    "accuracy_manoeuvre": 0.9559000134468079,
+    "mse_commandes": 0.015427298843860626
+  },
+  {
+    "epoch": 138,
+    "score_validation": 0.1208497192710638,
+    "accuracy_manoeuvre": 0.977733314037323,
+    "mse_commandes": 0.016683252528309822
+  },
+  {
+    "epoch": 139,
+    "score_validation": 0.12185783125460148,
+    "accuracy_manoeuvre": 0.9703666567802429,
+    "mse_commandes": 0.014372317120432854
+  },
+  {
+    "epoch": 140,
+    "score_validation": 0.12186601758003235,
+    "accuracy_manoeuvre": 0.9765666723251343,
+    "mse_commandes": 0.015901684761047363
+  },
+  {
+    "epoch": 141,
+    "score_validation": 0.13526229932904243,
+    "accuracy_manoeuvre": 0.9588000178337097,
+    "mse_commandes": 0.014843996614217758
+  },
+  {
+    "epoch": 142,
+    "score_validation": 0.12603214103728533,
+    "accuracy_manoeuvre": 0.9627333283424377,
+    "mse_commandes": 0.015137768350541592
+  },
+  {
+    "epoch": 143,
+    "score_validation": 0.1132138455286622,
+    "accuracy_manoeuvre": 0.9791666865348816,
+    "mse_commandes": 0.015050227753818035
+  },
+  {
+    "epoch": 144,
+    "score_validation": 0.1264272965490818,
+    "accuracy_manoeuvre": 0.9625333547592163,
+    "mse_commandes": 0.015680138021707535
+  },
+  {
+    "epoch": 145,
+    "score_validation": 0.11902112886309624,
+    "accuracy_manoeuvre": 0.9707333445549011,
+    "mse_commandes": 0.014628592878580093
+  },
+  {
+    "epoch": 146,
+    "score_validation": 0.11747212149202824,
+    "accuracy_manoeuvre": 0.9648666381835938,
+    "mse_commandes": 0.01570061407983303
+  },
+  {
+    "epoch": 147,
+    "score_validation": 0.11908671353012323,
+    "accuracy_manoeuvre": 0.9765333533287048,
+    "mse_commandes": 0.014424021355807781
+  },
+  {
+    "epoch": 148,
+    "score_validation": 0.115549486130476,
+    "accuracy_manoeuvre": 0.9777666926383972,
+    "mse_commandes": 0.015283551067113876
+  },
+  {
+    "epoch": 149,
+    "score_validation": 0.12189662549644709,
+    "accuracy_manoeuvre": 0.9754999876022339,
+    "mse_commandes": 0.015166985802352428
+  },
+  {
+    "epoch": 150,
+    "score_validation": 0.13312961999326944,
+    "accuracy_manoeuvre": 0.9556666612625122,
+    "mse_commandes": 0.01538835745304823
+  },
+  {
+    "epoch": 151,
+    "score_validation": 0.11488116439431906,
+    "accuracy_manoeuvre": 0.965499997138977,
+    "mse_commandes": 0.013568085618317127
+  },
+  {
+    "epoch": 152,
+    "score_validation": 0.12138446792960167,
+    "accuracy_manoeuvre": 0.9717000126838684,
+    "mse_commandes": 0.015317749232053757
+  },
+  {
+    "epoch": 153,
+    "score_validation": 0.11873026378452778,
+    "accuracy_manoeuvre": 0.9723333120346069,
+    "mse_commandes": 0.014832137152552605
+  },
+  {
+    "epoch": 154,
+    "score_validation": 0.12861901614814997,
+    "accuracy_manoeuvre": 0.9626666903495789,
+    "mse_commandes": 0.015536810271441936
+  },
+  {
+    "epoch": 155,
+    "score_validation": 0.1409882428124547,
+    "accuracy_manoeuvre": 0.9559000134468079,
+    "mse_commandes": 0.014333180151879787
+  },
+  {
+    "epoch": 156,
+    "score_validation": 0.1269632587209344,
+    "accuracy_manoeuvre": 0.9589666724205017,
+    "mse_commandes": 0.013773779384791851
+  },
+  {
+    "epoch": 157,
+    "score_validation": 0.12123203463852406,
+    "accuracy_manoeuvre": 0.977400004863739,
+    "mse_commandes": 0.0160419549793005
+  },
+  {
+    "epoch": 158,
+    "score_validation": 0.12431965209543705,
+    "accuracy_manoeuvre": 0.9577666521072388,
+    "mse_commandes": 0.014350159093737602
+  },
+  {
+    "epoch": 159,
+    "score_validation": 0.1226337319239974,
+    "accuracy_manoeuvre": 0.9650999903678894,
+    "mse_commandes": 0.015321713872253895
+  },
+  {
+    "epoch": 160,
+    "score_validation": 0.11875926330685616,
+    "accuracy_manoeuvre": 0.9725666642189026,
+    "mse_commandes": 0.013894770294427872
+  },
+  {
+    "epoch": 161,
+    "score_validation": 0.11697610933333635,
+    "accuracy_manoeuvre": 0.9784666895866394,
+    "mse_commandes": 0.015304028056561947
+  },
+  {
+    "epoch": 162,
+    "score_validation": 0.1236433144658804,
+    "accuracy_manoeuvre": 0.9757333397865295,
+    "mse_commandes": 0.01569165475666523
+  },
+  {
+    "epoch": 163,
+    "score_validation": 0.13519501499831676,
+    "accuracy_manoeuvre": 0.9566333293914795,
+    "mse_commandes": 0.015641996636986732
+  },
+  {
+    "epoch": 164,
+    "score_validation": 0.13614070042967796,
+    "accuracy_manoeuvre": 0.9539666771888733,
+    "mse_commandes": 0.015168566256761551
+  },
+  {
+    "epoch": 165,
+    "score_validation": 0.12594681978225708,
+    "accuracy_manoeuvre": 0.961899995803833,
+    "mse_commandes": 0.015851818025112152
+  },
+  {
+    "epoch": 166,
+    "score_validation": 0.12054821755737066,
+    "accuracy_manoeuvre": 0.9646999835968018,
+    "mse_commandes": 0.015303288586437702
+  },
+  {
+    "epoch": 167,
+    "score_validation": 0.134183032438159,
+    "accuracy_manoeuvre": 0.9748333096504211,
+    "mse_commandes": 0.016768107190728188
+  },
+  {
+    "epoch": 168,
+    "score_validation": 0.12496797554194927,
+    "accuracy_manoeuvre": 0.9575333595275879,
+    "mse_commandes": 0.014567116275429726
+  },
+  {
+    "epoch": 169,
+    "score_validation": 0.12183281499892473,
+    "accuracy_manoeuvre": 0.9556000232696533,
+    "mse_commandes": 0.015003792010247707
+  },
+  {
+    "epoch": 170,
+    "score_validation": 0.11667788680642843,
+    "accuracy_manoeuvre": 0.9777666926383972,
+    "mse_commandes": 0.014460054226219654
+  },
+  {
+    "epoch": 171,
+    "score_validation": 0.12052211631089449,
+    "accuracy_manoeuvre": 0.9639999866485596,
+    "mse_commandes": 0.015147133730351925
+  },
+  {
+    "epoch": 172,
+    "score_validation": 0.133134544827044,
+    "accuracy_manoeuvre": 0.9624666571617126,
+    "mse_commandes": 0.014715964905917645
+  },
+  {
+    "epoch": 173,
+    "score_validation": 0.1076913122087717,
+    "accuracy_manoeuvre": 0.9796000123023987,
+    "mse_commandes": 0.014212382957339287
+  },
+  {
+    "epoch": 174,
+    "score_validation": 0.12739290576428175,
+    "accuracy_manoeuvre": 0.9555333256721497,
+    "mse_commandes": 0.014280826784670353
+  },
+  {
+    "epoch": 175,
+    "score_validation": 0.1317743444815278,
+    "accuracy_manoeuvre": 0.9626333117485046,
+    "mse_commandes": 0.01521205436438322
+  },
+  {
+    "epoch": 176,
+    "score_validation": 0.13333243411034346,
+    "accuracy_manoeuvre": 0.9587000012397766,
+    "mse_commandes": 0.013824046589434147
+  },
+  {
+    "epoch": 177,
+    "score_validation": 0.1377642946317792,
+    "accuracy_manoeuvre": 0.9582666754722595,
+    "mse_commandes": 0.014797269366681576
+  },
+  {
+    "epoch": 178,
+    "score_validation": 0.11494836863130331,
+    "accuracy_manoeuvre": 0.965833306312561,
+    "mse_commandes": 0.013264504261314869
+  },
+  {
+    "epoch": 179,
+    "score_validation": 0.1142729502171278,
+    "accuracy_manoeuvre": 0.9789000153541565,
+    "mse_commandes": 0.013888033106923103
+  },
+  {
+    "epoch": 180,
+    "score_validation": 0.1356452638283372,
+    "accuracy_manoeuvre": 0.958633303642273,
+    "mse_commandes": 0.01380415540188551
+  },
+  {
+    "epoch": 181,
+    "score_validation": 0.12444118224084377,
+    "accuracy_manoeuvre": 0.9589333534240723,
+    "mse_commandes": 0.013510705903172493
+  },
+  {
+    "epoch": 182,
+    "score_validation": 0.13641426898539066,
+    "accuracy_manoeuvre": 0.9593333601951599,
+    "mse_commandes": 0.015013260766863823
+  },
+  {
+    "epoch": 183,
+    "score_validation": 0.1076653441414237,
+    "accuracy_manoeuvre": 0.9672666788101196,
+    "mse_commandes": 0.013098028488457203
+  },
+  {
+    "epoch": 184,
+    "score_validation": 0.10630323179066181,
+    "accuracy_manoeuvre": 0.9803666472434998,
+    "mse_commandes": 0.013824863359332085
+  },
+  {
+    "epoch": 185,
+    "score_validation": 0.1375525500625372,
+    "accuracy_manoeuvre": 0.9585000276565552,
+    "mse_commandes": 0.014762306585907936
+  },
+  {
+    "epoch": 186,
+    "score_validation": 0.11894695088267326,
+    "accuracy_manoeuvre": 0.9642000198364258,
+    "mse_commandes": 0.013659413903951645
+  },
+  {
+    "epoch": 187,
+    "score_validation": 0.12081883754581213,
+    "accuracy_manoeuvre": 0.9593333601951599,
+    "mse_commandes": 0.013953362591564655
+  },
+  {
+    "epoch": 188,
+    "score_validation": 0.1154165705665946,
+    "accuracy_manoeuvre": 0.9652000069618225,
+    "mse_commandes": 0.014571075327694416
+  },
+  {
+    "epoch": 189,
+    "score_validation": 0.11308471020311117,
+    "accuracy_manoeuvre": 0.9653333425521851,
+    "mse_commandes": 0.013582614250481129
+  },
+  {
+    "epoch": 190,
+    "score_validation": 0.1303679160773754,
+    "accuracy_manoeuvre": 0.9571999907493591,
+    "mse_commandes": 0.014372643083333969
+  },
+  {
+    "epoch": 191,
+    "score_validation": 0.10443158634006977,
+    "accuracy_manoeuvre": 0.9797999858856201,
+    "mse_commandes": 0.013908563181757927
+  },
+  {
+    "epoch": 192,
+    "score_validation": 0.11382186319679022,
+    "accuracy_manoeuvre": 0.9661333560943604,
+    "mse_commandes": 0.012817283160984516
+  },
+  {
+    "epoch": 193,
+    "score_validation": 0.1299782320857048,
+    "accuracy_manoeuvre": 0.9613999724388123,
+    "mse_commandes": 0.015412218868732452
+  },
+  {
+    "epoch": 194,
+    "score_validation": 0.11040869262069464,
+    "accuracy_manoeuvre": 0.9655666947364807,
+    "mse_commandes": 0.012944777496159077
+  },
+  {
+    "epoch": 195,
+    "score_validation": 0.1254995334893465,
+    "accuracy_manoeuvre": 0.9562666416168213,
+    "mse_commandes": 0.014716511592268944
+  },
+  {
+    "epoch": 196,
+    "score_validation": 0.10620928555727005,
+    "accuracy_manoeuvre": 0.9796333312988281,
+    "mse_commandes": 0.013528287410736084
+  },
+  {
+    "epoch": 197,
+    "score_validation": 0.1181812109425664,
+    "accuracy_manoeuvre": 0.9595000147819519,
+    "mse_commandes": 0.013848676346242428
+  },
+  {
+    "epoch": 198,
+    "score_validation": 0.11058376356959343,
+    "accuracy_manoeuvre": 0.9789000153541565,
+    "mse_commandes": 0.01498708501458168
+  },
+  {
+    "epoch": 199,
+    "score_validation": 0.10787372756749392,
+    "accuracy_manoeuvre": 0.9789000153541565,
+    "mse_commandes": 0.014396286569535732
+  },
+  {
+    "epoch": 200,
+    "score_validation": 0.111435835249722,
+    "accuracy_manoeuvre": 0.9778000116348267,
+    "mse_commandes": 0.015149212442338467
+  },
+  {
+    "epoch": 201,
+    "score_validation": 0.10875548329204321,
+    "accuracy_manoeuvre": 0.9799333214759827,
+    "mse_commandes": 0.012815919704735279
+  },
+  {
+    "epoch": 202,
+    "score_validation": 0.12245688401162624,
+    "accuracy_manoeuvre": 0.9576666951179504,
+    "mse_commandes": 0.013700829818844795
+  },
+  {
+    "epoch": 203,
+    "score_validation": 0.11092793382704258,
+    "accuracy_manoeuvre": 0.9662333130836487,
+    "mse_commandes": 0.013904077932238579
+  },
+  {
+    "epoch": 204,
+    "score_validation": 0.11963571328669786,
+    "accuracy_manoeuvre": 0.9787333607673645,
+    "mse_commandes": 0.015093467198312283
+  },
+  {
+    "epoch": 205,
+    "score_validation": 0.12639406323432922,
+    "accuracy_manoeuvre": 0.9650999903678894,
+    "mse_commandes": 0.013641558587551117
+  },
+  {
+    "epoch": 206,
+    "score_validation": 0.1263773925602436,
+    "accuracy_manoeuvre": 0.9779000282287598,
+    "mse_commandes": 0.01588384434580803
+  },
+  {
+    "epoch": 207,
+    "score_validation": 0.1099787363782525,
+    "accuracy_manoeuvre": 0.9749000072479248,
+    "mse_commandes": 0.013491715304553509
+  },
+  {
+    "epoch": 208,
+    "score_validation": 0.1288374587893486,
+    "accuracy_manoeuvre": 0.9585999846458435,
+    "mse_commandes": 0.01341259479522705
+  },
+  {
+    "epoch": 209,
+    "score_validation": 0.11156745348125696,
+    "accuracy_manoeuvre": 0.9664333462715149,
+    "mse_commandes": 0.014014001004397869
+  },
+  {
+    "epoch": 210,
+    "score_validation": 0.11192179657518864,
+    "accuracy_manoeuvre": 0.9747333526611328,
+    "mse_commandes": 0.01379268430173397
+  },
+  {
+    "epoch": 211,
+    "score_validation": 0.1317416187375784,
+    "accuracy_manoeuvre": 0.9652000069618225,
+    "mse_commandes": 0.014568017795681953
+  },
+  {
+    "epoch": 212,
+    "score_validation": 0.11006514634937048,
+    "accuracy_manoeuvre": 0.9673666954040527,
+    "mse_commandes": 0.013400119729340076
+  },
+  {
+    "epoch": 213,
+    "score_validation": 0.11844498943537474,
+    "accuracy_manoeuvre": 0.9626666903495789,
+    "mse_commandes": 0.01441128645092249
+  },
+  {
+    "epoch": 214,
+    "score_validation": 0.11667699553072453,
+    "accuracy_manoeuvre": 0.9659000039100647,
+    "mse_commandes": 0.013389145955443382
+  },
+  {
+    "epoch": 215,
+    "score_validation": 0.09983576368540525,
+    "accuracy_manoeuvre": 0.9809666872024536,
+    "mse_commandes": 0.012516153044998646
+  },
+  {
+    "epoch": 216,
+    "score_validation": 0.1140141487121582,
+    "accuracy_manoeuvre": 0.9641666412353516,
+    "mse_commandes": 0.014080248773097992
+  },
+  {
+    "epoch": 217,
+    "score_validation": 0.1681536938995123,
+    "accuracy_manoeuvre": 0.9559666514396667,
+    "mse_commandes": 0.013560878112912178
+  },
+  {
+    "epoch": 218,
+    "score_validation": 0.11672572791576385,
+    "accuracy_manoeuvre": 0.9598000049591064,
+    "mse_commandes": 0.01317182183265686
+  },
+  {
+    "epoch": 219,
+    "score_validation": 0.12094453070312738,
+    "accuracy_manoeuvre": 0.9597333073616028,
+    "mse_commandes": 0.013414005748927593
+  },
+  {
+    "epoch": 220,
+    "score_validation": 0.11784902028739452,
+    "accuracy_manoeuvre": 0.964033305644989,
+    "mse_commandes": 0.013302894309163094
+  },
+  {
+    "epoch": 221,
+    "score_validation": 0.11107616405934095,
+    "accuracy_manoeuvre": 0.9602000117301941,
+    "mse_commandes": 0.01205266360193491
+  },
+  {
+    "epoch": 222,
+    "score_validation": 0.10546402353793383,
+    "accuracy_manoeuvre": 0.9790999889373779,
+    "mse_commandes": 0.014124556444585323
+  },
+  {
+    "epoch": 223,
+    "score_validation": 0.13472307194024324,
+    "accuracy_manoeuvre": 0.9588333368301392,
+    "mse_commandes": 0.013474180363118649
+  },
+  {
+    "epoch": 224,
+    "score_validation": 0.10472116712480783,
+    "accuracy_manoeuvre": 0.9812666773796082,
+    "mse_commandes": 0.01270523201674223
+  },
+  {
+    "epoch": 225,
+    "score_validation": 0.11035151407122612,
+    "accuracy_manoeuvre": 0.9589666724205017,
+    "mse_commandes": 0.012650024145841599
+  },
+  {
+    "epoch": 226,
+    "score_validation": 0.12930700834840536,
+    "accuracy_manoeuvre": 0.9595666527748108,
+    "mse_commandes": 0.01293973345309496
+  },
+  {
+    "epoch": 227,
+    "score_validation": 0.12152987811714411,
+    "accuracy_manoeuvre": 0.9640666842460632,
+    "mse_commandes": 0.015381301753222942
+  },
+  {
+    "epoch": 228,
+    "score_validation": 0.0979483388364315,
+    "accuracy_manoeuvre": 0.9764666557312012,
+    "mse_commandes": 0.012713726609945297
+  },
+  {
+    "epoch": 229,
+    "score_validation": 0.10100194066762924,
+    "accuracy_manoeuvre": 0.9750666618347168,
+    "mse_commandes": 0.012595467269420624
+  },
+  {
+    "epoch": 230,
+    "score_validation": 0.11009221896529198,
+    "accuracy_manoeuvre": 0.9664000272750854,
+    "mse_commandes": 0.01356520876288414
+  },
+  {
+    "epoch": 231,
+    "score_validation": 0.11607774905860424,
+    "accuracy_manoeuvre": 0.9669333100318909,
+    "mse_commandes": 0.01305808313190937
+  },
+  {
+    "epoch": 232,
+    "score_validation": 0.0945098977535963,
+    "accuracy_manoeuvre": 0.9815333485603333,
+    "mse_commandes": 0.01253771223127842
+  },
+  {
+    "epoch": 233,
+    "score_validation": 0.13030143920332193,
+    "accuracy_manoeuvre": 0.95660001039505,
+    "mse_commandes": 0.01311840396374464
+  },
+  {
+    "epoch": 234,
+    "score_validation": 0.0986243225634098,
+    "accuracy_manoeuvre": 0.9809666872024536,
+    "mse_commandes": 0.013575740158557892
+  },
+  {
+    "epoch": 235,
+    "score_validation": 0.10297336988151073,
+    "accuracy_manoeuvre": 0.9824333190917969,
+    "mse_commandes": 0.013530241325497627
+  },
+  {
+    "epoch": 236,
+    "score_validation": 0.11751357465982437,
+    "accuracy_manoeuvre": 0.9583333134651184,
+    "mse_commandes": 0.013632319867610931
+  },
+  {
+    "epoch": 237,
+    "score_validation": 0.09937864914536476,
+    "accuracy_manoeuvre": 0.9815999865531921,
+    "mse_commandes": 0.012564506381750107
+  },
+  {
+    "epoch": 238,
+    "score_validation": 0.10155097115784883,
+    "accuracy_manoeuvre": 0.9807666540145874,
+    "mse_commandes": 0.013063295744359493
+  },
+  {
+    "epoch": 239,
+    "score_validation": 0.1076405942440033,
+    "accuracy_manoeuvre": 0.9739000201225281,
+    "mse_commandes": 0.013227388262748718
+  },
+  {
+    "epoch": 240,
+    "score_validation": 0.11314345989376307,
+    "accuracy_manoeuvre": 0.9799333214759827,
+    "mse_commandes": 0.014667834155261517
+  },
+  {
+    "epoch": 241,
+    "score_validation": 0.10810778941959143,
+    "accuracy_manoeuvre": 0.9747333526611328,
+    "mse_commandes": 0.013921898789703846
+  },
+  {
+    "epoch": 242,
+    "score_validation": 0.12758966255933046,
+    "accuracy_manoeuvre": 0.9588666558265686,
+    "mse_commandes": 0.013614661060273647
+  },
+  {
+    "epoch": 243,
+    "score_validation": 0.1096796952188015,
+    "accuracy_manoeuvre": 0.9739999771118164,
+    "mse_commandes": 0.012207452207803726
+  },
+  {
+    "epoch": 244,
+    "score_validation": 0.100640251301229,
+    "accuracy_manoeuvre": 0.9806666374206543,
+    "mse_commandes": 0.012440335936844349
+  },
+  {
+    "epoch": 245,
+    "score_validation": 0.12249030731618404,
+    "accuracy_manoeuvre": 0.9728999733924866,
+    "mse_commandes": 0.012224623933434486
+  },
+  {
+    "epoch": 246,
+    "score_validation": 0.0951405968517065,
+    "accuracy_manoeuvre": 0.98253333568573,
+    "mse_commandes": 0.01258583553135395
+  },
+  {
+    "epoch": 247,
+    "score_validation": 0.09298181720077991,
+    "accuracy_manoeuvre": 0.9819333553314209,
+    "mse_commandes": 0.01227441243827343
+  },
+  {
+    "epoch": 248,
+    "score_validation": 0.09858074691146612,
+    "accuracy_manoeuvre": 0.982200026512146,
+    "mse_commandes": 0.013805017806589603
+  },
+  {
+    "epoch": 249,
+    "score_validation": 0.10380421113222837,
+    "accuracy_manoeuvre": 0.9818999767303467,
+    "mse_commandes": 0.013332285918295383
+  },
+  {
+    "epoch": 250,
+    "score_validation": 0.10809896979480982,
+    "accuracy_manoeuvre": 0.9667333364486694,
+    "mse_commandes": 0.012693050317466259
+  },
+  {
+    "epoch": 251,
+    "score_validation": 0.12395000923424959,
+    "accuracy_manoeuvre": 0.9603000283241272,
+    "mse_commandes": 0.013197525404393673
+  },
+  {
+    "epoch": 252,
+    "score_validation": 0.10027186945080757,
+    "accuracy_manoeuvre": 0.9797333478927612,
+    "mse_commandes": 0.013485822826623917
+  },
+  {
+    "epoch": 253,
+    "score_validation": 0.10581167135387659,
+    "accuracy_manoeuvre": 0.9663000106811523,
+    "mse_commandes": 0.012211385183036327
+  },
+  {
+    "epoch": 254,
+    "score_validation": 0.09878071304410696,
+    "accuracy_manoeuvre": 0.975433349609375,
+    "mse_commandes": 0.013429389335215092
+  },
+  {
+    "epoch": 255,
+    "score_validation": 0.10330903995782137,
+    "accuracy_manoeuvre": 0.9743666648864746,
+    "mse_commandes": 0.013865112327039242
+  },
+  {
+    "epoch": 256,
+    "score_validation": 0.12300840206444263,
+    "accuracy_manoeuvre": 0.9739333391189575,
+    "mse_commandes": 0.013386545702815056
+  },
+  {
+    "epoch": 257,
+    "score_validation": 0.09671412780880928,
+    "accuracy_manoeuvre": 0.9825999736785889,
+    "mse_commandes": 0.013750702142715454
+  },
+  {
+    "epoch": 258,
+    "score_validation": 0.09719199873507023,
+    "accuracy_manoeuvre": 0.9760666489601135,
+    "mse_commandes": 0.01256190799176693
+  },
+  {
+    "epoch": 259,
+    "score_validation": 0.10660476516932249,
+    "accuracy_manoeuvre": 0.975766658782959,
+    "mse_commandes": 0.012823761440813541
+  },
+  {
+    "epoch": 260,
+    "score_validation": 0.10114281624555588,
+    "accuracy_manoeuvre": 0.9825666546821594,
+    "mse_commandes": 0.012180611491203308
+  },
+  {
+    "epoch": 261,
+    "score_validation": 0.11715575121343136,
+    "accuracy_manoeuvre": 0.9595999717712402,
+    "mse_commandes": 0.012398475781083107
+  },
+  {
+    "epoch": 262,
+    "score_validation": 0.11334021482616663,
+    "accuracy_manoeuvre": 0.9672999978065491,
+    "mse_commandes": 0.013499918393790722
+  },
+  {
+    "epoch": 263,
+    "score_validation": 0.10447271261364222,
+    "accuracy_manoeuvre": 0.9660999774932861,
+    "mse_commandes": 0.012265491299331188
+  },
+  {
+    "epoch": 264,
+    "score_validation": 0.10751299653202295,
+    "accuracy_manoeuvre": 0.9603000283241272,
+    "mse_commandes": 0.01248121540993452
+  },
+  {
+    "epoch": 265,
+    "score_validation": 0.114249587059021,
+    "accuracy_manoeuvre": 0.9590333104133606,
+    "mse_commandes": 0.01285533607006073
+  },
+  {
+    "epoch": 266,
+    "score_validation": 0.08929454442113638,
+    "accuracy_manoeuvre": 0.9830999970436096,
+    "mse_commandes": 0.012644593603909016
+  },
+  {
+    "epoch": 267,
+    "score_validation": 0.10556762386113405,
+    "accuracy_manoeuvre": 0.9804999828338623,
+    "mse_commandes": 0.012318781577050686
+  },
+  {
+    "epoch": 268,
+    "score_validation": 0.11777138151228428,
+    "accuracy_manoeuvre": 0.9596333503723145,
+    "mse_commandes": 0.012346765026450157
+  },
+  {
+    "epoch": 269,
+    "score_validation": 0.09453745186328888,
+    "accuracy_manoeuvre": 0.9824000000953674,
+    "mse_commandes": 0.012708630412817001
+  },
+  {
+    "epoch": 270,
+    "score_validation": 0.10951215121895075,
+    "accuracy_manoeuvre": 0.9649333357810974,
+    "mse_commandes": 0.013258094899356365
+  },
+  {
+    "epoch": 271,
+    "score_validation": 0.11280901078134775,
+    "accuracy_manoeuvre": 0.9663333296775818,
+    "mse_commandes": 0.012598174624145031
+  },
+  {
+    "epoch": 272,
+    "score_validation": 0.11171238590031862,
+    "accuracy_manoeuvre": 0.9603333473205566,
+    "mse_commandes": 0.012308402918279171
+  },
+  {
+    "epoch": 273,
+    "score_validation": 0.11454085074365139,
+    "accuracy_manoeuvre": 0.959933340549469,
+    "mse_commandes": 0.012409718707203865
+  },
+  {
+    "epoch": 274,
+    "score_validation": 0.10301806125789881,
+    "accuracy_manoeuvre": 0.9606000185012817,
+    "mse_commandes": 0.012425336055457592
+  },
+  {
+    "epoch": 275,
+    "score_validation": 0.11546963732689619,
+    "accuracy_manoeuvre": 0.9655666947364807,
+    "mse_commandes": 0.014456079341471195
+  },
+  {
+    "epoch": 276,
+    "score_validation": 0.10890788771212101,
+    "accuracy_manoeuvre": 0.9607666730880737,
+    "mse_commandes": 0.012442028149962425
+  },
+  {
+    "epoch": 277,
+    "score_validation": 0.11731638293713331,
+    "accuracy_manoeuvre": 0.9677666425704956,
+    "mse_commandes": 0.01251025591045618
+  },
+  {
+    "epoch": 278,
+    "score_validation": 0.10729217622429132,
+    "accuracy_manoeuvre": 0.9671666622161865,
+    "mse_commandes": 0.01182312797755003
+  },
+  {
+    "epoch": 279,
+    "score_validation": 0.11441908776760101,
+    "accuracy_manoeuvre": 0.9682666659355164,
+    "mse_commandes": 0.012046188116073608
+  },
+  {
+    "epoch": 280,
+    "score_validation": 0.10162591841071844,
+    "accuracy_manoeuvre": 0.9692000150680542,
+    "mse_commandes": 0.013010990805923939
+  },
+  {
+    "epoch": 281,
+    "score_validation": 0.1090253833681345,
+    "accuracy_manoeuvre": 0.973466694355011,
+    "mse_commandes": 0.012955239042639732
+  },
+  {
+    "epoch": 282,
+    "score_validation": 0.11265074647963047,
+    "accuracy_manoeuvre": 0.9671000242233276,
+    "mse_commandes": 0.012611402198672295
+  },
+  {
+    "epoch": 283,
+    "score_validation": 0.10908357240259647,
+    "accuracy_manoeuvre": 0.9607999920845032,
+    "mse_commandes": 0.012998213991522789
+  },
+  {
+    "epoch": 284,
+    "score_validation": 0.11719776783138514,
+    "accuracy_manoeuvre": 0.9600666761398315,
+    "mse_commandes": 0.013980950228869915
+  },
+  {
+    "epoch": 285,
+    "score_validation": 0.10102706961333752,
+    "accuracy_manoeuvre": 0.9815333485603333,
+    "mse_commandes": 0.012446517124772072
+  },
+  {
+    "epoch": 286,
+    "score_validation": 0.093685707077384,
+    "accuracy_manoeuvre": 0.9826666712760925,
+    "mse_commandes": 0.011518755927681923
+  },
+  {
+    "epoch": 287,
+    "score_validation": 0.13764362409710884,
+    "accuracy_manoeuvre": 0.9597333073616028,
+    "mse_commandes": 0.012577500194311142
+  },
+  {
+    "epoch": 288,
+    "score_validation": 0.09083701856434345,
+    "accuracy_manoeuvre": 0.9840999841690063,
+    "mse_commandes": 0.011881725862622261
+  },
+  {
+    "epoch": 289,
+    "score_validation": 0.08908841572701931,
+    "accuracy_manoeuvre": 0.9819999933242798,
+    "mse_commandes": 0.011424878612160683
+  },
+  {
+    "epoch": 290,
+    "score_validation": 0.09611593093723059,
+    "accuracy_manoeuvre": 0.9767333269119263,
+    "mse_commandes": 0.011618849821388721
+  },
+  {
+    "epoch": 291,
+    "score_validation": 0.10845568031072617,
+    "accuracy_manoeuvre": 0.9800000190734863,
+    "mse_commandes": 0.014031536877155304
+  },
+  {
+    "epoch": 292,
+    "score_validation": 0.09328374359756708,
+    "accuracy_manoeuvre": 0.9829999804496765,
+    "mse_commandes": 0.012215363793075085
+  },
+  {
+    "epoch": 293,
+    "score_validation": 0.0973538076505065,
+    "accuracy_manoeuvre": 0.9827666878700256,
+    "mse_commandes": 0.011867520399391651
+  },
+  {
+    "epoch": 294,
+    "score_validation": 0.11569090094417334,
+    "accuracy_manoeuvre": 0.960266649723053,
+    "mse_commandes": 0.01384806353598833
+  },
+  {
+    "epoch": 295,
+    "score_validation": 0.1097608795389533,
+    "accuracy_manoeuvre": 0.9764333367347717,
+    "mse_commandes": 0.011557881720364094
+  },
+  {
+    "epoch": 296,
+    "score_validation": 0.10114581417292356,
+    "accuracy_manoeuvre": 0.9675666689872742,
+    "mse_commandes": 0.012028061784803867
+  },
+  {
+    "epoch": 297,
+    "score_validation": 0.09943034779280424,
+    "accuracy_manoeuvre": 0.9821000099182129,
+    "mse_commandes": 0.012945753522217274
+  },
+  {
+    "epoch": 298,
+    "score_validation": 0.09653810132294893,
+    "accuracy_manoeuvre": 0.9815999865531921,
+    "mse_commandes": 0.0128564378246665
+  },
+  {
+    "epoch": 299,
+    "score_validation": 0.10602461453527212,
+    "accuracy_manoeuvre": 0.9613333344459534,
+    "mse_commandes": 0.012297158129513264
+  }
+]

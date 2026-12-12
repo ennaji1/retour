@@ -1,0 +1,18 @@
+{
+  "model_sha256": "2f8b92fa08e1d037a0edcb994ce38c5663894aaff0421f329db624500ade7281",
+  "policy_sha256": "aa94e3d2da4a55603ad810da45836b18443b5b0abd5a3b422f793f9de1093866",
+  "geometry_sha256": "110d164248b613f392c6384560d195122c267014c46eac14b52638ea21bf3a10",
+  "guard_tolerance": [
+    0.006,
+    0.008
+  ],
+  "angle_max_depart_deg": 60,
+  "seed": 121233,
+  "n": 200,
+  "raisons": {
+    "arrivee": 200
+  },
+  "hybride": true,
+  "proportion_supervision": 0.8271854304635762,
+  "source": "cinematique et projection numerique, pas Gazebo"
+}

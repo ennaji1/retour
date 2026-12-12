@@ -1,0 +1,23 @@
+{
+  "equations_OMML": 243,
+  "blocs_equations": 50,
+  "images": 21,
+  "tableaux": 9,
+  "texte_editable": true,
+  "maths_editables": true,
+  "titres_police": "Times New Roman 22/16/13.33 pt",
+  "corps": "Times New Roman 12 pt, couleur automatique",
+  "marges_mm": 23,
+  "theme": [
+    "13522E",
+    "1F774A"
+  ],
+  "fichier_clair": "Retour_station_editable.docx",
+  "variante_sombre": "Retour_station_sombre.docx",
+  "pagination": "Reflow Word ; peut differer du PDF selon les polices du lecteur",
+  "pages_rendu_controle": 27,
+  "numeros_equations": 56,
+  "rendu_clair_verifie": true,
+  "rendu_sombre_verifie": true,
+  "formules_sombres": "Encarts clairs ; objets OMML editables"
+}

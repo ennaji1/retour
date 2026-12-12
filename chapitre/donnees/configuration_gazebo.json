@@ -1,0 +1,58 @@
+{
+  "arguments": {
+    "episodes": 120,
+    "seed": 121234,
+    "modele": "modeles/manoeuvres_base_v2/modele_numpy.npz",
+    "mode": "hybride",
+    "sortie": "gazebo_validation_30_vision410",
+    "timeout": 160
+  },
+  "opencv": "4.10.0",
+  "K_natif": [
+    [
+      939.5149574360745,
+      0.0,
+      662.5682626716413
+    ],
+    [
+      0.0,
+      939.5149574360745,
+      350.02462928995067
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "K_compare": [
+    [
+      939.5149574360745,
+      0.0,
+      662.5682626716413
+    ],
+    [
+      0.0,
+      941.3941884358467,
+      350.02462928995067
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "symetrie": false,
+  "source_entrees": "quatre coins rendus rectifies + dix vitesses issues des joints",
+  "pose_monde_entree_controle": false,
+  "sha256_poids": "2f8b92fa08e1d037a0edcb994ce38c5663894aaff0421f329db624500ade7281",
+  "sha256_sources": {
+    "src/geometrie.py": "110d164248b613f392c6384560d195122c267014c46eac14b52638ea21bf3a10",
+    "src/politique.py": "aa94e3d2da4a55603ad810da45836b18443b5b0abd5a3b422f793f9de1093866",
+    "src/projection.py": "879c9121508f8b6f1302525bddb5b59b51abf1a978e5a149e31cb37eb2fe9c5e",
+    "src/detection.py": "fe4716ed6a016d0e071ae7f066cd3a0a193fa66872fe3d5fb2014dcca01f0b7e",
+    "simulation/evaluer.py": "effbf2bea71089a2efe2c8f80e9e46cea5a889f63aa88a1230e0e3b51a4ac999",
+    "simulation/robot.world": "8cdb0dcab0abeabab8af21df146e031cb0c8045ec01c8ffd83cf123118c6babd",
+    "simulation/interne.sh": "027bdad114966223a172f18fe56421ae39738efb4e84111faa26a64844ca204b"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "methode_reference": "/home/soufiane/Projects/ArUco_Docking/Retour_Station_Reapprentissage",
+  "modele_reference": "modeles/residuel_60_groupes/modele_numpy.npz",
+  "sha256_reference": "c3c4292b890f22188a409ce43cc3ae10d7912f80c971cec6922398d21220deb2",
+  "objectif": "Regenerer les donnees et reentrainer avec nouvelle cible, calibration actuelle et geometrie mesuree",
+  "symetrie": "Aucune: ni departs reflechis, ni augmentation, ni moyenne de deux inferences",
+  "etapes": [
+    "capture cible",
+    "geometrie mesuree",
+    "scene Gazebo et verification cible",
+    "professeur et demonstrations",
+    "reseau de base",
+    "residuel",
+    "chaine hybride et evaluations gauche/droite"
+  ],
+  "poids_reference_modifies": false,
+  "entraînement_nouveau_lance": true,
+  "marche_arriere": "A definir avec les capacites physiques ; aucune exigence imposee a ce stade",
+  "architecture_reference_a_reproduire": "Reseau de choix de manoeuvre (4 logits) et deux sorties de vitesse, puis residuel; supervision geometrique issue des quatre coins"
+}

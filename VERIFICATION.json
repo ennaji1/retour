@@ -1,17 +1,13 @@
 {
-  "date": "2026-12-11",
-  "chapitres": 1,
-  "figures": 20,
-  "test_calibrage_vide": true,
-  "modeles_charges_et_inference_verifiee": true,
-  "pdf": "pdfLaTeX, 22 pages, style Times 12 et couleurs du PDF fourni",
-  "selection": {
-    "neuronal": "4/4 selectionnes; 5/6 campagne complete",
-    "distance": "4/4 critere Sequence"
-  },
-  "video": "81 captures espacees Gazebo, montage de 81 secondes",
-  "empreintes": {
-    "solutions/neuronal/modeles/camera_centre_v2/modele.npz": "3462c704a34ecf655e4121b09e207698bfc06b90e6430ddeffa9cfb499d7b09a",
-    "solutions/distance/modeles/distance_angle/modele.npz": "6dfd8e993b0d9505e737216791ca4047e5a4f98bdbd054ac7f20b0c91c74b3e1"
-  }
+  "date": "2026-12-12",
+  "poids_sha256": "2f8b92fa08e1d037a0edcb994ce38c5663894aaff0421f329db624500ade7281",
+  "validation_gazebo": "30 arriv\u00e9es consecutives archivees, depart seed121234",
+  "pdf_pages": 28,
+  "word_pages_rendu_controle": 27,
+  "equations_word_OMML": 243,
+  "figures_word": 21,
+  "tableaux_word": 9,
+  "firmware_compile": true,
+  "tests_serie_logiciels": 3,
+  "nouveaux_essais_moteurs_realises": false
 }

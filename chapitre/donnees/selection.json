@@ -1,0 +1,41 @@
+{
+  "modele": "modeles/manoeuvres_base_v2/modele_numpy.npz",
+  "commande": "hybride: reseau manoeuvres et vitesses + supervision geometrique depuis coins et retours des roues",
+  "residuel_appris_retenu": false,
+  "symetrie": false,
+  "statut": "30 reussites Gazebo consecutives verifiees",
+  "date": "2026-12-12",
+  "validation": "donnees/gazebo_validation_30_vision410/verification_independante.json",
+  "bilan": "donnees/gazebo_validation_30_vision410/bilan.json",
+  "statistiques": "rapport/statistiques_gazebo.json",
+  "evaluation_numerique": {
+    "seed": 121233,
+    "episodes": 200,
+    "base_seule": 187,
+    "base_plus_residuel": 115,
+    "chaine_hybride": 200
+  },
+  "environnement": {
+    "python": "3.10.12",
+    "opencv_package": "opencv-contrib-python-headless==4.10.0.84",
+    "numpy": "1.21.5",
+    "scipy": "1.8.0",
+    "ROS": "Humble",
+    "Gazebo": "Classic",
+    "installation_vision": "/tmp/retour_opencv_410 dans conteneur ewslni_gpu"
+  },
+  "empreintes": {
+    "modeles/manoeuvres_base_v2/modele_numpy.npz": "2f8b92fa08e1d037a0edcb994ce38c5663894aaff0421f329db624500ade7281",
+    "config/geometrie.json": "ea723a1ab4e9d20ba26ca337b654752f643a323bd414e878a49b446bfd9dbc71",
+    "config/calibration_originale.json": "663f6187337434ac86b8c51a6769730c3cec8072c39807035944bbeeb46e95e2",
+    "config/cible_selectionnee.json": "7ba42d5e03414919216b00db36d774818bbbb91edc96aa4d716d5d6e5bf7751c",
+    "donnees/cible_20261211T230125_997547Z/pose_finale.json": "b7d2dd87966814f486eaa1ab4bd769899e6270b4cdbb4377626225d418ef2a1a",
+    "src/projection.py": "879c9121508f8b6f1302525bddb5b59b51abf1a978e5a149e31cb37eb2fe9c5e",
+    "src/geometrie.py": "110d164248b613f392c6384560d195122c267014c46eac14b52638ea21bf3a10",
+    "src/politique.py": "aa94e3d2da4a55603ad810da45836b18443b5b0abd5a3b422f793f9de1093866",
+    "src/detection.py": "fe4716ed6a016d0e071ae7f066cd3a0a193fa66872fe3d5fb2014dcca01f0b7e",
+    "simulation/robot.world": "8cdb0dcab0abeabab8af21df146e031cb0c8045ec01c8ffd83cf123118c6babd",
+    "simulation/evaluer.py": "effbf2bea71089a2efe2c8f80e9e46cea5a889f63aa88a1230e0e3b51a4ac999",
+    "simulation/interne.sh": "027bdad114966223a172f18fe56421ae39738efb4e84111faa26a64844ca204b"
+  }
+}

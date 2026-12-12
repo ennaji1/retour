@@ -1,0 +1,13 @@
+{
+  "pages": 28,
+  "preambule_identique_rapport_precedent": true,
+  "controle_visuel": "pages1,3,6,13,14,19,25 inspectees; correction des fleches architecture et de la taille apres tableaux",
+  "compilation": "pdfLaTeX deux passes; aucun Overfull ni reference indefinie",
+  "sources_locales_terrain": true,
+  "validation_30": "donnees/gazebo_validation_30_vision410/verification_independante.json",
+  "sha256_pdf": "70596660200fd4c0ebcd86f2feb369cd86ed561933f24c77a477c661e2a74d0b",
+  "pdf_sha256": "b5d2148bece0897a213f0a762ca8c4f062c4c628f8035322c1c9cf83c4a6d330",
+  "pdf_pages": 28,
+  "ajout": "Commande reelle, protocole Arduino, historique encodeurs et temps mesure",
+  "word": "word/VERIFICATION_WORD.json"
+}

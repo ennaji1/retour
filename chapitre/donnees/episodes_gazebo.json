@@ -1,0 +1,662 @@
+[
+  {
+    "episode": 0,
+    "depart": [
+      -0.9239673591293591,
+      0.7860087116755234,
+      -0.5591602565121137
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 1,
+    "duree_sim_s": 41.400000000000006,
+    "duree_reelle_s": 41.710876203000225,
+    "derniere_erreur_max_px": 1.9721065668817614,
+    "pose_finale_evaluation": [
+      -0.0018091439284698696,
+      0.00017911860516793286,
+      -0.0002840621709729398
+    ],
+    "age_image_max_s": 0.13199999999999967,
+    "correction_image_appels": 220,
+    "appels": 366
+  },
+  {
+    "episode": 1,
+    "depart": [
+      -1.1533535646255808,
+      0.8020914072459188,
+      -0.49408383327001903
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 2,
+    "duree_sim_s": 38.50000000000001,
+    "duree_reelle_s": 38.85599500900025,
+    "derniere_erreur_max_px": 2.222066109023725,
+    "pose_finale_evaluation": [
+      -0.0017700717256235315,
+      -3.8509856846017655e-05,
+      1.6519810026763783e-05
+    ],
+    "age_image_max_s": 0.1459999999999937,
+    "correction_image_appels": 222,
+    "appels": 345
+  },
+  {
+    "episode": 2,
+    "depart": [
+      -0.4308544871897547,
+      0.40514720408802707,
+      -0.41636652873860047
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 3,
+    "duree_sim_s": 29.30000000000001,
+    "duree_reelle_s": 29.44272853000075,
+    "derniere_erreur_max_px": 2.104312192529406,
+    "pose_finale_evaluation": [
+      -0.0006206567660931792,
+      0.0009231392672699825,
+      -0.002595540083686331
+    ],
+    "age_image_max_s": 0.132000000000005,
+    "correction_image_appels": 204,
+    "appels": 277
+  },
+  {
+    "episode": 3,
+    "depart": [
+      -0.38438515085094804,
+      -0.44596489919692045,
+      0.5059030581973458
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 4,
+    "duree_sim_s": 32.35000000000001,
+    "duree_reelle_s": 32.56090676200074,
+    "derniere_erreur_max_px": 1.2489409204726687,
+    "pose_finale_evaluation": [
+      0.0004597239814932638,
+      -0.0005430243058936218,
+      0.002140798289052286
+    ],
+    "age_image_max_s": 0.11800000000002342,
+    "correction_image_appels": 231,
+    "appels": 305
+  },
+  {
+    "episode": 4,
+    "depart": [
+      -0.4056205655674112,
+      -0.6360584945759863,
+      0.6512123020377187
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 5,
+    "duree_sim_s": 43.20000000000002,
+    "duree_reelle_s": 43.45193246300005,
+    "derniere_erreur_max_px": 2.3553457361872017,
+    "pose_finale_evaluation": [
+      -0.0018415492464858192,
+      -0.00130525304358047,
+      0.003475349369281305
+    ],
+    "age_image_max_s": 0.13400000000001455,
+    "correction_image_appels": 256,
+    "appels": 408
+  },
+  {
+    "episode": 5,
+    "depart": [
+      -0.9808951937028547,
+      1.5107314844865063,
+      -0.7613344800118997
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 6,
+    "duree_sim_s": 67.69999999999999,
+    "duree_reelle_s": 68.19329965200086,
+    "derniere_erreur_max_px": 1.902533514180818,
+    "pose_finale_evaluation": [
+      -0.000740968057427592,
+      0.0017503319723583773,
+      -0.004262783822647614
+    ],
+    "age_image_max_s": 0.13400000000001455,
+    "correction_image_appels": 392,
+    "appels": 601
+  },
+  {
+    "episode": 6,
+    "depart": [
+      -1.3857649450460268,
+      -0.2525802612974635,
+      0.10528134697747162
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 7,
+    "duree_sim_s": 17.849999999999966,
+    "duree_reelle_s": 17.93639506299951,
+    "derniere_erreur_max_px": 2.482739089771161,
+    "pose_finale_evaluation": [
+      -0.0020547751988235566,
+      -0.0014461623450989422,
+      0.003788821255610165
+    ],
+    "age_image_max_s": 0.132000000000005,
+    "correction_image_appels": 125,
+    "appels": 164
+  },
+  {
+    "episode": 7,
+    "depart": [
+      -1.391492315202467,
+      0.36203625090459035,
+      -0.1570722455886946
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 8,
+    "duree_sim_s": 18.25,
+    "duree_reelle_s": 18.349139285999627,
+    "derniere_erreur_max_px": 1.9680533705402168,
+    "pose_finale_evaluation": [
+      -0.0013630656154698557,
+      0.0009833540224398138,
+      -0.0023071495008245555
+    ],
+    "age_image_max_s": 0.132000000000005,
+    "correction_image_appels": 134,
+    "appels": 172
+  },
+  {
+    "episode": 8,
+    "depart": [
+      -1.0080694857139447,
+      0.7282657546713279,
+      -0.5208390279439947
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 9,
+    "duree_sim_s": 38.0,
+    "duree_reelle_s": 38.3277142980005,
+    "derniere_erreur_max_px": 0.7831568642922432,
+    "pose_finale_evaluation": [
+      0.0003043397661520661,
+      0.0005799299213893265,
+      -0.0013033476229711352
+    ],
+    "age_image_max_s": 0.15200000000004366,
+    "correction_image_appels": 224,
+    "appels": 347
+  },
+  {
+    "episode": 9,
+    "depart": [
+      -1.7439734194550855,
+      -0.27363191500808914,
+      0.17584553856740318
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 10,
+    "duree_sim_s": 20.649999999999977,
+    "duree_reelle_s": 20.81687590799993,
+    "derniere_erreur_max_px": 1.7755049481883074,
+    "pose_finale_evaluation": [
+      -0.0014563839764628432,
+      0.00016479139382659424,
+      -0.00030028878233403177
+    ],
+    "age_image_max_s": 0.13400000000001455,
+    "correction_image_appels": 140,
+    "appels": 192
+  },
+  {
+    "episode": 10,
+    "depart": [
+      -0.9028755998067957,
+      0.2644939715002747,
+      -0.14072711155659867
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 11,
+    "duree_sim_s": 15.25,
+    "duree_reelle_s": 15.382135199999539,
+    "derniere_erreur_max_px": 1.8331326705798332,
+    "pose_finale_evaluation": [
+      -0.0007835943716322756,
+      0.0005643234757895245,
+      -0.001688544776420789
+    ],
+    "age_image_max_s": 0.132000000000005,
+    "correction_image_appels": 107,
+    "appels": 131
+  },
+  {
+    "episode": 11,
+    "depart": [
+      -2.144107568800119,
+      0.507800737946598,
+      -0.15412527606530269
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 12,
+    "duree_sim_s": 24.69999999999999,
+    "duree_reelle_s": 24.913264423999863,
+    "derniere_erreur_max_px": 2.17751433326159,
+    "pose_finale_evaluation": [
+      -0.0013816903303075154,
+      0.0014725484642262596,
+      -0.0034832567065408247
+    ],
+    "age_image_max_s": 0.13400000000001455,
+    "correction_image_appels": 152,
+    "appels": 220
+  },
+  {
+    "episode": 12,
+    "depart": [
+      -0.6630817797199866,
+      0.4949098828118539,
+      -0.38690833074277586
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 13,
+    "duree_sim_s": 30.649999999999977,
+    "duree_reelle_s": 30.77025545699871,
+    "derniere_erreur_max_px": 2.559913380870504,
+    "pose_finale_evaluation": [
+      -0.0015544632962092332,
+      0.0009329417409179264,
+      -0.002503531332408906
+    ],
+    "age_image_max_s": 0.13400000000001455,
+    "correction_image_appels": 213,
+    "appels": 288
+  },
+  {
+    "episode": 13,
+    "depart": [
+      -0.978903717579078,
+      -1.1462511132963167,
+      0.6898063921129779
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 14,
+    "duree_sim_s": 53.80000000000001,
+    "duree_reelle_s": 54.25323265099905,
+    "derniere_erreur_max_px": 1.5391188322559446,
+    "pose_finale_evaluation": [
+      -0.0011719768665286838,
+      -0.00048781074255831007,
+      0.001638191012212094
+    ],
+    "age_image_max_s": 0.13400000000001455,
+    "correction_image_appels": 276,
+    "appels": 493
+  },
+  {
+    "episode": 14,
+    "depart": [
+      -0.18716496597006016,
+      0.1719815259106354,
+      -0.2418368722826019
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 15,
+    "duree_sim_s": 22.30000000000001,
+    "duree_reelle_s": 22.49002686699896,
+    "derniere_erreur_max_px": 2.3756668331178648,
+    "pose_finale_evaluation": [
+      -0.0007108218821719366,
+      0.00127163639027162,
+      -0.003511388817307029
+    ],
+    "age_image_max_s": 0.13800000000003365,
+    "correction_image_appels": 160,
+    "appels": 197
+  },
+  {
+    "episode": 15,
+    "depart": [
+      -2.001820934674093,
+      1.3192873797475504,
+      -0.5276218618155127
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 16,
+    "duree_sim_s": 43.60000000000002,
+    "duree_reelle_s": 43.86310914000023,
+    "derniere_erreur_max_px": 2.1048946876220707,
+    "pose_finale_evaluation": [
+      -0.0017095994203834633,
+      0.0020772608773040467,
+      -0.004593262243063988
+    ],
+    "age_image_max_s": 0.13800000000003365,
+    "correction_image_appels": 298,
+    "appels": 406
+  },
+  {
+    "episode": 16,
+    "depart": [
+      -0.9698605709195018,
+      0.8023372930184797,
+      -0.5060021621446169
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 17,
+    "duree_sim_s": 40.80000000000007,
+    "duree_reelle_s": 40.98679794200143,
+    "derniere_erreur_max_px": 2.449821641318023,
+    "pose_finale_evaluation": [
+      -0.0018650182118314929,
+      0.0007747347701227356,
+      -0.0018331818686559633
+    ],
+    "age_image_max_s": 0.13800000000003365,
+    "correction_image_appels": 242,
+    "appels": 384
+  },
+  {
+    "episode": 17,
+    "depart": [
+      -1.9416279830977705,
+      0.027342600977886624,
+      -0.04341162534208376
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 18,
+    "duree_sim_s": 22.300000000000068,
+    "duree_reelle_s": 22.510930129999906,
+    "derniere_erreur_max_px": 2.5754916252649407,
+    "pose_finale_evaluation": [
+      -0.0018951868303400572,
+      0.0016392788468359808,
+      -0.0036859794570666257
+    ],
+    "age_image_max_s": 0.12199999999995725,
+    "correction_image_appels": 171,
+    "appels": 207
+  },
+  {
+    "episode": 18,
+    "depart": [
+      -0.6997201387069731,
+      -0.4056160085480631,
+      0.3464138792160514
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 19,
+    "duree_sim_s": 27.299999999999955,
+    "duree_reelle_s": 27.531389775998832,
+    "derniere_erreur_max_px": 2.273640540052499,
+    "pose_finale_evaluation": [
+      -0.0008094952098919028,
+      0.00033820314861942875,
+      0.0004874601201243753
+    ],
+    "age_image_max_s": 0.13800000000003365,
+    "correction_image_appels": 184,
+    "appels": 246
+  },
+  {
+    "episode": 19,
+    "depart": [
+      -1.3481154715604153,
+      -0.1355635008838267,
+      0.07350269325944961
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 20,
+    "duree_sim_s": 17.399999999999977,
+    "duree_reelle_s": 17.577568816001076,
+    "derniere_erreur_max_px": 2.063611467941409,
+    "pose_finale_evaluation": [
+      -0.002040188018300415,
+      -0.0007543777671759788,
+      0.0019613630148951145
+    ],
+    "age_image_max_s": 0.12000000000000455,
+    "correction_image_appels": 136,
+    "appels": 162
+  },
+  {
+    "episode": 20,
+    "depart": [
+      -1.136303123273753,
+      0.4511936000584346,
+      -0.32662917306979233
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 21,
+    "duree_sim_s": 17.049999999999955,
+    "duree_reelle_s": 17.170585054000185,
+    "derniere_erreur_max_px": 2.550560960819328,
+    "pose_finale_evaluation": [
+      -0.00113782171127038,
+      0.001846151310472226,
+      -0.004725914746435366
+    ],
+    "age_image_max_s": 0.12000000000000455,
+    "correction_image_appels": 111,
+    "appels": 157
+  },
+  {
+    "episode": 21,
+    "depart": [
+      -2.1940456131755175,
+      0.0367760296363055,
+      0.043262419125184935
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 22,
+    "duree_sim_s": 24.299999999999955,
+    "duree_reelle_s": 24.44391559200085,
+    "derniere_erreur_max_px": 2.4897905508368847,
+    "pose_finale_evaluation": [
+      -0.0017504364932172216,
+      -0.0012611773002728735,
+      0.0025351686133980897
+    ],
+    "age_image_max_s": 0.11400000000003274,
+    "correction_image_appels": 200,
+    "appels": 227
+  },
+  {
+    "episode": 22,
+    "depart": [
+      -1.4282529690923074,
+      0.20376711696575114,
+      -0.1440864841222953
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 23,
+    "duree_sim_s": 18.350000000000023,
+    "duree_reelle_s": 18.52255505500034,
+    "derniere_erreur_max_px": 2.17751433326159,
+    "pose_finale_evaluation": [
+      -0.0014640075447758041,
+      0.00016438263969711518,
+      -0.0005671171299751027
+    ],
+    "age_image_max_s": 0.14800000000002456,
+    "correction_image_appels": 139,
+    "appels": 160
+  },
+  {
+    "episode": 23,
+    "depart": [
+      -1.9686660974937282,
+      -1.863637912595369,
+      0.6075984366751472
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 24,
+    "duree_sim_s": 61.549999999999955,
+    "duree_reelle_s": 61.93287298699943,
+    "derniere_erreur_max_px": 2.2840525561471323,
+    "pose_finale_evaluation": [
+      -0.001159632885209927,
+      -0.0013877607962695397,
+      0.004070133185856947
+    ],
+    "age_image_max_s": 0.12199999999995725,
+    "correction_image_appels": 362,
+    "appels": 534
+  },
+  {
+    "episode": 24,
+    "depart": [
+      -1.0779294876598395,
+      0.12761263195845254,
+      -0.1422222269547757
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 25,
+    "duree_sim_s": 15.399999999999977,
+    "duree_reelle_s": 15.453992783001013,
+    "derniere_erreur_max_px": 1.7439937566342472,
+    "pose_finale_evaluation": [
+      -0.0011015782412287373,
+      0.0004330713406272764,
+      -0.0011013309497745255
+    ],
+    "age_image_max_s": 0.14800000000002456,
+    "correction_image_appels": 112,
+    "appels": 146
+  },
+  {
+    "episode": 25,
+    "depart": [
+      -1.289915247072291,
+      -0.7425196126655571,
+      0.38653416473253555
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 26,
+    "duree_sim_s": 35.75,
+    "duree_reelle_s": 35.995551889000126,
+    "derniere_erreur_max_px": 2.0997666358600835,
+    "pose_finale_evaluation": [
+      -0.0006271794298921343,
+      -0.0006986355916175959,
+      0.002650094980541502
+    ],
+    "age_image_max_s": 0.14800000000002456,
+    "correction_image_appels": 237,
+    "appels": 310
+  },
+  {
+    "episode": 26,
+    "depart": [
+      -1.6396317790396961,
+      -1.807592977795482,
+      0.7728378200845916
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 27,
+    "duree_sim_s": 65.90000000000009,
+    "duree_reelle_s": 66.66902859400034,
+    "derniere_erreur_max_px": 2.697295599934968,
+    "pose_finale_evaluation": [
+      -0.0001242324386634408,
+      -0.0007983930892811739,
+      0.0005135942782217345
+    ],
+    "age_image_max_s": 0.16199999999992087,
+    "correction_image_appels": 381,
+    "appels": 570
+  },
+  {
+    "episode": 27,
+    "depart": [
+      -0.9571131839507081,
+      0.2909001205035061,
+      -0.1685305326910953
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 28,
+    "duree_sim_s": 14.899999999999977,
+    "duree_reelle_s": 15.063867890001347,
+    "derniere_erreur_max_px": 1.7285545668445295,
+    "pose_finale_evaluation": [
+      -0.0006976171912109301,
+      0.0007707166490123694,
+      -0.0021177376140262792
+    ],
+    "age_image_max_s": 0.12999999999999545,
+    "correction_image_appels": 103,
+    "appels": 125
+  },
+  {
+    "episode": 28,
+    "depart": [
+      -2.4719144853615074,
+      0.20584319974315243,
+      -0.010906626621049575
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 29,
+    "duree_sim_s": 26.850000000000023,
+    "duree_reelle_s": 27.025872359999994,
+    "derniere_erreur_max_px": 2.1932030872772845,
+    "pose_finale_evaluation": [
+      -0.002014941010868569,
+      0.0005740784878066039,
+      -0.0008668698085682997
+    ],
+    "age_image_max_s": 0.13200000000006185,
+    "correction_image_appels": 169,
+    "appels": 253
+  },
+  {
+    "episode": 29,
+    "depart": [
+      -1.8579165752602902,
+      0.8368003140895995,
+      -0.30350543842259237
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 30,
+    "duree_sim_s": 23.649999999999977,
+    "duree_reelle_s": 23.854209461998835,
+    "derniere_erreur_max_px": 2.2179530318532445,
+    "pose_finale_evaluation": [
+      -0.0011644902627996924,
+      0.0011584126155024463,
+      -0.0028890802475387382
+    ],
+    "age_image_max_s": 0.11400000000003274,
+    "correction_image_appels": 164,
+    "appels": 217
+  }
+]

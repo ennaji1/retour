@@ -1,0 +1,92 @@
+[
+  {
+    "photo": "photo_012.png",
+    "rms_px": 1.227766162768355,
+    "recadrage_pixel": [
+      [
+        525,
+        210
+      ],
+      [
+        1186,
+        881
+      ]
+    ],
+    "note": "Memes limites de recadrage dans les deux images ; contours detectes superposes"
+  },
+  {
+    "photo": "photo_010.png",
+    "rms_px": 0.6152521768012607,
+    "recadrage_pixel": [
+      [
+        1351,
+        641
+      ],
+      [
+        1566,
+        846
+      ]
+    ],
+    "note": "Memes limites de recadrage dans les deux images ; contours detectes superposes"
+  },
+  {
+    "photo": "photo_008.png",
+    "rms_px": 1.0070096623372768,
+    "recadrage_pixel": [
+      [
+        1179,
+        599
+      ],
+      [
+        1447,
+        889
+      ]
+    ],
+    "note": "Memes limites de recadrage dans les deux images ; contours detectes superposes"
+  },
+  {
+    "photo": "photo_004.png",
+    "rms_px": 0.6594873269067539,
+    "recadrage_pixel": [
+      [
+        277,
+        610
+      ],
+      [
+        480,
+        875
+      ]
+    ],
+    "note": "Memes limites de recadrage dans les deux images ; contours detectes superposes"
+  },
+  {
+    "photo": "photo_023.png",
+    "rms_px": 0.9609993420632243,
+    "recadrage_pixel": [
+      [
+        1038,
+        437
+      ],
+      [
+        1278,
+        671
+      ]
+    ],
+    "note": "Memes limites de recadrage dans les deux images ; contours detectes superposes"
+  },
+  {
+    "photo": "photo_011.png",
+    "rms_px": 0.5667908857103493,
+    "recadrage_pixel": [
+      [
+        324,
+        591
+      ],
+      [
+        779,
+        1059
+      ]
+    ],
+    "note": "Memes limites de recadrage dans les deux images ; contours detectes superposes"
+  }
+]

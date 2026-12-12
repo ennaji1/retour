@@ -1,14 +1,17 @@
-\small\begin{longtable}{p{.27\linewidth}p{.36\linewidth}p{.27\linewidth}}\toprule Calcul & Copie de la source & Fonctions / lignes\\\midrule\endhead
-Calibration Zhang & \path{sources/calibrer.py} & detect : 14, calibrate : 56 \\
-Projection et historique & \path{sources/geometrie.py} & project : 16, features : 26, wheel\_feedback : 31 \\
-Bézier et professeur & \path{sources/professeur.py} & curve : 14, command : 44 \\
-Démonstrations & \path{sources/generer.py} & sample\_pair : 11, main : 18 \\
-Entraînement et résiduel & \path{sources/entrainer.py} & main : 8, fit : 28 \\
-Inférence MLP & \path{sources/politique.py} & command : 16 \\
-Création Gazebo & \path{sources/construire_monde.py} & build : 31 \\
-Prédiction du premier segment & \path{sources/predire_distance.py} & predict : 10, from\_pixels : 22 \\
-Professeur distance & \path{sources/professeur_distance.py} & initial\_plan : 14 \\
-PnP et repères & \path{sources/pose_camera.py} & pose\_unique : 31 \\
-Séquence IA--PnP & \path{sources/etapes_moteurs.py} & observe : 28, command : 36 \\
-Synchronisation matérielle & \path{sources/synchroniser_roues.py} & command : 19 \\
+{\small\begin{longtable}{p{.42\linewidth}p{.49\linewidth}}\toprule
+Copie de code & Fonctions et lignes\\\midrule\endhead
+\path{codes/projection.py} & \texttt{project} : 11 \\
+\path{codes/geometrie.py} & \texttt{wrap} : 6, \texttt{world\_states} : 7, \texttt{project} : 9, \texttt{integrate} : 10, \texttt{teacher} : 13, \texttt{Ramp} : 65, \texttt{starts} : 76 \\
+\path{codes/politique.py} & \texttt{features} : 4, \texttt{expand} : 9, \texttt{visual\_state} : 21, \texttt{Policy} : 36, \texttt{HybridPolicy} : 55, \texttt{phase\_outputs} : 87, \texttt{decode\_phase} : 101 \\
+\path{codes/detection.py} & \texttt{Detector} : 3, \texttt{\_\_init\_\_} : 4, \texttt{native} : 9, \texttt{one} : 11, \texttt{detect} : 14 \\
+\path{codes/generer.py} & Script principal \\
+\path{codes/entrainer_manoeuvres.py} & \texttt{branch} : 23, \texttt{pred} : 29 \\
+\path{codes/construire_monde.py} & \texttt{pose} : 8, \texttt{put} : 9, \texttt{setpose} : 13, \texttt{main} : 14 \\
+\path{codes/evaluer_gazebo.py} & \texttt{Sim} : 19, \texttt{main} : 61, \texttt{\_\_init\_\_} : 20, \texttt{overview\_image} : 27, \texttt{camera} : 30, \texttt{image} : 31, \texttt{joints} : 35 \\
+\path{codes/vision_pnp.py} & \texttt{load\_calibration} : 14, \texttt{marker\_points} : 27, \texttt{detector} : 32, \texttt{detect} : 40, \texttt{quaternion} : 51, \texttt{estimate} : 72 \\
+\path{codes/calibrer.py} & \texttt{detect} : 14, \texttt{capture} : 20, \texttt{calibrate} : 56, \texttt{main} : 99, \texttt{matrix} : 84 \\
+\path{codes/historique_predire_distance.py} & \texttt{ModeleDistance} : 5, \texttt{\_\_init\_\_} : 6, \texttt{predict} : 10, \texttt{from\_pixels} : 22 \\
+\path{codes/historique_pose_camera.py} & \texttt{project\_raw} : 24, \texttt{pose\_unique} : 31, \texttt{residual} : 49 \\
+\path{codes/historique_sequence_pnp.py} & \texttt{camera\_xy} : 11, \texttt{yaw\_error} : 12, \texttt{plan\_reseau} : 14, \texttt{Sequence} : 25, \texttt{\_\_init\_\_} : 26, \texttt{observe} : 28, \texttt{command} : 36 \\
 \bottomrule\end{longtable}
+}

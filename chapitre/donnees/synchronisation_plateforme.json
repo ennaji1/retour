@@ -1,0 +1,259 @@
+{
+  "script": "synchroniser_roues.py",
+  "script_sha256": "c12435c54d509796c662582abd2aab7b852e753532dad711930235bf41e58407",
+  "mode": "Synchronisation sur mesures encodeurs, sans biais fixe ; PI individuels Arduino conserv\u00e9s",
+  "association_physique": {
+    "G": "droite",
+    "D": "gauche"
+  },
+  "gains": {
+    "kp_omega": 0.6,
+    "ki_omega": 0.2,
+    "kp_cap": 0.8
+  },
+  "essais": [
+    {
+      "session": "20261210T183501_751514Z",
+      "configuration": {
+        "execute": true,
+        "demo": false,
+        "port": "/dev/ttyACM0",
+        "vitesse": 0.1,
+        "duree": 4.0,
+        "distance": null,
+        "sans_synchro": true,
+        "kp_omega": 0.6,
+        "ki_omega": 0.2,
+        "kp_cap": 0.8
+      },
+      "resultat": {
+        "raison": "FIN_DUREE",
+        "pose_finale_encodeurs": [
+          0.36900515060860356,
+          -0.005207865257705493,
+          -0.016467230795653265
+        ],
+        "angle_final_deg": -0.9435028248587887,
+        "gains_individuels_arduino_modifies": false,
+        "nombre_mesures_regime": 13,
+        "omega_moyen_regime_rad_s": -0.0015725186972739217,
+        "omega_rms_regime_rad_s": 0.010498579356806311,
+        "vitesses_moyennes_G_D": [
+          0.10111837704296772,
+          0.10173948842669926
+        ],
+        "mismatch_moyen_roues_m_s": -0.000621111383731523,
+        "objectif_regime": true
+      }
+    },
+    {
+      "session": "20261210T183520_935024Z",
+      "configuration": {
+        "execute": true,
+        "demo": false,
+        "port": "/dev/ttyACM0",
+        "vitesse": 0.1,
+        "duree": 4.0,
+        "distance": null,
+        "sans_synchro": false,
+        "kp_omega": 0.6,
+        "ki_omega": 0.2,
+        "kp_cap": 0.8
+      },
+      "resultat": {
+        "raison": "FIN_DUREE",
+        "pose_finale_encodeurs": [
+          0.36366579993146186,
+          -0.0014860559228925651,
+          -0.0026130635693704107
+        ],
+        "angle_final_deg": -0.14971751412431494,
+        "gains_individuels_arduino_modifies": false,
+        "nombre_mesures_regime": 13,
+        "omega_moyen_regime_rad_s": 0.0012570191952712758,
+        "omega_rms_regime_rad_s": 0.010322072418738561,
+        "vitesses_moyennes_G_D": [
+          0.10182185585179565,
+          0.10137702763202479
+        ],
+        "mismatch_moyen_roues_m_s": 0.0004448282197708604,
+        "objectif_regime": true
+      }
+    },
+    {
+      "session": "20261210T183559_783643Z",
+      "configuration": {
+        "execute": true,
+        "demo": false,
+        "port": "/dev/ttyACM0",
+        "vitesse": 0.1,
+        "duree": 6.0,
+        "distance": null,
+        "sans_synchro": false,
+        "kp_omega": 0.6,
+        "ki_omega": 0.2,
+        "kp_cap": 0.8
+      },
+      "resultat": {
+        "raison": "FIN_DUREE",
+        "pose_finale_encodeurs": [
+          0.5842571084661956,
+          -0.0017402655870370864,
+          0.0007888493794312446
+        ],
+        "angle_final_deg": 0.045197740112924406,
+        "gains_individuels_arduino_modifies": false,
+        "nombre_mesures_regime": 23,
+        "omega_moyen_regime_rad_s": 0.0010195616056180201,
+        "omega_rms_regime_rad_s": 0.012066275992450042,
+        "vitesses_moyennes_G_D": [
+          0.10109408426991441,
+          0.10066816307902583
+        ],
+        "mismatch_moyen_roues_m_s": 0.00042592119088855735,
+        "objectif_regime": true
+      }
+    },
+    {
+      "session": "20261210T183619_829740Z",
+      "configuration": {
+        "execute": true,
+        "demo": false,
+        "port": "/dev/ttyACM0",
+        "vitesse": 0.15,
+        "duree": 4.0,
+        "distance": null,
+        "sans_synchro": false,
+        "kp_omega": 0.6,
+        "ki_omega": 0.2,
+        "kp_cap": 0.8
+      },
+      "resultat": {
+        "raison": "FIN_DUREE",
+        "pose_finale_encodeurs": [
+          0.5473449196831608,
+          -0.00280517828133944,
+          -0.0034019129488034316
+        ],
+        "angle_final_deg": -0.19491525423734113,
+        "gains_individuels_arduino_modifies": false,
+        "nombre_mesures_regime": 12,
+        "omega_moyen_regime_rad_s": 0.0016520614274549235,
+        "omega_rms_regime_rad_s": 0.008769678976002613,
+        "vitesses_moyennes_G_D": [
+          0.15237486420766563,
+          0.15170759094149747
+        ],
+        "mismatch_moyen_roues_m_s": 0.0006672732661681368,
+        "objectif_regime": true
+      }
+    },
+    {
+      "session": "20261210T183733_378645Z",
+      "configuration": {
+        "execute": true,
+        "demo": false,
+        "port": "/dev/ttyACM0",
+        "vitesse": 0.1,
+        "duree": 4.0,
+        "distance": 1.0,
+        "sans_synchro": false,
+        "kp_omega": 0.6,
+        "ki_omega": 0.2,
+        "kp_cap": 0.8
+      },
+      "resultat": {
+        "raison": "DISTANCE_ENCODEURS_ATTEINTE",
+        "pose_finale_encodeurs": [
+          0.9971576724401983,
+          -0.002125537258556304,
+          0.005817764173313034
+        ],
+        "angle_final_deg": 0.3333333333332532,
+        "gains_individuels_arduino_modifies": false,
+        "nombre_mesures_regime": 42,
+        "omega_moyen_regime_rad_s": 0.00012497613742591925,
+        "omega_rms_regime_rad_s": 0.01682953301284475,
+        "vitesses_moyennes_G_D": [
+          0.1003450534264697,
+          0.10027897478203703
+        ],
+        "mismatch_moyen_roues_m_s": 6.607864443260765e-05,
+        "objectif_regime": true
+      }
+    },
+    {
+      "session": "20261210T184904_589699Z",
+      "configuration": {
+        "execute": true,
+        "demo": false,
+        "port": "/dev/ttyACM0",
+        "vitesse": 0.1,
+        "duree": 4.0,
+        "distance": 1.0,
+        "sans_synchro": false,
+        "kp_omega": 0.6,
+        "ki_omega": 0.2,
+        "kp_cap": 0.8
+      },
+      "resultat": {
+        "raison": "DISTANCE_ENCODEURS_ATTEINTE",
+        "pose_finale_encodeurs": [
+          0.9963890100578455,
+          0.004025852226350772,
+          -0.003599125293663352
+        ],
+        "angle_final_deg": -0.20621468926569309,
+        "gains_individuels_arduino_modifies": false,
+        "nombre_mesures_regime": 41,
+        "omega_moyen_regime_rad_s": 0.0008439735710307323,
+        "omega_rms_regime_rad_s": 0.015703861774991886,
+        "vitesses_moyennes_G_D": [
+          0.09961488359221074,
+          0.09931184094773031
+        ],
+        "mismatch_moyen_roues_m_s": 0.000303042644480425,
+        "criteres": {
+          "omega_moyen_max_rad_s": 0.005,
+          "omega_rms_max_rad_s": 0.02,
+          "ecart_vitesse_moyenne_max_m_s": 0.01,
+          "angle_final_max_deg": 0.75
+        },
+        "objectif_regime": true
+      }
+    }
+  ],
+  "observation_physique_dernier_metre": "En attente utilisateur pour la reprise 184904",
+  "dernier_essai_interrompu": {
+    "raison": "D\u00e9viation trop grande : arr\u00eat de cet essai",
+    "pose_finale_encodeurs": [
+      0.1868335255245059,
+      -0.010941838563329729,
+      -0.26081332607485885
+    ],
+    "angle_final_deg": -14.943502824858758,
+    "gains_individuels_arduino_modifies": false,
+    "nombre_mesures_regime": 9,
+    "omega_moyen_regime_rad_s": -0.12769789192710204,
+    "omega_rms_regime_rad_s": 0.20495937279369766,
+    "vitesses_moyennes_G_D": [
+      0.02914255662098269,
+      0.07956355808448612
+    ],
+    "mismatch_moyen_roues_m_s": -0.050421001463503416,
+    "criteres": {
+      "omega_moyen_max_rad_s": 0.005,
+      "omega_rms_max_rad_s": 0.02,
+      "ecart_vitesse_moyenne_max_m_s": 0.01,
+      "angle_final_max_deg": 0.75
+    },
+    "objectif_regime": false
+  },
+  "reprise_apres_realimentation": {
+    "confirmation_utilisateur": true,
+    "diagnostic_droite": "donnees/asservissement/20261210T184803_536489Z",
+    "diagnostic_gauche": "donnees/asservissement/20261210T184825_937745Z",
+    "resultat": "Deux impulsions de 0,5 s avec mouvement encodeurs, puis m\u00e8tre termin\u00e9 sans d\u00e9faut",
+    "cause_du_blocage_precedent": "Non isol\u00e9e ; ne pas conclure \u00e0 une cause unique"
+  }
+}

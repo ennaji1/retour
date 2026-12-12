@@ -2,6 +2,10 @@
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 solution="${1:-neuronal}"
+if [[ "$solution" == neuronal ]]; then
+ ROOT="$PWD/solutions/neuronal"
+ exec bash "$ROOT/simulation/interne.sh" --mode hybride --modele modeles/manoeuvres_base_v2/modele_numpy.npz --sortie "reexecution_$(date -u +%Y%m%dT%H%M%SZ)" --episodes "${2:-30}" --seed "${3:-121234}"
+fi
 case "$solution" in neuronal) domain=91; master=11491;; distance) domain=92; master=11492;; *) echo "Utilisation : bash lancer_simulation.sh neuronal|distance [nombre_episodes]"; exit 2;; esac
 source /opt/ros/humble/setup.bash
 source /usr/share/gazebo/setup.sh

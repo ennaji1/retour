@@ -1,5 +1,16 @@
-Compilation Overleaf : main.tex, pdfLaTeX. Aucun chapitre introductif ni couverture.
-Dans le rapport collectif : copier le contenu de chapitre_retour_station.tex à la place du chapitre Retour station. Reprendre les packages/macros utiles du préambule, sans documentclass ni réglage des fontes si le rapport les possède déjà. La numérotation et les fontes héritent alors du rapport collectif.
-Palette des schémas : titres #13522E, sous-titres #1F774A, gris #212B33, extraits du PDF de définition. Aperçu : corps Times 12 points, titre 22 points, sections 16 points et sous-sections 13,33 points, légendes small.
-La sous-section Test de calibrage est volontairement vide ; ses commentaires LaTeX indiquent où insérer les mesures ultérieures.
-Les départs de démonstration sont sélectionnés après les essais ; les campagnes complètes restent archivées.
+Compiler main.tex avec pdfLaTeX (deux passes). Le dossier est autonome pour Overleaf.
+
+Le document commence directement par le chapitre Retour a la station, numerote 7.
+Le preambule est une copie identique de celui du chapitre precedent.
+
+Pour l'integration au rapport global : conserver ce dossier avec ses figures,
+tables et index. Le package import permet de garder les chemins relatifs :
+  \usepackage{import}
+  \subimport{chemin/du/dossier/}{chapitre_retour_station.tex}
+Reprendre dans le preambule global les packages et macros necessaires de
+preambule_retour_station.tex s'ils ne sont pas deja presents.
+
+Les sections 7.9.4 et 7.9.5 contiennent les emplacements reserves aux nouvelles
+mesures reelles et a la comparaison sur des poses physiques mesurees.
+Le tableau de saisie terrain est livre dans terrain/essais_docking/a_completer.csv
+(dossier complet du nouveau modele).

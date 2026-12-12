@@ -1,0 +1,33 @@
+{
+  "sources_existantes": [
+    {
+      "fichier": "/home/soufiane/Projects/ArUco_Docking/Retour_Station_Chapitre_20261211/chapitre_retour_station.tex",
+      "sha256": "7e6f8babc391fec125df7c6b371f283b19193491e4106fbfbc6f4de180073473"
+    },
+    {
+      "fichier": "/home/soufiane/Projects/ArUco_Docking/Retour_Station_Chapitre_20261211/preambule_retour_station.tex",
+      "sha256": "96b11bcc83d329d02330010b51dfe6d839c8feddb7a5b08cfa52dc6e7fc26e4b"
+    },
+    {
+      "fichier": "/home/soufiane/Projects/ArUco_Docking/Retour_Station_Chapitre_20261211/figures/robot_origine_reel_cao.jpg",
+      "sha256": "53a5785dc39684c250706e3aeafc6c2bfbc9ae3ff17f8f71545872e513c31227"
+    },
+    {
+      "fichier": "/home/soufiane/Projects/ArUco_Docking/Retour_Station_Chapitre_20261211/figures/moteurs_blocage_reprise.pdf",
+      "sha256": "a4d3a9537d683609e376d699be191ee77c0561387c72d99ab2d39383681b99d7"
+    },
+    {
+      "fichier": "/home/soufiane/Projects/ArUco_Docking/Retour_Station_Conformite_Camera/synthese_26_photos_20261211/donnees/statistiques.json",
+      "sha256": "3d12e72091256fd9692b5d0008b86b863c383d95aaa6d7102e38b11f70ef4813"
+    }
+  ],
+  "nouvelle_pose_finale": "../donnees/cible_20261211T230125_997547Z/pose_finale.json",
+  "photo_transmise_dans_chat": "photos_robot/dispositif_validation_camera_20261211.jpeg; original retrouve dans Downloads",
+  "essais_nouveau_modele_reel": "Aucun dans cette campagne; emplacements reserves aux prochains essais",
+  "faits_historiques_utilisateur": [
+    "Une roue de la plateforme tournait independamment du moteur avant fixation de transmission",
+    "Des essais IA+PnP ont atteint la cible dans une zone inferieure a un metre",
+    "La plateforme temporaire et le robot actuel ont des geometries differentes"
+  ],
+  "qualification": "Les observations utilisateur et les traces instrumentees doivent etre distinguees."
+}

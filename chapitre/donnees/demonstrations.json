@@ -1,0 +1,15 @@
+{
+  "source": "projections numeriques et cinematique; pas des images Gazebo",
+  "seed": 121211,
+  "episodes": 600,
+  "arrivees": 600,
+  "episodes_sortie_projection": 0,
+  "rows": 110005,
+  "angle_initial_max_deg": 60.0,
+  "definition_angle": "position robot vers point alignement par rapport a la normale; pas angle camera-marqueur",
+  "history": "dix commandes envoyees; plus ancien vers plus recent",
+  "labels": "commandes demandees avant rampe coordonnee",
+  "temps_calcul_s": 22.76792579799985,
+  "poids_anciens_utilises": false,
+  "groupes": "un groupe par depart independant; aucune symetrie"
+}

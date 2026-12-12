@@ -1,0 +1,29 @@
+{
+  "objectif": "30 reussites Gazebo consecutives avec images rendues de chacun des departs",
+  "nombre_consecutif_requis": 30,
+  "seed_validation": 121234,
+  "tirages": "independants a gauche et a droite; ni paires reflechies ni augmentation par symetrie",
+  "domaine": "distance longitudinale depuis cible de 0.15 m a 2.556464 m; lateral <= 2 m; angle de position entre -60 et +60 degres; marqueur visible initialement",
+  "tirages_avant_execution": true,
+  "selection_apres_resultat": false,
+  "compteur_apres_echec": 0,
+  "criteres_arrivee": {
+    "erreur_max_des_quatre_coins_px": 3,
+    "images_successives": 5,
+    "vitesse_mesuree_max_m_s": 0.012,
+    "vitesse_angulaire_mesuree_max_rad_s": 0.04
+  },
+  "donnees_a_conserver": [
+    "poids et sources avec SHA256",
+    "departs",
+    "image initiale par depart",
+    "images intermediaires",
+    "image terminale",
+    "trace horodatee de chaque essai",
+    "causes des echecs",
+    "serie consecutive"
+  ],
+  "redaction_chapitre": "apres satisfaction du critere; meme preambule et style que Retour_Station_Chapitre_20261211",
+  "moteurs_reels": false,
+  "seed_121230": "Diagnostic du residuel non retenu; exclu de la serie du modele selectionne"
+}

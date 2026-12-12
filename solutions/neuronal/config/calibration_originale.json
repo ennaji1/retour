@@ -1,0 +1,459 @@
+{
+  "methode": "Zhang : initialisation planaire et ajustement non lineaire OpenCV",
+  "coins_interieurs": [
+    7,
+    8
+  ],
+  "carreau_m": 0.02,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "K": [
+    [
+      1409.2724361541118,
+      0.0,
+      993.852394007462
+    ],
+    [
+      0.0,
+      1412.0912826537701,
+      525.0369439349261
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "distorsion_ordre": [
+    "k1",
+    "k2",
+    "p1",
+    "p2",
+    "k3"
+  ],
+  "distorsion": [
+    0.02583253301688609,
+    -0.17809053234885996,
+    -0.00021517036542624624,
+    -0.0014548334730139258,
+    0.11311990598133188
+  ],
+  "rms_reprojection_px": 0.278313501142115,
+  "ecarts_types_intrinseques": [
+    2.303191701958402,
+    2.342463519546346,
+    2.1185637174084766,
+    2.015692191680835,
+    0.004246820544025694,
+    0.03795530690578899,
+    0.00048371678119180084,
+    0.0005148463310963471,
+    0.10338306286984844,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "vues": [
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125510_457643Z.png",
+      "rms_px": 216.13868713378906,
+      "max_px": 509.8992919921875,
+      "rotation_rodrigues": [
+        -0.2411874215593739,
+        -0.7407923012238796,
+        -2.3193283554387936
+      ],
+      "translation_m": [
+        0.05959768109769797,
+        0.03862453057826278,
+        0.4476673624716334
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125514_893421Z.png",
+      "rms_px": 238.71551513671875,
+      "max_px": 526.1255493164062,
+      "rotation_rodrigues": [
+        -0.10287199246183293,
+        0.49686181026439546,
+        2.4799074573959103
+      ],
+      "translation_m": [
+        0.030922333076510097,
+        -0.0036565901578021398,
+        0.47180679656916735
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125524_161352Z.png",
+      "rms_px": 230.4413299560547,
+      "max_px": 516.5033569335938,
+      "rotation_rodrigues": [
+        -0.2633706116000213,
+        0.4561273711609464,
+        1.7586256176510224
+      ],
+      "translation_m": [
+        0.008955334873729265,
+        0.01609106924128131,
+        0.5255947902887234
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125529_397255Z.png",
+      "rms_px": 226.82754516601562,
+      "max_px": 491.66064453125,
+      "rotation_rodrigues": [
+        0.07194256314892243,
+        0.3469600693335868,
+        1.4263127792417365
+      ],
+      "translation_m": [
+        0.1700777810019592,
+        -0.11986675459084503,
+        0.5286350645291314
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125538_465184Z.png",
+      "rms_px": 115.235595703125,
+      "max_px": 264.2257385253906,
+      "rotation_rodrigues": [
+        0.21409649489447988,
+        -0.977776154747144,
+        -2.824122024816818
+      ],
+      "translation_m": [
+        0.16894537660343856,
+        0.2982678969384805,
+        0.9626596201157736
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125553_942272Z.png",
+      "rms_px": 198.3456573486328,
+      "max_px": 437.2520751953125,
+      "rotation_rodrigues": [
+        -0.39076819031259546,
+        -0.43430817928024157,
+        -1.0870583925890027
+      ],
+      "translation_m": [
+        -0.09175331844150499,
+        0.017213656528885554,
+        0.5506092747703911
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125558_259915Z.png",
+      "rms_px": 297.02581787109375,
+      "max_px": 641.3997802734375,
+      "rotation_rodrigues": [
+        -0.2710409550268245,
+        -0.3155484617410396,
+        -1.3304599079850998
+      ],
+      "translation_m": [
+        -0.08266140819421407,
+        0.01866356852466445,
+        0.3723065390590519
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125605_382717Z.png",
+      "rms_px": 250.10093688964844,
+      "max_px": 537.0095825195312,
+      "rotation_rodrigues": [
+        -0.03782272391566043,
+        -0.01998801200806086,
+        -0.4159282249609368
+      ],
+      "translation_m": [
+        0.05464168125290967,
+        -0.06608220440195166,
+        0.48389682852744836
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125611_676910Z.png",
+      "rms_px": 147.32789611816406,
+      "max_px": 323.70062255859375,
+      "rotation_rodrigues": [
+        -0.2921992688382137,
+        -0.14748098551851602,
+        -0.03840623801083527
+      ],
+      "translation_m": [
+        -0.055513737107345314,
+        -0.08143373666500499,
+        0.8089992711602724
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125615_133919Z.png",
+      "rms_px": 145.8360137939453,
+      "max_px": 316.5814208984375,
+      "rotation_rodrigues": [
+        -0.5971545077770863,
+        0.387119705895844,
+        1.0787239108332152
+      ],
+      "translation_m": [
+        -0.20482181552649675,
+        -0.017560268529587687,
+        0.8374948850273617
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125619_707210Z.png",
+      "rms_px": 162.8792266845703,
+      "max_px": 379.99481201171875,
+      "rotation_rodrigues": [
+        -0.4980594858249919,
+        0.5735576914738678,
+        1.0900087409202133
+      ],
+      "translation_m": [
+        0.14015434818119685,
+        -0.08658628212141245,
+        0.7204188917625728
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125630_217849Z.png",
+      "rms_px": 192.8287811279297,
+      "max_px": 415.60394287109375,
+      "rotation_rodrigues": [
+        -0.3390900487988974,
+        0.09773777009965072,
+        -0.1055737096870654
+      ],
+      "translation_m": [
+        -0.0365713450319401,
+        -0.08386277747035882,
+        0.633890795981449
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125640_147515Z.png",
+      "rms_px": 336.52764892578125,
+      "max_px": 729.3934936523438,
+      "rotation_rodrigues": [
+        0.21832094490118428,
+        -0.16553296489594202,
+        -1.6122798187539458
+      ],
+      "translation_m": [
+        -0.04482464392669667,
+        0.07781709498648645,
+        0.3379870388737094
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125655_139164Z.png",
+      "rms_px": 208.03314208984375,
+      "max_px": 446.4408874511719,
+      "rotation_rodrigues": [
+        0.17281996984186299,
+        -0.8276596285593091,
+        -2.622124249453791
+      ],
+      "translation_m": [
+        0.0064640457716520034,
+        0.1376448729468341,
+        0.5099953497792137
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125700_607566Z.png",
+      "rms_px": 240.54940795898438,
+      "max_px": 538.0258178710938,
+      "rotation_rodrigues": [
+        0.5063664847417924,
+        -0.009692919150110191,
+        -1.4522937446601738
+      ],
+      "translation_m": [
+        -0.10048466557159177,
+        0.056337487497997836,
+        0.4786873977103021
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125709_734844Z.png",
+      "rms_px": 187.28834533691406,
+      "max_px": 412.85711669921875,
+      "rotation_rodrigues": [
+        0.04236419363518211,
+        1.2740906324919727,
+        2.810535829133016
+      ],
+      "translation_m": [
+        0.0345334557397415,
+        0.04673170435598509,
+        0.48663035029037366
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125715_142321Z.png",
+      "rms_px": 187.10549926757812,
+      "max_px": 444.9745178222656,
+      "rotation_rodrigues": [
+        -0.11928744101161265,
+        -0.6129025322489293,
+        -1.6277991871934279
+      ],
+      "translation_m": [
+        0.08777112480863747,
+        0.07670635707623881,
+        0.5397229458040012
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125722_872517Z.png",
+      "rms_px": 196.3932342529297,
+      "max_px": 429.3725891113281,
+      "rotation_rodrigues": [
+        0.0718341479758006,
+        -0.5748245157597764,
+        -3.084833535162917
+      ],
+      "translation_m": [
+        -0.03255913347259447,
+        -0.011999692584465952,
+        0.5603678680652777
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125732_727486Z.png",
+      "rms_px": 118.77070617675781,
+      "max_px": 256.1999206542969,
+      "rotation_rodrigues": [
+        0.45940717579428525,
+        -0.4189676253011595,
+        -2.554071788440643
+      ],
+      "translation_m": [
+        -0.16374253984792023,
+        0.1859305609270579,
+        1.0052089273287423
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125741_705884Z.png",
+      "rms_px": 94.59286499023438,
+      "max_px": 207.2205047607422,
+      "rotation_rodrigues": [
+        -0.057095454989280876,
+        0.6281086388482103,
+        2.8936800241589307
+      ],
+      "translation_m": [
+        0.14877284407861247,
+        0.14830233181000962,
+        1.219281413328568
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125745_108581Z.png",
+      "rms_px": 102.07378387451172,
+      "max_px": 221.93980407714844,
+      "rotation_rodrigues": [
+        0.38507162524235594,
+        -0.2371000458067367,
+        -2.012353936149292
+      ],
+      "translation_m": [
+        -0.23291930976501365,
+        -0.09370199174768862,
+        1.1708831943820597
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125751_864311Z.png",
+      "rms_px": 111.03007507324219,
+      "max_px": 240.82247924804688,
+      "rotation_rodrigues": [
+        -0.0448445159820556,
+        -0.3469950577761681,
+        -0.1491305870067257
+      ],
+      "translation_m": [
+        -0.5434092697285869,
+        0.11762137377052626,
+        1.1123619634480904
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125757_631198Z.png",
+      "rms_px": 130.19017028808594,
+      "max_px": 302.5738525390625,
+      "rotation_rodrigues": [
+        -0.23417256386067503,
+        -0.8333730895111888,
+        -2.037835422280859
+      ],
+      "translation_m": [
+        -0.08233408248017947,
+        0.15434686996980362,
+        0.8009840693987514
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125802_807404Z.png",
+      "rms_px": 128.0022735595703,
+      "max_px": 276.9313049316406,
+      "rotation_rodrigues": [
+        -0.6192228284725844,
+        -0.4525546306365258,
+        -1.1603347366898078
+      ],
+      "translation_m": [
+        0.09571466295377695,
+        0.10717571602855726,
+        0.8607377360698457
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125809_049226Z.png",
+      "rms_px": 158.73939514160156,
+      "max_px": 341.080322265625,
+      "rotation_rodrigues": [
+        -0.4695748952298294,
+        -0.0036759290579039443,
+        -0.26833068688549094
+      ],
+      "translation_m": [
+        -0.09605245854059387,
+        0.039201157058469105,
+        0.7683801400079331
+      ]
+    },
+    {
+      "image": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/images/vue_20261209T125822_135246Z.png",
+      "rms_px": 158.45498657226562,
+      "max_px": 356.6507263183594,
+      "rotation_rodrigues": [
+        -0.4094811276308686,
+        0.45910916644107486,
+        0.7072286875145664
+      ],
+      "translation_m": [
+        0.18982006480877947,
+        0.0026467111356777285,
+        0.7911862396676796
+      ]
+    }
+  ],
+  "images_refusees": [],
+  "opencv": "5.0.0",
+  "note": "Les erreurs de reprojection sont mesurees sur les vues de calibration ; verifier ensuite avec de nouvelles images independantes."
+}

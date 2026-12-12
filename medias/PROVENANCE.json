@@ -1,8 +1,9 @@
 {
-  "type": "Montage de captures espacees, pas une video native continue",
-  "images": 81,
-  "capture_source": "solutions/*/donnees/nouvelle_campagne/episode_*/vue_*_camera.jpg",
-  "traces": "episodes.json et vue_*.json",
-  "selection": "../selection_demonstration.json",
-  "poids_modifies": false
+  "date": "2026-12-12",
+  "video_principale": "Montage accelere des images camera rendues par Gazebo pendant chacun des 30 essais consecutifs valides",
+  "source": "donnees/gazebo_validation_30_vision410",
+  "camera_directe": "Capture supplementaire de la vue camera ouverte pendant le rejeu du 12 decembre, avec commandes /cmd_vel",
+  "fps_encodage": 15,
+  "temps_reel": false,
+  "aucune_image_synthetisee_hors_Gazebo": true
 }
