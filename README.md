@@ -8,7 +8,7 @@ Une seule méthode est retenue : un réseau d’imitation propose `(v, ω)` à p
 - [Modèle et programmes](modele_retenu/)
 - [Validation de la caméra](validation_camera/)
 
-Le dossier du rapport contient uniquement les versions PDF et Word du même chapitre. Les équations sont conservées au format Word. Les seize graphiques sont des graphiques Word avec leurs seize classeurs de données intégrés. Les six schémas sont des groupes de formes et de textes Word modifiables. Les photographies conservent leurs pixels d’origine. Télécharger le fichier Word pour modifier les graphiques et les formes dans l’application de bureau. Les calculs détaillés de calibration sont regroupés en annexe.
+Le dossier du rapport contient uniquement les versions PDF et Word du même chapitre. Les équations sont conservées au format Word. Les graphiques Word conservent leurs classeurs de données intégrés. Les six schémas sont des groupes de formes et de textes Word modifiables. Les photographies conservent leurs pixels d’origine. Télécharger le fichier Word pour modifier les graphiques et les formes dans l’application de bureau. Les titres de niveaux 1 à 3 sont des styles de titres Word, reconnus par la table des matières lors de l’intégration au rapport commun. La partie caméra présente la projection homogène, la distorsion et les 26 vues du damier avant les paramètres calibrés. Les calculs détaillés de calibration sont regroupés en annexe.
 
 ## Configuration sélectionnée
 
