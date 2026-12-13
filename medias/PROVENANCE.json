@@ -1,0 +1,59 @@
+{
+  "source": "Images effectivement reçues sur /camera/image_raw dans Gazebo",
+  "commande": "réseau sélectionné et correction géométrique ; retour mesuré des joints",
+  "poids_sha256": "7672a17c76684223430dddb20fe1e7a325f5842d3d84e0ed1061d05bf2070637",
+  "geometrie_sha256": "4449e9519ccf5d129a5107bbee66eb375c9ae8847b88cd821d4a9dc68c18853a",
+  "evaluation_sha256": "106f746d3b9941f68081a00c5c091cdd35820b331584e8fc73b74b77459a05b1",
+  "dossier": "modele_retenu/donnees/gazebo_camera_freinage_final",
+  "episodes": [
+    1,
+    22
+  ],
+  "resultats": [
+    {
+      "episode": 1,
+      "depart": [
+        -1.9813968046411945,
+        1.0697369883342909,
+        -0.3633667505425993
+      ],
+      "success": true,
+      "raison": "CIBLE",
+      "serie_consecutive": 1,
+      "duree_sim_s": 20.3,
+      "duree_reelle_s": 20.714444019999064,
+      "derniere_erreur_max_px": 16.276768953032686,
+      "pose_finale_evaluation": [
+        -0.017530268713206208,
+        0.01362007594562462,
+        -0.02884299684649421
+      ],
+      "age_image_max_s": 0.13199999999999967,
+      "correction_image_appels": 151,
+      "appels": 178
+    },
+    {
+      "episode": 22,
+      "depart": [
+        -1.3247238228198195,
+        -0.760255935209173,
+        0.3986328142962166
+      ],
+      "success": true,
+      "raison": "CIBLE",
+      "serie_consecutive": 2,
+      "duree_sim_s": 22.45,
+      "duree_reelle_s": 22.674751442000343,
+      "derniere_erreur_max_px": 17.567644286093195,
+      "pose_finale_evaluation": [
+        -0.0071021019958018156,
+        -0.03598219741655829,
+        0.07144810088838008
+      ],
+      "age_image_max_s": 0.1280000000000001,
+      "correction_image_appels": 197,
+      "appels": 202
+    }
+  ],
+  "lecture": "15 images par seconde ; lecture accélérée des images reçues, distincte du temps simulé des traces"
+}

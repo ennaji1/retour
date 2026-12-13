@@ -91,6 +91,10 @@ bash voir_camera.sh
 
 `--episodes 30` définit le nombre de départs à essayer ; ce paramètre ne constitue pas une affirmation de 30 réussites. Les résultats, images et traces sont conservés dans `donnees/gazebo_*`.
 
+## Perspectives
+
+Le rapport relie l’optimisation du profil de vitesse à celle du calcul sur le PC : délai acquisition–traitement–commande, variabilité de ce délai, fraîcheur des images et marge du marqueur dans le champ. Ce sont des pistes d’amélioration ; le profil adaptatif complet reste à développer.
+
 ## Apprentissage et évaluation
 
 Les sources de génération Bézier, d’apprentissage par imitation et d’évaluation sont présentes. Le réseau a été affiné à partir d’une architecture existante sur 81 607 exemples, pendant 100 époques. Aucun résiduel appris n’est actif. La correction est une loi géométrique distincte des poids.

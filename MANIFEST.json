@@ -12,12 +12,16 @@
     "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
   },
   "README.md": {
-    "octets": 5994,
-    "sha256": "0196578bd53dfa03c6a7cc4ce4a6b99905b402a232a03e950112edfbd2c23771"
+    "octets": 6316,
+    "sha256": "97e29d4ed39c159d1c4886f577e0cf3afc0438ac9ce4c43642c2253e2df96a47"
   },
   "Retour_Station_Overleaf.zip": {
     "octets": 637920,
     "sha256": "e381f3307829405dd48d795e77ec8984543ae116be6bc74d228341c7a3233d76"
+  },
+  "medias/PROVENANCE.json": {
+    "octets": 1850,
+    "sha256": "e3254e5c166968c85941991abd46e4a3432ffa2927cbe983cb0d986c508e12f0"
   },
   "medias/apercu_video.jpg": {
     "octets": 13687,
