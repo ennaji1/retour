@@ -2,14 +2,13 @@
 
 Une seule méthode est retenue : un réseau d’imitation propose `(v, ω)` à partir des quatre coins ArUco et des vitesses réellement mesurées ; une correction géométrique maintient la visibilité et ajuste l’approche. Les commandes d’avance sont positives ou nulles, sans phase de recul ni relais de docking PnP.
 
-- [Chapitre PDF](rapport/main.pdf)
-- [Word éditable](rapport/Retour_station_editable.docx) · [variante sombre](rapport/Retour_station_sombre.docx)
-- [Sources Overleaf](Retour_Station_Overleaf.zip)
+- [Rapport PDF](rapport/Retour_station.pdf)
+- [Rapport Word](rapport/Retour_station.docx)
 - [Vidéo caméra Gazebo, lecture accélérée](medias/demonstration_gazebo.mp4)
 - [Modèle et programmes](modele_retenu/)
 - [Validation de la caméra](validation_camera/)
 
-Le PDF et les deux Word reprennent le même chapitre. La version LaTeX sert de référence pour la pagination ; les équations Word restent éditables. Les calculs détaillés de calibration sont regroupés en annexe.
+Le dossier du rapport contient uniquement les versions PDF et Word du même chapitre. Les équations sont conservées au format Word. Les calculs détaillés de calibration sont regroupés en annexe.
 
 ## Configuration sélectionnée
 

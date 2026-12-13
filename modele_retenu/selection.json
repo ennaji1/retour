@@ -52,10 +52,10 @@
     }
   },
   "reseau_seul": {
-    "reussites": 123,
+    "reussites": 119,
     "n": 200,
-    "sorties_projection": 58,
-    "delais": 19
+    "sorties_projection": 61,
+    "delais": 20
   },
   "firmware": "reel/arduino_brochage_verifie/arduino_brochage_verifie.ino",
   "identifiant_firmware": "RETOUR_ROBOT_SANS_RECUL25_V1",
