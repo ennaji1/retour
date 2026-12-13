@@ -3,7 +3,7 @@
 Une seule méthode est retenue : un réseau d’imitation propose `(v, ω)` à partir des quatre coins ArUco et des vitesses réellement mesurées ; une correction géométrique maintient la visibilité et ajuste l’approche. Les commandes d’avance sont positives ou nulles, sans phase de recul ni relais de docking PnP.
 
 - [Rapport PDF](rapport/Retour_station.pdf)
-- [Rapport Word](rapport/Retour_station_final.docx)
+- [Rapport Word](rapport/Retour_station_camera_complete.docx)
 - [Vidéo caméra Gazebo, lecture accélérée](medias/demonstration_gazebo.mp4)
 - [Modèle et programmes](modele_retenu/)
 - [Validation de la caméra](validation_camera/)
