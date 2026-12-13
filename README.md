@@ -1,84 +1,105 @@
-# Retour station par vision
+# Retour autonome à la station de recharge
 
-## Modèle retenu — 12 décembre 2026
+Une seule méthode est retenue : un réseau d’imitation propose `(v, ω)` à partir des quatre coins ArUco et des vitesses réellement mesurées ; une correction géométrique maintient la visibilité et ajuste l’approche. Les commandes d’avance sont positives ou nulles, sans phase de recul ni relais de docking PnP.
 
-La nouvelle chaîne **réseau V2 + supervision géométrique visuelle** a réussi **30 essais Gazebo consécutifs**, avec des départs tirés avant exécution, sans suppression de cas et sans symétrisation. Le réseau seul obtient 187/200 départs numériques ; la chaîne complète 200/200 numériques. Le résiduel appris n’est pas retenu.
-
-Entrées : quatre coins rectifiés et dix couples de vitesses mesurées aux roues. Sorties : v et ω. La pose mondiale sert uniquement à l’évaluation. Géométrie : entraxe 51,5 cm, rayon 10 cm, caméra centrée 17 cm devant l’essieu et 31 cm au-dessus du sol, roue folle arrière.
-
-- [Chapitre PDF mis à jour, 28 pages](chapitre/main.pdf)
+- [Chapitre PDF](rapport/main.pdf)
+- [Word éditable](rapport/Retour_station_editable.docx) · [variante sombre](rapport/Retour_station_sombre.docx)
 - [Sources Overleaf](Retour_Station_Overleaf.zip)
-- [Modèle, configuration et code](solutions/neuronal/)
-- [Sélection et empreintes](solutions/neuronal/selection.json)
-- [Les 30 essais : images, traces et contrôle indépendant](archives/resultats_30_Gazebo_20261212.zip)
-- [Vidéo de la caméra Gazebo](medias/demonstrations_gazebo.mp4)
+- [Vidéo caméra Gazebo, lecture accélérée](medias/demonstration_gazebo.mp4)
+- [Modèle et programmes](modele_retenu/)
+- [Validation de la caméra](validation_camera/)
 
-## Lancer la simulation et la vue caméra
+Le PDF et les deux Word reprennent le même chapitre. La version LaTeX sert de référence pour la pagination ; les équations Word restent éditables. Les calculs détaillés de calibration sont regroupés en annexe.
 
-Avec le conteneur du projet `ewslni_gpu` (ROS 2 Humble / Gazebo Classic) :
+## Configuration sélectionnée
 
-```bash
-cd solutions/neuronal
-bash installer_vision_gazebo.sh
-bash lancer_gazebo.sh --episodes 30 --seed 121234
-```
+Poids uniques : `modele_retenu/modeles/avance25_arret20_v2/modele_numpy.npz`.
+SHA-256 : `7672a17c76684223430dddb20fe1e7a325f5842d3d84e0ed1061d05bf2070637`.
 
-Dans un deuxième terminal, depuis le même dossier :
+Les 28 entrées externes sont les huit coordonnées rectifiées des coins et dix couples de vitesses encodeurs. La calibration, la pose caméra, la référence visuelle et les empreintes des sources sont dans `modele_retenu/config/` et `selection.json`. Le traitement fonctionne à environ 10 Hz ; la liaison série entretient les consignes à 20 Hz.
 
-```bash
-bash voir_camera.sh
-```
+La vitesse maximale est 0,25 m/s et l’arrêt visuel utilise 20 pixels sur la grille 1280 × 720. Les limites du champ, les rotations et le freinage peuvent réduire la commande. La vitesse « réseau », la vitesse corrigée, la vitesse transmise et la mesure encodeur sont enregistrées séparément.
 
-Q ferme la vue. Elle enregistre les images reçues dans `medias/`. La vidéo principale est un montage accéléré des vues caméra archivées des 30 essais, du départ à la cible. Une capture continue supplémentaire de la vue ouverte est fournie dans `medias/camera_directe.mp4`, avec v et ω. L’encodage à 15 images/s ne mesure pas le temps physique.
+## Résultats et périmètre
 
-Pour construire l’environnement depuis ce dépôt :
+Sur les mêmes 200 départs numériques, le réseau seul obtient 119 arrivées et la chaîne corrigée 200. Les résultats concernent un angle de position de ±30° et une distance longitudinale de 1 à 2,556 m. Les rapports d’exécution distinguent ces calculs cinématiques des rendus et de la dynamique Gazebo.
 
-```bash
-docker build -t retour-station .
-xhost +si:localuser:root
-docker run --rm -it -e DISPLAY="$DISPLAY" -e LIBGL_ALWAYS_SOFTWARE=1 -v /tmp/.X11-unix:/tmp/.X11-unix -v "$PWD":/travail retour-station -lc 'bash lancer_simulation.sh neuronal 30 121234'
-```
+La comparaison optique porte sur 26 photographies, soit 104 coins : RMS de 0,925 pixel entre coins réels rectifiés et coins rendus. Les poses PnP étant estimées avec le même K, cette mesure vérifie la cohérence de reproduction et ne remplace pas une comparaison avec des poses physiques mesurées indépendamment.
 
-## Calibration et comparaison réelle–Gazebo
+La correction anticipe le freinage avant la cible et la rampe utilise le temps réellement écoulé entre décisions. La vitesse maximale reste à 25 cm/s. Les six nouveaux départs Gazebo réussissent en 13,05 à 28,05 secondes ; les fichiers de validation distinguent chaque campagne et ses sources.
 
-L’étude [Conformite_Camera_20261211](Conformite_Camera_20261211/README.md) conserve les 26 photos comparées, 104 coins, RMS 0,925 px et maximum 1,659 px. Elle est intégrée de manière condensée au nouveau chapitre. Les poses PnP utilisent le même K que le rendu : il s’agit d’une cohérence géométrique conditionnée par cette calibration.
+Un exemple réel enregistré atteint le seuil avec une erreur maximale de 14,41 pixels. Il précède le dernier réglage de finition. Les versions historiques des méthodes et des essais restent dans l’historique Git ; la branche principale présente uniquement cette sélection.
 
-## Préparer le robot réel
+## Robot réel
 
-Le portage conserve les poids et le contrôleur de la campagne des 30 essais ; le contexte vient cette fois des encodeurs Arduino, à environ 100 ms. Le firmware reprend les PID du robot et le brochage confirmé (gauche DIR2/PWM3/encodeur19–18 ; droite DIR4/PWM5/encodeur20–21), sans MPU. Il a été compilé pour Mega 2560 ; les nouveaux essais moteurs restent à réaliser.
-
-Depuis `solutions/neuronal` :
+Sous Linux, installer Python 3.10 ou plus récent et les dépendances système :
 
 ```bash
+sudo apt install python3-venv libgl1 libglib2.0-0 fonts-dejavu-core
+cd modele_retenu
 bash installer_reel.sh
 ```
 
-Téléverser [`reel/arduino_retour/arduino_retour.ino`](solutions/neuronal/reel/arduino_retour/arduino_retour.ino) sur la Mega, puis fermer le moniteur série.
+Téléverser `reel/arduino_brochage_verifie/arduino_brochage_verifie.ino` sur une Mega 2560. Le profil vérifié utilise :
 
-Aperçu caméra et encodeurs :
+| Roue | DIR | PWM | Encodeur A–B |
+|---|---:|---:|---:|
+| Gauche | 7 | 6 | 21–20 |
+| Droite | 2 | 3 | 19–18 |
+
+Les signes moteur et encodeur sont définis dans le firmware. L’entraxe de calcul encodeur du firmware est 0,520 m ; celui de la géométrie d’apprentissage est 0,515 m. Ces deux valeurs sont conservées et explicitement distinguées.
+
+Pour accéder au port série, ajouter une fois l’utilisateur au groupe puis rouvrir sa session :
 
 ```bash
-bash lancer_reel.sh --duree 120
+sudo usermod -aG dialout "$USER"
 ```
 
-Pour le jour de l’essai réel :
+Aperçu caméra et calcul sans commande moteur :
 
 ```bash
-bash lancer_reel.sh --execute --vitesse 0.15 --duree 120
+bash lancer_reel.sh --profil verifie --omega-sign 1 --vitesse 0.25 --duree 120
 ```
 
-R démarre, Espace suspend, Q quitte. La Logitech et l’Arduino sont recherchés automatiquement ; `--camera` et `--port` permettent de préciser les périphériques. Voir [le protocole, les paramètres et les enregistrements](solutions/neuronal/reel/README.md).
+Exécution :
 
-## Rapport Word modifiable
+```bash
+bash lancer_reel.sh --profil verifie --omega-sign 1 --execute --vitesse 0.25 --duree 120
+```
 
-- [Document Word principal — thème clair et texte automatique](chapitre/Retour_station_editable.docx)
-- [Variante Word sombre](chapitre/Retour_station_sombre.docx)
-- [Guide des versions et de l’édition](chapitre/README_WORD.md)
+**R** démarre, **Espace** suspend, **Q** arrête. Les options `--camera /dev/video2` et `--port /dev/ttyACM0` remplacent la détection automatique si nécessaire. Les images et les journaux sont sauvegardés dans `donnees/reel/`.
 
-Même contenu et notations que le PDF : 21 figures, 9 tableaux, équations Word éditables et numérotation conservée. Le rendu de contrôle fait 27 pages pour Word et 28 pour le PDF LaTeX ; la pagination dépend du lecteur et des polices.
+## Gazebo
 
-## Deuxième solution historique : IA + PnP
+Le Dockerfile utilise ROS 2 Humble et Gazebo Classic :
 
-Le dossier `solutions/distance/` conserve son modèle longueur/cap puis alignement PnP, distinct de la chaîne retenue ci-dessus. Ses résultats historiques ne sont pas les 30 essais du nouveau modèle. `bash lancer_simulation.sh distance 4` rejoue sa campagne.
+```bash
+docker build -t retour-station .
+docker run -dit --name ewslni_gpu --network host \
+  -e DISPLAY="$DISPLAY" -v /tmp/.X11-unix:/tmp/.X11-unix retour-station
+xhost +si:localuser:root
+cd modele_retenu
+bash lancer_gazebo.sh --episodes 30 --seed 121307 --angle-max 30 --distance-min 1
+```
 
-Le chapitre conserve les observations de terrain des anciennes plateformes et réserve les tableaux des prochains essais réels. Licence GPL-3.0.
+Dans un second terminal, ouvrir la caméra :
+
+```bash
+cd modele_retenu
+bash voir_camera.sh
+```
+
+`--episodes 30` définit le nombre de départs à essayer ; ce paramètre ne constitue pas une affirmation de 30 réussites. Les résultats, images et traces sont conservés dans `donnees/gazebo_*`.
+
+## Apprentissage et évaluation
+
+Les sources de génération Bézier, d’apprentissage par imitation et d’évaluation sont présentes. Le réseau a été affiné à partir d’une architecture existante sur 81 607 exemples, pendant 100 époques. Aucun résiduel appris n’est actif. La correction est une loi géométrique distincte des poids.
+
+Le fichier de configuration d’entraînement conserve l’empreinte de l’initialisation historique. Seuls les poids retenus pour l’exécution sont distribués ; ce paquet ne prétend pas régénérer à l’identique l’initialisation et toutes les données d’origine.
+
+Pour recalculer la comparaison numérique après installation :
+
+```bash
+.venv-reel/bin/python evaluer_cinematique.py modeles/avance25_arret20_v2/modele_numpy.npz --seed 121303 --n 200
+.venv-reel/bin/python evaluer_cinematique.py modeles/avance25_arret20_v2/modele_numpy.npz --hybride --seed 121303 --n 200
+```

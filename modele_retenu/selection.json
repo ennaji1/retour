@@ -1,0 +1,88 @@
+{
+  "modele": "modeles/avance25_arret20_v2/modele_numpy.npz",
+  "commande": "reseau reentraine + correction geometrique sans recul; sans PnP",
+  "recul": false,
+  "v_max_m_s": 0.25,
+  "seuil_arret_px": 20,
+  "symetrie": false,
+  "empreintes": {
+    "modeles/avance25_arret20_v2/modele_numpy.npz": "7672a17c76684223430dddb20fe1e7a325f5842d3d84e0ed1061d05bf2070637",
+    "config/geometrie.json": "ea723a1ab4e9d20ba26ca337b654752f643a323bd414e878a49b446bfd9dbc71",
+    "config/calibration.yaml": "e615898040c1ab540ba77d50df286b0155fd7ee9ddaae3c358e41512b299bcd0",
+    "src/politique.py": "794463362bbaa936a31c78f967e16a40a9bc62350f9cbe0433fa5ec707fb9812",
+    "src/geometrie.py": "4449e9519ccf5d129a5107bbee66eb375c9ae8847b88cd821d4a9dc68c18853a",
+    "src/projection.py": "879c9121508f8b6f1302525bddb5b59b51abf1a978e5a149e31cb37eb2fe9c5e",
+    "simulation/robot.world": "8cdb0dcab0abeabab8af21df146e031cb0c8045ec01c8ffd83cf123118c6babd",
+    "simulation/evaluer.py": "106f746d3b9941f68081a00c5c091cdd35820b331584e8fc73b74b77459a05b1",
+    "reel/lancer.py": "8d94588aeadad461f0791ce3c395cc2992ac9f357621948c37a5a55c953eb440",
+    "reel/liaison.py": "f1ec9ec2944f6b42a07d7f71dd567d887737f2d4fbdcc4bcc0195f6764088fc1",
+    "reel/arduino_brochage_verifie/arduino_brochage_verifie.ino": "921e09835ee37d4abf8c724b81d86ab9fc3606fdfa70ffdd36f83c24f8ca7ec9"
+  },
+  "validation_numerique": {
+    "model_sha256": "7672a17c76684223430dddb20fe1e7a325f5842d3d84e0ed1061d05bf2070637",
+    "policy_sha256": "794463362bbaa936a31c78f967e16a40a9bc62350f9cbe0433fa5ec707fb9812",
+    "geometry_sha256": "4449e9519ccf5d129a5107bbee66eb375c9ae8847b88cd821d4a9dc68c18853a",
+    "guard_tolerance": [
+      0.006,
+      0.008
+    ],
+    "angle_max_depart_deg": 30.0,
+    "tolerance_px": 20.0,
+    "distance_min_longitudinale_m": 1.0,
+    "seed": 121303,
+    "n": 200,
+    "raisons": {
+      "arrivee": 200
+    },
+    "hybride": true,
+    "proportion_supervision": 0.6143303571428571,
+    "v_min_commandee": 0.0,
+    "v_max_commandee": 0.25,
+    "correction_geometrique": true,
+    "source": "cinematique et projection numerique, pas Gazebo"
+  },
+  "par_cote_interne": {
+    "-1": {
+      "departs": 98,
+      "reussites": 98
+    },
+    "1": {
+      "departs": 102,
+      "reussites": 102
+    }
+  },
+  "reseau_seul": {
+    "reussites": 123,
+    "n": 200,
+    "sorties_projection": 58,
+    "delais": 19
+  },
+  "firmware": "reel/arduino_brochage_verifie/arduino_brochage_verifie.ino",
+  "identifiant_firmware": "RETOUR_ROBOT_SANS_RECUL25_V1",
+  "statut": "correction freinage et temps reel : 200/200 numeriques, 6/6 Gazebo ; poids inchanges",
+  "vitesse_min_correction_finale_hors_freinage_champ_m_s": 0.02,
+  "validation_gazebo_freinage": {
+    "dossiers": [
+      "donnees/gazebo_camera_freinage_final",
+      "donnees/gazebo_freinage_temps_reel4"
+    ],
+    "episodes": 6,
+    "reussites": 6,
+    "temps_simules_s": [
+      20.3,
+      22.45,
+      28.05,
+      14.05,
+      13.050000000000004,
+      18.150000000000006
+    ],
+    "erreurs_finales_px": [
+      16.276768953032686,
+      17.567644286093195,
+      19.815845336401406,
+      18.485511589267094,
+      19.751833376599187,
+      16.619060517294447
+    ]
+  }
+}

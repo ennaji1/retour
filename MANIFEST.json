@@ -1,0 +1,514 @@
+{
+  ".gitignore": {
+    "octets": 79,
+    "sha256": "672e4d3b3ceb655e0fd75acaa0e95d62d4f2ed6abc3ddbf2c00f7716bfe50c07"
+  },
+  "Dockerfile": {
+    "octets": 443,
+    "sha256": "34f6da2070bf942ab876930effd89e73be178d3eb7b3920d8fa0c6bb0bd0b037"
+  },
+  "LICENSE": {
+    "octets": 35149,
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  "README.md": {
+    "octets": 5994,
+    "sha256": "0196578bd53dfa03c6a7cc4ce4a6b99905b402a232a03e950112edfbd2c23771"
+  },
+  "Retour_Station_Overleaf.zip": {
+    "octets": 637920,
+    "sha256": "e381f3307829405dd48d795e77ec8984543ae116be6bc74d228341c7a3233d76"
+  },
+  "medias/apercu_video.jpg": {
+    "octets": 13687,
+    "sha256": "25742149e6dc6ad9cae9210f8b5868b4408909a1f0b746a3b379cffac253c24b"
+  },
+  "medias/demonstration_gazebo.mp4": {
+    "octets": 226696,
+    "sha256": "a44689f743e3b82357164d0fcc71d37d9a21130eb69a4731bfecf7dc818ba906"
+  },
+  "modele_retenu/config/batterie_gazebo_121234.json": {
+    "octets": 22163,
+    "sha256": "028b313c1a15f88987cefacb3691f3a47a4c366d5c7fdbc457ca03dfd06ec49e"
+  },
+  "modele_retenu/config/batterie_gazebo_fixe.json": {
+    "octets": 22139,
+    "sha256": "097422ed4fcf4b74dd6dca39aacec03bee9c3749cd43232fe9c20168c18089f8"
+  },
+  "modele_retenu/config/calibration.yaml": {
+    "octets": 311,
+    "sha256": "e615898040c1ab540ba77d50df286b0155fd7ee9ddaae3c358e41512b299bcd0"
+  },
+  "modele_retenu/config/calibration_originale.json": {
+    "octets": 13011,
+    "sha256": "663f6187337434ac86b8c51a6769730c3cec8072c39807035944bbeeb46e95e2"
+  },
+  "modele_retenu/config/camera_ros.yaml": {
+    "octets": 767,
+    "sha256": "14ae16f15df237db3761bfa765b965e706f0f01a566b060c4cfb411a7b793bee"
+  },
+  "modele_retenu/config/cible_selectionnee.json": {
+    "octets": 153,
+    "sha256": "7ba42d5e03414919216b00db36d774818bbbb91edc96aa4d716d5d6e5bf7751c"
+  },
+  "modele_retenu/config/geometrie.json": {
+    "octets": 2440,
+    "sha256": "ea723a1ab4e9d20ba26ca337b654752f643a323bd414e878a49b446bfd9dbc71"
+  },
+  "modele_retenu/config/geometrie_runtime_v1.py": {
+    "octets": 5545,
+    "sha256": "e55c30e7425fabdbf795400beddf964309f20ed8745405bb0304a09d02a1bde1"
+  },
+  "modele_retenu/config/methode_reference.json": {
+    "octets": 1048,
+    "sha256": "a5822fb21be65e5a51ca83b53e63ca47bd6b2b22b2af5ffc1ea9405a68bfdb31"
+  },
+  "modele_retenu/config/protocole_validation.json": {
+    "octets": 1205,
+    "sha256": "662050477b7022585beae850a61856e465597f8dd3dbd8a7f8d69abcf4a42b31"
+  },
+  "modele_retenu/donnees/gazebo_camera_freinage_final/arrivee_001_CIBLE.png": {
+    "octets": 25121,
+    "sha256": "7e34c7b18a62eff1c3d192cfa54e7809d11c329d8cac3532f8919c2769639e8e"
+  },
+  "modele_retenu/donnees/gazebo_camera_freinage_final/arrivee_022_CIBLE.png": {
+    "octets": 25586,
+    "sha256": "1f3d4701d3f920dfc397803c451473e73f9efe592dd17f3f8ecade940aa0606f"
+  },
+  "modele_retenu/donnees/gazebo_camera_freinage_final/bilan.json": {
+    "octets": 134,
+    "sha256": "68877444f466ffdd6569e522c5b0888e9b9b028d46198d76f767bf4dfdc2498b"
+  },
+  "modele_retenu/donnees/gazebo_camera_freinage_final/configuration.json": {
+    "octets": 1677,
+    "sha256": "8d828cb195ce31de9aacf8327b66566bb4a60524cdf9f07deb72ed6d40b920f7"
+  },
+  "modele_retenu/donnees/gazebo_camera_freinage_final/depart_001.png": {
+    "octets": 12264,
+    "sha256": "5100145e4557a2fd95db1913acc472da810e786f96ae31ca2b8e0bd87d746239"
+  },
+  "modele_retenu/donnees/gazebo_camera_freinage_final/depart_022.png": {
+    "octets": 14250,
+    "sha256": "1bdb4009035ff4522c1b08c94bae95aae3b2b2b644fd17cbf09f8a4a9aa64964"
+  },
+  "modele_retenu/donnees/gazebo_camera_freinage_final/departs.json": {
+    "octets": 2487,
+    "sha256": "743bf5652e46b7e4259b3311360b265e42674b88f63ed96f3b320bf7eefe5b2d"
+  },
+  "modele_retenu/donnees/gazebo_camera_freinage_final/departs_internes.json": {
+    "octets": 2412,
+    "sha256": "37928e381243d8e2a0f0e1e41987370a0983df38525e79f27a6d7b664e01e386"
+  },
+  "modele_retenu/donnees/gazebo_camera_freinage_final/ensemble_depart_001.png": {
+    "octets": 11572,
+    "sha256": "16de7fdabab0ddd0ee72305197ab273ba55c4af91430a90720e273bb810eccdc"
+  },
+  "modele_retenu/donnees/gazebo_camera_freinage_final/ensemble_depart_022.png": {
+    "octets": 10972,
+    "sha256": "394bf4612736dcf37bd62e5a6b5785aa91ecae59763ea84852883d7f11bc0df6"
+  },
+  "modele_retenu/donnees/gazebo_camera_freinage_final/episodes.json": {
+    "octets": 1079,
+    "sha256": "56ee662853e64e96f2389ae62589d14de4177b7278040c442f5d03b7ff58fe7d"
+  },
+  "modele_retenu/donnees/gazebo_camera_freinage_final/trace_001.jsonl": {
+    "octets": 95852,
+    "sha256": "8de95a949c87a84f0343c9ba41bc03290838ff6c50512cbc3ac5d9a7f7d0dab2"
+  },
+  "modele_retenu/donnees/gazebo_camera_freinage_final/trace_022.jsonl": {
+    "octets": 109381,
+    "sha256": "d13d129d54e68aa069fb27a002b61a3c1cbf6b509d5a82f4941996eac470d08a"
+  },
+  "modele_retenu/donnees/gazebo_freinage_temps_reel4/bilan.json": {
+    "octets": 134,
+    "sha256": "1b08e8786bd56276aa51b793d192dded69a5f667b4c689c32a87f5d65cb63c7e"
+  },
+  "modele_retenu/donnees/gazebo_freinage_temps_reel4/configuration.json": {
+    "octets": 1671,
+    "sha256": "7fb9558acc5ec5f6265c2987a6d4d2466c5012aa6b582d30b2617adb5c8aed8c"
+  },
+  "modele_retenu/donnees/gazebo_freinage_temps_reel4/departs.json": {
+    "octets": 335,
+    "sha256": "551dfd57215ff7c10d8886d6b44b73c3c8338609334c3710a5db9f4132797a11"
+  },
+  "modele_retenu/donnees/gazebo_freinage_temps_reel4/departs_internes.json": {
+    "octets": 325,
+    "sha256": "2f58386168aa05f542aed98a6e637bdd5affd22ab63b13b12b3e720dd31d43b1"
+  },
+  "modele_retenu/donnees/gazebo_freinage_temps_reel4/episodes.json": {
+    "octets": 2191,
+    "sha256": "910ddd28d3f53eb47a2ff08cd19d0d943c410350c1f4082ed0f4a68caadd8d83"
+  },
+  "modele_retenu/donnees/gazebo_freinage_temps_reel4/trace_000.jsonl": {
+    "octets": 125504,
+    "sha256": "5c0271cdf8d7cf6a988acaa2be38d6606b6791900c37de424e7d194cb702673d"
+  },
+  "modele_retenu/donnees/gazebo_freinage_temps_reel4/trace_001.jsonl": {
+    "octets": 61022,
+    "sha256": "74b356b67db4aaf22eddef5ad5f6de5411fd01e51ae9aee402b62e248c085833"
+  },
+  "modele_retenu/donnees/gazebo_freinage_temps_reel4/trace_002.jsonl": {
+    "octets": 62340,
+    "sha256": "72353a2fb84f49d0631c5695fcf8af5497d9f2ea8d1362254940ea7ccbb6af3f"
+  },
+  "modele_retenu/donnees/gazebo_freinage_temps_reel4/trace_003.jsonl": {
+    "octets": 81239,
+    "sha256": "763d4ed057f3db90c392148bdcc9675fe4bb0fce0688941a197c31cf634fc75c"
+  },
+  "modele_retenu/entrainer_sans_recul.py": {
+    "octets": 5364,
+    "sha256": "f3274def3a2973d4b45b63f35cc67507ebfe04435e7398cfc7de1c547065cdc6"
+  },
+  "modele_retenu/evaluer_cinematique.py": {
+    "octets": 3799,
+    "sha256": "2dd8d0838ce13956a74fe24440fd6996564aa8f199c7510d285b561494bda19a"
+  },
+  "modele_retenu/generer.py": {
+    "octets": 4127,
+    "sha256": "c6c0944705bde52e134ec58f3701a7184cef4c9026078a49bd6daecca27e8b49"
+  },
+  "modele_retenu/installer_reel.sh": {
+    "octets": 169,
+    "sha256": "afffb4bc4286bbbbb612262fd8800390d9f0ea21e4de4863aafa074a1ffd6d3b"
+  },
+  "modele_retenu/lancer_gazebo.sh": {
+    "octets": 843,
+    "sha256": "a2c359d4bf2c4de28fa10601cefd703f259724a52dd6fe4676aca5a978e50ddd"
+  },
+  "modele_retenu/lancer_reel.sh": {
+    "octets": 538,
+    "sha256": "0c09dd3f22af913a72b769a4427f3fcc21a262d1bf099fd038b9e9a310968efd"
+  },
+  "modele_retenu/modeles/avance25_arret20_v2/configuration.json": {
+    "octets": 2947,
+    "sha256": "249030ce75156f296aa424370c344d6a78bed725f905bc6af3e8cfe6df70900b"
+  },
+  "modele_retenu/modeles/avance25_arret20_v2/courbe.json": {
+    "octets": 19277,
+    "sha256": "89025978083e8fc70151d5192d1d3137c848f6d3789a4b082df0531dc7f3ebf3"
+  },
+  "modele_retenu/modeles/avance25_arret20_v2/evaluation_cinematique/episodes_121303.json": {
+    "octets": 70927,
+    "sha256": "9a5b18ff0b97b4ae58dad175256cc3a14859eba408deab86bbd24025f1add381"
+  },
+  "modele_retenu/modeles/avance25_arret20_v2/evaluation_cinematique/synthese_121303.json": {
+    "octets": 745,
+    "sha256": "55e5ba7282a2f079ee52a8d4fd261176944ea3f12bb971f5eddb1164e2450051"
+  },
+  "modele_retenu/modeles/avance25_arret20_v2/evaluation_hybride/episodes_121303.json": {
+    "octets": 70775,
+    "sha256": "6a1525fb492db049fa2527b9c89da347ba889c172118425025a358271f4e1202"
+  },
+  "modele_retenu/modeles/avance25_arret20_v2/evaluation_hybride/synthese_121303.json": {
+    "octets": 694,
+    "sha256": "36a076c4018e6990e018a6a64f27f93420dd3d57050147b772b11081b7256719"
+  },
+  "modele_retenu/modeles/avance25_arret20_v2/modele_numpy.npz": {
+    "octets": 117690,
+    "sha256": "7672a17c76684223430dddb20fe1e7a325f5842d3d84e0ed1061d05bf2070637"
+  },
+  "modele_retenu/reel/BROCHAGE_VERIFIE.md": {
+    "octets": 559,
+    "sha256": "41af1743011b58b0344b99a4793f18178aee4f3f8299552bf49b428ced311489"
+  },
+  "modele_retenu/reel/arduino_brochage_verifie/arduino_brochage_verifie.ino": {
+    "octets": 5738,
+    "sha256": "921e09835ee37d4abf8c724b81d86ab9fc3606fdfa70ffdd36f83c24f8ca7ec9"
+  },
+  "modele_retenu/reel/arret_visuel.py": {
+    "octets": 809,
+    "sha256": "bb566d78a6d78ddcaa77e51dc7fbfd877afdc020343c8115981b57ad98528641"
+  },
+  "modele_retenu/reel/calcul_asynchrone.py": {
+    "octets": 3303,
+    "sha256": "12a27546c4c025f03b6612389369c495f9f61e4b66b726a1c5883a4968a7e551"
+  },
+  "modele_retenu/reel/camera.py": {
+    "octets": 1767,
+    "sha256": "c3c2ff822d2cd81f68b237b03216a1780805ec5af7d8fe82c59104e974528b9f"
+  },
+  "modele_retenu/reel/detection_rapide.py": {
+    "octets": 675,
+    "sha256": "c0b181c56c10b318f0b4120fb46b4299ee8d00b649ed077d28dd66f8fbd11905"
+  },
+  "modele_retenu/reel/lancer.py": {
+    "octets": 11346,
+    "sha256": "8d94588aeadad461f0791ce3c395cc2992ac9f357621948c37a5a55c953eb440"
+  },
+  "modele_retenu/reel/liaison.py": {
+    "octets": 5168,
+    "sha256": "f1ec9ec2944f6b42a07d7f71dd567d887737f2d4fbdcc4bcc0195f6764088fc1"
+  },
+  "modele_retenu/reel/reseau_seul.py": {
+    "octets": 213,
+    "sha256": "dcf84cc1eca1488d5a700bf627b0176ecbc042ebc2010b3c0e1192ac8eabe34e"
+  },
+  "modele_retenu/reel/symetrie_calibree.py": {
+    "octets": 1239,
+    "sha256": "4f981c86628d1dee8ffb72b3590ca232fc856ca3ac8d04dd0a4ed483db4220f6"
+  },
+  "modele_retenu/requirements_reel.txt": {
+    "octets": 83,
+    "sha256": "4d3f0d1217d31620c6379eed6571cfec546531fa11bb512d4de7eee5624412dd"
+  },
+  "modele_retenu/selection.json": {
+    "octets": 3194,
+    "sha256": "97140d66a0a1e4528da9f50432642b7386946d51fa5ffb42ec6330b53d4bf069"
+  },
+  "modele_retenu/simulation/enregistrer_camera.py": {
+    "octets": 1576,
+    "sha256": "d7bd6102069b7e52b92f0a19543dce0506ba89e2a277117af8fe0b1358baa027"
+  },
+  "modele_retenu/simulation/evaluer.py": {
+    "octets": 10451,
+    "sha256": "106f746d3b9941f68081a00c5c091cdd35820b331584e8fc73b74b77459a05b1"
+  },
+  "modele_retenu/simulation/interne.sh": {
+    "octets": 1020,
+    "sha256": "95e1a177e003a573189972cd8f99c4a69c150fb327688a505661724ca2a9bf91"
+  },
+  "modele_retenu/simulation/models/robot_maquette/meshes/plateau.stl": {
+    "octets": 3944,
+    "sha256": "beab01a73a43d8c587216d618378baf79a47bf4bb87d1742891312470af34b71"
+  },
+  "modele_retenu/simulation/robot.world": {
+    "octets": 57615,
+    "sha256": "8cdb0dcab0abeabab8af21df146e031cb0c8045ec01c8ffd83cf123118c6babd"
+  },
+  "modele_retenu/simulation/vue_camera.py": {
+    "octets": 1899,
+    "sha256": "4eddbb7d6aabc1fa3980281a614f5b16066b8f517ba81fbb9fe2fc30b228d681"
+  },
+  "modele_retenu/src/detection.py": {
+    "octets": 1861,
+    "sha256": "fe4716ed6a016d0e071ae7f066cd3a0a193fa66872fe3d5fb2014dcca01f0b7e"
+  },
+  "modele_retenu/src/geometrie.py": {
+    "octets": 4929,
+    "sha256": "4449e9519ccf5d129a5107bbee66eb375c9ae8847b88cd821d4a9dc68c18853a"
+  },
+  "modele_retenu/src/politique.py": {
+    "octets": 6763,
+    "sha256": "794463362bbaa936a31c78f967e16a40a9bc62350f9cbe0433fa5ec707fb9812"
+  },
+  "modele_retenu/src/projection.py": {
+    "octets": 1013,
+    "sha256": "879c9121508f8b6f1302525bddb5b59b51abf1a978e5a149e31cb37eb2fe9c5e"
+  },
+  "modele_retenu/voir_camera.sh": {
+    "octets": 774,
+    "sha256": "f99ee8fbb6394c821dd5f2c0097854b03df7107fd245ad4edb0e3f911335831d"
+  },
+  "rapport/INTEGRATION.txt": {
+    "octets": 330,
+    "sha256": "aac6c2ad34162c12d20bf49ea32028f492b77f2635cdba90ccbc2610fa6a7615"
+  },
+  "rapport/README_WORD.md": {
+    "octets": 418,
+    "sha256": "3dc71823f3534077850acf2a782e1e576e9a0397718f8fad4d9b5e3867604d6e"
+  },
+  "rapport/Retour_station_editable.docx": {
+    "octets": 1317465,
+    "sha256": "6b8143fa1d32b03c2ad8a62343c61f0b92458a83e8e6d2138c385b62e2a85a67"
+  },
+  "rapport/Retour_station_sombre.docx": {
+    "octets": 1320775,
+    "sha256": "27f22f61517ee9b5d641e702eb5a527799f2054182de4f184937a8624f5704c5"
+  },
+  "rapport/VERIFICATION.json": {
+    "octets": 1530,
+    "sha256": "4516bfd37e31a2eb69e0522012fe7656b0f7394ad5ea599f4f3b367aa929135c"
+  },
+  "rapport/annexes_calibration.tex": {
+    "octets": 8080,
+    "sha256": "1e79edda0f7019e69b4d59ec14a2b8167a68356c12b3cf39b8e0d639ad24c281"
+  },
+  "rapport/chapitre_retour_station.tex": {
+    "octets": 38250,
+    "sha256": "00db68b1e46ba41bc4522c4472af91b1154ff55084e16b2664ec6a343104bc2b"
+  },
+  "rapport/codes/arduino_retour.ino": {
+    "octets": 5738,
+    "sha256": "921e09835ee37d4abf8c724b81d86ab9fc3606fdfa70ffdd36f83c24f8ca7ec9"
+  },
+  "rapport/codes/calibrer.py": {
+    "octets": 7681,
+    "sha256": "651c5979b88594c712b9049e6ad962207cb2714cd3292a411f1fe63026f12a94"
+  },
+  "rapport/codes/construire_monde.py": {
+    "octets": 5752,
+    "sha256": "b9b705282387f292ce6c223a38471b57ad5c7550fedefe9ca2474f2d0bb91fbc"
+  },
+  "rapport/codes/detection.py": {
+    "octets": 1861,
+    "sha256": "fe4716ed6a016d0e071ae7f066cd3a0a193fa66872fe3d5fb2014dcca01f0b7e"
+  },
+  "rapport/codes/entrainer_sans_recul.py": {
+    "octets": 5364,
+    "sha256": "f3274def3a2973d4b45b63f35cc67507ebfe04435e7398cfc7de1c547065cdc6"
+  },
+  "rapport/codes/evaluer_gazebo.py": {
+    "octets": 10451,
+    "sha256": "106f746d3b9941f68081a00c5c091cdd35820b331584e8fc73b74b77459a05b1"
+  },
+  "rapport/codes/generer.py": {
+    "octets": 4127,
+    "sha256": "c6c0944705bde52e134ec58f3701a7184cef4c9026078a49bd6daecca27e8b49"
+  },
+  "rapport/codes/geometrie.py": {
+    "octets": 4929,
+    "sha256": "4449e9519ccf5d129a5107bbee66eb375c9ae8847b88cd821d4a9dc68c18853a"
+  },
+  "rapport/codes/lancement_reel.py": {
+    "octets": 11346,
+    "sha256": "8d94588aeadad461f0791ce3c395cc2992ac9f357621948c37a5a55c953eb440"
+  },
+  "rapport/codes/liaison_reelle.py": {
+    "octets": 5168,
+    "sha256": "f1ec9ec2944f6b42a07d7f71dd567d887737f2d4fbdcc4bcc0195f6764088fc1"
+  },
+  "rapport/codes/politique.py": {
+    "octets": 6763,
+    "sha256": "794463362bbaa936a31c78f967e16a40a9bc62350f9cbe0433fa5ec707fb9812"
+  },
+  "rapport/codes/projection.py": {
+    "octets": 1013,
+    "sha256": "879c9121508f8b6f1302525bddb5b59b51abf1a978e5a149e31cb37eb2fe9c5e"
+  },
+  "rapport/codes/vision_pnp.py": {
+    "octets": 5539,
+    "sha256": "34642ad9165e3957d292ad84525c0cda8b2cf5ac4ba0987b4c14b62bcc239e25"
+  },
+  "rapport/compiler.sh": {
+    "octets": 196,
+    "sha256": "4d13238dd5eefa96beb7a82488b15bb1af2de0bd23cf88dddbc7e6d078eb321a"
+  },
+  "rapport/donnees/calibration_originale.json": {
+    "octets": 13011,
+    "sha256": "663f6187337434ac86b8c51a6769730c3cec8072c39807035944bbeeb46e95e2"
+  },
+  "rapport/donnees/entrainement_configuration.json": {
+    "octets": 2947,
+    "sha256": "249030ce75156f296aa424370c344d6a78bed725f905bc6af3e8cfe6df70900b"
+  },
+  "rapport/donnees/entrainement_courbe.json": {
+    "octets": 19277,
+    "sha256": "89025978083e8fc70151d5192d1d3137c848f6d3789a4b082df0531dc7f3ebf3"
+  },
+  "rapport/donnees/exemple_reel.jsonl": {
+    "octets": 619412,
+    "sha256": "229a354379c49c8ab13b66f4a577c77b71f8f2d7ac3458a923dca4a73ce1dff8"
+  },
+  "rapport/donnees/provenance_photos.json": {
+    "octets": 332,
+    "sha256": "3a9820709153efac35738b0a336f9fcd63c2444c2640433fb2e95ee0f7883c94"
+  },
+  "rapport/donnees/reseau_seul_200.json": {
+    "octets": 745,
+    "sha256": "55e5ba7282a2f079ee52a8d4fd261176944ea3f12bb971f5eddb1164e2450051"
+  },
+  "rapport/donnees/resultats_numeriques.json": {
+    "octets": 694,
+    "sha256": "36a076c4018e6990e018a6a64f27f93420dd3d57050147b772b11081b7256719"
+  },
+  "rapport/figures/apprentissage_retenu.pdf": {
+    "octets": 20504,
+    "sha256": "35ff66fd41862c6e15122742ea6635d4b4d7afc761689908c0273750bfe2977d"
+  },
+  "rapport/figures/bezier_tangente.pdf": {
+    "octets": 17494,
+    "sha256": "ca9b0cbd554a38097ffc318f3f226c08e25c34f03e6bd0cb003df45c8da852e1"
+  },
+  "rapport/figures/camera_essai_reel.jpg": {
+    "octets": 22709,
+    "sha256": "d6e94205e8562dd565936f2edbe53ca83e17e36846d49f052b3d5ff1cd902609"
+  },
+  "rapport/figures/comparaison_commande.pdf": {
+    "octets": 12426,
+    "sha256": "7f945757327c730a6a3692220a49cbf3dd7db54476da13a07ddba4c7f0931d23"
+  },
+  "rapport/figures/convergence_retenue.pdf": {
+    "octets": 28175,
+    "sha256": "6d9c410eefc7d9e22606fcf47c366bf21969b1a8da2b2b7f78ab05b9d9dbef0f"
+  },
+  "rapport/figures/damier_observe.jpg": {
+    "octets": 141240,
+    "sha256": "95790592fd1c849da98bccbe970fae9f8131c1f93f68d0fc3554040dbe22e7fa"
+  },
+  "rapport/figures/entrees_robot_reel.pdf": {
+    "octets": 14552,
+    "sha256": "8ff94c94d2e8b45ce4c8d5dbb06051afba460803c140e4d7bbb95629a26a73a9"
+  },
+  "rapport/figures/montage_gazebo_camera.jpg": {
+    "octets": 39453,
+    "sha256": "7eb23f9b860a79295348cee899b938b9b05ad63f1de55272f3e0f8620a1281c1"
+  },
+  "rapport/figures/projection_camera.pdf": {
+    "octets": 19248,
+    "sha256": "b47cf66ffa1bc1cf5eb7c14a45d30f77198208764b1a8378a13c4dc2597024d4"
+  },
+  "rapport/figures/robot_reel.jpeg": {
+    "octets": 79682,
+    "sha256": "9f4287eecee614881c7641e7e2f1dda7c23eccc17c23d816786c332a3a43e050"
+  },
+  "rapport/figures/scenario_recharge.pdf": {
+    "octets": 14335,
+    "sha256": "bf8a484995d4c092d4345f51ec7695872baa270b07474a8f5490e9f823058ead"
+  },
+  "rapport/figures/support_validation.jpeg": {
+    "octets": 56615,
+    "sha256": "2ac29580a1040ab1e4716dbe313c23d08e67990e2d06b4b506653c4ba8bdd0c8"
+  },
+  "rapport/figures/validation_correspondance.pdf": {
+    "octets": 31785,
+    "sha256": "a0f6f9deab103ec90a506c5d32c883a421ca9a63ecd554cec5ecfd79ce0f9e84"
+  },
+  "rapport/figures/validation_erreurs.pdf": {
+    "octets": 32348,
+    "sha256": "f7d0dd7135221f8a93437ce79551dc85a588678ce2077eb8f209be40a747936e"
+  },
+  "rapport/figures/validation_quatre_images.jpg": {
+    "octets": 144205,
+    "sha256": "a223468fb71717c2e6ba6bf1cbce0177b0414cb80aec6fc6fca346987347f576"
+  },
+  "rapport/main.pdf": {
+    "octets": 845685,
+    "sha256": "951e26ac5d498f8d586872a42e2f924f2db0e0fb64675446deaf79cd5cce8653"
+  },
+  "rapport/main.tex": {
+    "octets": 239,
+    "sha256": "1dcbf42b1224054d36e2f71b0724cfc30634e8370674a4d1870da839ae09b1f6"
+  },
+  "rapport/outils/exporter_word.py": {
+    "octets": 6107,
+    "sha256": "e94513848eecb363277037b76f331167d93f9d6543cbcbf5150391d6fb46ad2e"
+  },
+  "rapport/preambule_retour_station.tex": {
+    "octets": 1906,
+    "sha256": "96b11bcc83d329d02330010b51dfe6d839c8feddb7a5b08cfa52dc6e7fc26e4b"
+  },
+  "validation_camera/calibration.yaml": {
+    "octets": 421,
+    "sha256": "8ab9f0604cf4878a155bc05502d6fe219caa97f9ff3ebb13eb26dd64bdab13dd"
+  },
+  "validation_camera/configuration.json": {
+    "octets": 1526,
+    "sha256": "11ef4e98b0428f2cc6f045165a571157a3e8e792995221ac0e433bef4d966e95"
+  },
+  "validation_camera/erreurs_coins.csv": {
+    "octets": 19232,
+    "sha256": "c4e52229f67f1c7141b996cb337a38c65dc2b66eb08c976949cd47be64bcc2c2"
+  },
+  "validation_camera/planche_comparaison.jpg": {
+    "octets": 586551,
+    "sha256": "432346351834f16303ab7346d1ffdccd8d9bd812d309982b2e63d911613b1ce6"
+  },
+  "validation_camera/poses_camera.csv": {
+    "octets": 5784,
+    "sha256": "e89a7eedd74cc77e85dbd832c5c07461850278cdcd8a9109b5f13752613e0565"
+  },
+  "validation_camera/synthese.json": {
+    "octets": 9175,
+    "sha256": "2eca5ccf76f6dbbda94ebe2f45e872fb0116620a3dacea870a3452d64fb73c60"
+  }
+}

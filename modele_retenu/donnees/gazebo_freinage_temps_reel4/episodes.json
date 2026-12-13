@@ -1,0 +1,90 @@
+[
+  {
+    "episode": 0,
+    "depart": [
+      -1.9519736317713867,
+      -0.7640381602827584,
+      0.27387181929060517
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 1,
+    "duree_sim_s": 28.05,
+    "duree_reelle_s": 28.33362489799947,
+    "derniere_erreur_max_px": 19.815845336401406,
+    "pose_finale_evaluation": [
+      0.02003849340059121,
+      -0.005258273676772032,
+      0.012466069144731614
+    ],
+    "age_image_max_s": 0.13400000000000034,
+    "correction_image_appels": 192,
+    "appels": 235
+  },
+  {
+    "episode": 1,
+    "depart": [
+      -1.5450696067981358,
+      0.3481852080691225,
+      -0.2296720241160144
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 2,
+    "duree_sim_s": 14.05,
+    "duree_reelle_s": 14.205655847999878,
+    "derniere_erreur_max_px": 18.485511589267094,
+    "pose_finale_evaluation": [
+      -0.014790037182223104,
+      -0.0024185119598946056,
+      0.009913437616457441
+    ],
+    "age_image_max_s": 0.13400000000000034,
+    "correction_image_appels": 67,
+    "appels": 112
+  },
+  {
+    "episode": 2,
+    "depart": [
+      -1.1667989749266656,
+      -0.08440730140318467,
+      0.047552787323647004
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 3,
+    "duree_sim_s": 13.050000000000004,
+    "duree_reelle_s": 13.108754413999122,
+    "derniere_erreur_max_px": 19.751833376599187,
+    "pose_finale_evaluation": [
+      -0.012985831451829438,
+      -0.0007756662297283166,
+      -0.004416222379129169
+    ],
+    "age_image_max_s": 0.1180000000000021,
+    "correction_image_appels": 94,
+    "appels": 114
+  },
+  {
+    "episode": 3,
+    "depart": [
+      -1.2472777185395973,
+      -0.5923205478043228,
+      0.36386842873238234
+    ],
+    "success": true,
+    "raison": "CIBLE",
+    "serie_consecutive": 4,
+    "duree_sim_s": 18.150000000000006,
+    "duree_reelle_s": 18.293195641001148,
+    "derniere_erreur_max_px": 16.619060517294447,
+    "pose_finale_evaluation": [
+      -0.01671786036382775,
+      -0.02306697630143787,
+      0.04963260543584922
+    ],
+    "age_image_max_s": 0.11800000000000921,
+    "correction_image_appels": 143,
+    "appels": 150
+  }
+]

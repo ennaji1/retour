@@ -1,0 +1,339 @@
+\chapter{Retour autonome à la station de recharge}\label{chap:station}
+
+\section{Scénario de retour et organisation de la fonction de recharge}
+L'autonomie d'un robot de service comprend sa capacité à rejoindre une station de recharge sans intervention humaine. Le retour doit être demandé lorsque le niveau de batterie devient insuffisant ou lorsqu'une mission est terminée. Dans le premier cas, la priorité est de préserver l'énergie nécessaire au retour ; dans le second, le robot rejoint sa position de recharge en attente d'une nouvelle mission.
+
+Le scénario distingue deux échelles de déplacement. La navigation autonome sous ROS conduit d'abord le robot vers le voisinage connu de la station en tenant compte de la carte et des obstacles. Une fois le repère de la station visible, la commande visuelle prend en charge l'approche locale et l'alignement. La transition évite de demander à la navigation globale seule la précision nécessaire à la présentation des contacts de recharge.
+
+\fig{scenario_recharge.pdf}{.98}{Organisation fonctionnelle du retour : demande de recharge, navigation autonome vers la station, puis approche guidée par la caméra.}{fig:scenario}
+
+Le travail présenté porte sur cette dernière phase. Un marqueur ArUco fixe constitue le repère de la station. Ses quatre coins observés par une caméra embarquée, associés aux mesures des roues, alimentent une commande qui prédit une vitesse d'avance et une vitesse de rotation. Le réseau appris est complété par une correction géométrique ; l'ensemble forme une seule chaîne de docking.
+
+\section{Formation de l'image et identification de la caméra}
+\subsection{Du point de la scène à sa position dans l'image}
+Une caméra transforme des points de l'espace en positions sur un capteur. Le modèle dit sténopé représente cette transformation par des rayons passant par un centre optique $C$. Dans le repère optique, $X_c$ pointe vers la droite, $Y_c$ vers le bas de l'image et $Z_c$ dans la direction de visée. Pour un point $P_c=(X_c,Y_c,Z_c)$ situé devant la caméra,
+\begin{equation}\label{eq:projectionprincipale}
+ u=f_x\frac{X_c}{Z_c}+c_x,\qquad v=f_y\frac{Y_c}{Z_c}+c_y.
+\end{equation}
+Les coordonnées $(u,v)$ sont exprimées en pixels. Les focales $f_x,f_y$ règlent l'échelle de projection ; $(c_x,c_y)$ est le point principal. La division par $Z_c$ explique pourquoi un même marqueur occupe davantage de pixels lorsqu'il se rapproche. Ces quatre paramètres constituent, avec l'hypothèse d'axes orthogonaux du capteur, la matrice intrinsèque $K$.
+
+\fig{projection_camera.pdf}{.94}{Principe de la projection perspective. Le rapport entre la coordonnée latérale et la profondeur fixe la direction du rayon ; les paramètres intrinsèques convertissent cette direction en pixels.}{fig:projectioncamera}
+
+L'objectif réel produit en outre une distorsion : des points qui seraient alignés dans le modèle idéal peuvent apparaître décalés. Les coefficients de distorsion décrivent cet écart. La calibration identifie donc les propriétés optiques de la caméra ; elle ne désigne pas la localisation du robot dans la pièce.
+
+\subsection{Procédure de calibration à partir d'une mire plane}
+La calibration utilise un damier dont la géométrie est connue. La mire comporte $7\times8$ coins intérieurs, soit 56 points, avec un pas $a=20$ mm entre deux coins voisins. Le point $A=P_{0,0}$ définit l'origine du repère de la mire ; les autres coordonnées sont $P_{i,j}=(ia,ja,0)$, avec $i=0,\ldots,6$ et $j=0,\ldots,7$. La lettre $a$ désigne ici la longueur d'un côté de carreau et non la taille complète du damier.
+
+\fig{damier_observe.jpg}{.98}{Photographie de la mire utilisée et détection de ses 56 coins intérieurs. L'origine $A$ et le pas $a$ relient les points détectés aux coordonnées métriques du damier.}{fig:damier}
+
+La procédure comporte trois étapes. D'abord, des photographies du damier sont acquises à différentes positions, distances et inclinaisons, afin de couvrir le champ de la caméra. Ensuite, les coins sont détectés et mis en correspondance avec les points métriques de la mire. Enfin, la méthode de Zhang fournit une initialisation de $K$, puis un ajustement non linéaire affine les paramètres intrinsèques, la distorsion et les poses des vues. Le développement des homographies et des contraintes de Zhang est reporté en annexe~\ref{ann:calibration} ; l'implémentation s'appuie sur OpenCV\cite{zhang,opencvcal}.
+
+Les 26 vues de calibration sont acquises à $1920\times1080$ pixels. L'erreur globale de reprojection renvoyée par la procédure est de $0{,}2783$ pixel RMS. Elle mesure l'écart entre les coins détectés et les projections calculées par le modèle ajusté. Le RMS est la racine de la moyenne des erreurs au carré : il résume l'amplitude quadratique des écarts, dans la même unité que les mesures. La matrice et la distorsion conservées sont
+\begin{equation}
+ K_r=\begin{bmatrix}1409{,}2724&0&993{,}8524\\0&1412{,}0913&525{,}0369\\0&0&1\end{bmatrix},\qquad
+ d=\begin{bmatrix}0{,}02583\\-0{,}17809\\-0{,}000215\\-0{,}001455\\0{,}11312\end{bmatrix}.
+\end{equation}
+Les coefficients de $d$ sont ordonnés en trois termes radiaux et deux termes tangentiels selon la convention détaillée en annexe. Le logiciel les stocke dans l'ordre $(k_1,k_2,p_1,p_2,k_3)$.
+
+La caméra réelle conserve son champ de vision natif ; une réduction numérique de l'image diminue le coût de traitement. Les quatre coins sont ensuite rectifiés par la calibration et exprimés dans une grille de référence $1280\times720$. Sans recadrage, le changement d'échelle est $K_s=\operatorname{diag}(2/3,2/3,1)K_r$. Cette opération permet de comparer les observations à une référence identique en simulation et sur le robot.
+
+\subsection{Rôle de l'estimation de pose dans la vérification optique}
+Pour reproduire une photographie dans la simulation, il faut connaître la position et l'orientation de la caméra par rapport au marqueur. La méthode PnP, pour \emph{Perspective-n-Point}, retrouve cette transformation à partir de points 3D connus et de leurs positions 2D. Le carré ArUco de côté 10 cm fournit les quatre correspondances nécessaires ; la calibration convertit les pixels en directions optiques. La pose complète est obtenue avec OpenCV, puis convertie vers les axes de Gazebo\cite{opencvpnp}. PnP sert ici à placer la caméra de comparaison ; il n'est pas une seconde méthode de pilotage du robot.
+
+\section{Validation expérimentale de la représentation optique}
+\subsection{Reproduction des observations réelles dans Gazebo}
+La soirée  a permis de constituer une série de 26 photographies ArUco. La caméra est installée sur un support et les vues couvrent plusieurs cadrages et orientations. Chaque photographie conserve ses quatre coins et une pose PnP complète. La caméra Gazebo est ensuite placée à cette pose et produit une nouvelle image. Les coins du rendu sont redétectés dans cette image.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Latex]
+ \node[bloc] (photo) at (0,0) {Photographie réelle};
+ \node[bloc] (cal) at (4.4,0) {Calibration\\$K,d$ et carré 10 cm};
+ \node[bloc] (coins) at (0,-1.6) {Quatre coins\\détectés};
+ \node[bloc] (pnp) at (4.4,-1.6) {Pose PnP\\$R,t$};
+ \node[bloc] (gaz) at (8.8,-1.6) {Placement caméra\\dans Gazebo};
+ \node[bloc] (real) at (0,-3.3) {Coins réels\\rectifiés};
+ \node[bloc] (rendu) at (8.8,-3.3) {Rendu puis détection\\des coins simulés};
+ \node[bloc,text width=43mm] (err) at (4.4,-4.8) {Même repère pixel\\écarts des 104 coins};
+ \draw[fleche](photo)--(coins);\draw[fleche](coins)--(pnp);\draw[fleche](cal)--(pnp);\draw[fleche](pnp)--(gaz);\draw[fleche](gaz)--(rendu);\draw[fleche](coins)--(real);\draw[fleche](real.south)|-(err.west);\draw[fleche](rendu.south)|-(err.east);
+\end{tikzpicture}
+\caption{Chaîne de comparaison : chaque pose estimée entraîne un placement et un rendu, puis une nouvelle mesure dans l'image simulée.}\label{fig:validationmethode}
+\end{figure}
+
+La photographie réelle possède une distorsion, tandis que le rendu emploie un modèle pinhole. Les coins réels sont donc rectifiés avec $K_r,d$. Les intrinsèques natives du rendu sont lues dans \texttt{camera\_info}, puis les coins Gazebo sont exprimés dans le même $K_r$. Les images nouvelles sont attendues après le déplacement de la caméra pour associer chaque capture à sa bonne pose.
+
+\fig{validation_quatre_images.jpg}{.98}{Quatre exemples de correspondance, avec les coins détectés superposés. Les recadrages identiques rendent les contours lisibles ; les calculs utilisent les pixels à la résolution $1920\times1080$. Les statistiques portent sur les 26 photographies.}{fig:validationimages}
+
+\subsection{Correspondance des coins et interprétation des erreurs}
+Pour une photographie $j$ et un coin $i$, on définit
+\begin{equation}
+ e_{ji}=\sqrt{(u_{ji}^{G}-u_{ji}^{R})^2+(v_{ji}^{G}-v_{ji}^{R})^2},\qquad
+ E_{\mathrm{RMS}}=\sqrt{\frac1{104}\sum_{j=1}^{26}\sum_{i=0}^3e_{ji}^2}.
+\end{equation}
+Le RMS porte sur les distances euclidiennes des coins. Les résultats, calculés sans retirer de photographie, sont résumés ci-dessous.
+\begin{table}[htbp]\centering
+\caption{Correspondance réel rectifié--Gazebo sur 26 photographies.}
+\begin{tabular}{lr}\toprule
+Grandeur & Résultat\\\midrule
+Photographies comparées & 26 / 26\\
+Coins comparés & 104\\
+RMS global & $0{,}925$ px\\
+Médiane & $0{,}795$ px\\
+Percentile 95 & $1{,}499$ px\\
+Plus grand écart & $1{,}659$ px\\
+Coins à moins de 2 pixels & 104 / 104\\\bottomrule
+\end{tabular}
+\end{table}
+\fig{validation_erreurs.pdf}{.94}{Écarts par photographie et séparation des résidus de reprojection PnP et de rendu. La concordance reste sous deux pixels pour chacun des 104 coins comparés.}{fig:validationerreurs}
+\fig{validation_correspondance.pdf}{.94}{Correspondance des coordonnées et résidus signés. La proximité de la diagonale met en évidence l'accord des positions dans les deux images.}{fig:validationpixels}
+
+Le sigle RMS, pour \emph{Root Mean Square}, désigne la racine de la moyenne des erreurs au carré. Une erreur de coin est ici une distance euclidienne entre deux positions, exprimée en pixels. Élever ces distances au carré donne davantage de poids aux grands écarts ; la racine ramène le résultat à l'unité pixel. Un faible RMS traduit une bonne correspondance moyenne, tandis que le maximum renseigne sur le cas le moins favorable.
+
+\fig{support_validation.jpeg}{.72}{Dispositif de comparaison : caméra maintenue sur un support fixe et marqueur observé sur le plan de référence.}{fig:montageoptique}
+
+Les poses estimées couvrent des distances normales d'environ $0{,}263$ à $1{,}144$ m. Cette expérience vérifie la cohérence de la chaîne optique, des conversions de repères et du rendu. Puisque PnP estime les poses avec ce même $K$, une validation métrique indépendante repose sur des positions et orientations physiquement mesurées. Cette dépendance est prise en compte dans l'interprétation du résultat.
+
+
+\section{Modélisation du robot et cinématique de commande}
+\subsection{Repères et implantation de la caméra}
+Le repère châssis $\mathcal B$ est centré au milieu de l'essieu moteur. $x_B$ pointe vers l'avant et $y_B$ vers la gauche. Le robot possède deux roues motrices à l'avant et une roue folle à l'arrière. Dans le repère monde de cette campagne, la pose cible de l'essieu est $(X,Y,\theta)=(0,0,0)$.
+\begin{table}[htbp]\centering
+\caption{Mesures confirmées pour le robot étudié.}
+\begin{tabular}{lr}\toprule
+Grandeur & Valeur\\\midrule
+Entraxe des roues motrices $b$ & $0{,}515$ m\\
+Rayon des roues $r$ & $0{,}100$ m\\
+Largeur du plateau, parallèle à l'essieu & $0{,}420$ m\\
+Longueur maximale du plateau & $0{,}450$ m\\
+Face avant par rapport à l'essieu & $+0{,}150$ m\\
+Bord arrière par rapport à l'essieu & $-0{,}300$ m\\
+Centre optique par rapport à l'essieu & $(0{,}170;0;0{,}310)$ m\\
+Dépassement optique au-delà de la face avant & $0{,}020$ m\\\bottomrule
+\end{tabular}
+\end{table}
+La caméra est centrée entre les roues. Le support et le boîtier sont placés derrière son centre optique, dans la direction opposée à la visée. La scène reprend la maquette historique du robot ; les dimensions planaires et la pose optique sont adaptées aux mesures. Les masses, inerties et détails de support restent ceux du modèle de simulation ou de sa représentation géométrique.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=8,>=Latex]
+ \draw[fill=bleu!6] (-.30,-.21) rectangle (.15,.21);
+ \draw[line width=5pt] (0,-.29)--(0,-.23);\draw[line width=5pt] (0,.23)--(0,.29);
+ \draw[dashed] (0,-.2575)--(0,.2575);\draw (-.27,0) circle(.025);
+ \fill (0,0) circle(.008) node[below left]{$A$};\fill[encre] (.17,0) circle(.009) node[above]{$C$};
+ \draw[->] (.17,0)--(.38,0) node[right]{visée};\draw[<->] (0,-.38)--(.17,-.38) node[midway,below,font=\small]{17 cm};
+ \draw[<->] (-.30,-.46)--(.15,-.46) node[midway,below,font=\small]{45 cm};
+ \draw[<->] (-.40,-.2575)--(-.40,.2575) node[midway,left,font=\small]{51,5 cm};
+ \node[font=\small] at (-.17,.28) {roue folle arrière};
+\end{tikzpicture}
+\caption{Vue de dessus : caméra centrée, essieu et décalage longitudinal. La cote de 42 cm concerne le plateau ; l'entraxe est mesuré entre les deux roues.}\label{fig:geometrie}
+\end{figure}
+
+\subsection{Définition de la pose de référence}
+La référence visuelle provient de 30 observations stables, avec une dispersion maximale de $0{,}146$ pixel. La pose PnP du centre optique dans le repère du marqueur est
+\begin{equation}
+ C_M=\begin{bmatrix}0{,}000158\\-0{,}008065\\0{,}273536\end{bmatrix}\ \mathrm m.
+\end{equation}
+Le décalage latéral estimé est donc d'environ $0{,}16$ mm. La capture est associée à la pose d'alignement du châssis ; la rotation relative est attribuée au montage de caméra pour la reproduction. Les angles locaux Gazebo, selon $R_{BG}=R_z(\psi)R_y(\vartheta)R_x(\varphi)$, sont
+\begin{equation}
+ (\varphi,\vartheta,\psi)=(+1{,}280^\circ,-9{,}572^\circ,-1{,}179^\circ).
+\end{equation}
+Le signe négatif du tangage Gazebo correspond ici à une visée vers le haut. La hauteur caméra mesurée de 31 cm et l'écart vertical PnP donnent une hauteur reconstruite du centre du marqueur de $31{,}807$ cm. Cette dernière valeur est inférée de la pose, tandis que la hauteur caméra est une mesure fournie.
+
+La projection numérique de cette pose reproduit la capture avec $0{,}737$ pixel RMS sur la grille $1280\times720$. La vérification sur le rendu Gazebo placé à la cible donne un plus grand écart de $2{,}07$ pixels par rapport aux coins capturés. La référence d'apprentissage est la projection géométrique ajustée à cette nouvelle capture.
+
+
+\subsection{Cinématique différentielle et rôle du décalage optique}
+Le robot est décrit par la pose de l'essieu $s=(X,Y,\theta)$ : $X,Y$ sont ses coordonnées dans le plan et $\theta$ son cap, positif pour une rotation vers la gauche. Les commandes sont la vitesse longitudinale $v$ et la vitesse angulaire $\omega$, exprimées respectivement en m/s et rad/s. Sans glissement,
+\begin{equation}
+ \dot X=v\cos\theta,\qquad \dot Y=v\sin\theta,\qquad \dot\theta=\omega.
+\end{equation}
+Le point au-dessus d'une variable désigne sa dérivée par rapport au temps. Pour un entraxe $b$ et des vitesses périphériques gauche et droite $u_g,u_d$,
+\begin{equation}
+ u_g=v-\frac b2\omega,\qquad u_d=v+\frac b2\omega,\qquad
+ v=\frac{u_g+u_d}{2},\quad\omega=\frac{u_d-u_g}{b}.
+\end{equation}
+La caméra n'est pas au centre de l'essieu. Avec un décalage longitudinal $d_c=0{,}17$ m, son centre optique a pour position
+\begin{equation}
+ p_C=\begin{bmatrix}X\\Y\end{bmatrix}
+ +d_c\begin{bmatrix}\cos\theta\\\sin\theta\end{bmatrix}.
+\end{equation}
+Une rotation sur place déplace donc la caméra le long d'un arc, même si l'essieu ne translate pas. Le calcul de projection et la correction utilisent ce décalage.
+
+Les écarts d'angle doivent être ramenés à un intervalle continu autour de zéro. La fonction utilisée dans le code est
+\begin{equation}
+ \operatorname{wrap}(\alpha)=\operatorname{atan2}(\sin\alpha,\cos\alpha)\in[-\pi,\pi].
+\end{equation}
+La fonction $\operatorname{atan2}(y,x)$ retourne l'angle orienté du vecteur $(x,y)$ en tenant compte de son quadrant. Par exemple, les caps $179^\circ$ et $-179^\circ$ ne sont séparés que de $2^\circ$ après cette réduction, et non de $358^\circ$. Tous les calculs du contrôleur utilisent les radians.
+
+\section{Apprentissage et correction de la commande visuelle}
+\subsection{Construction des trajectoires de démonstration}
+L'apprentissage est supervisé : un professeur numérique associe une observation à une commande $(v^\star,\omega^\star)$. Les astérisques désignent ici la commande de référence, pas une multiplication. Les trajectoires préparent l'orientation finale avant d'arriver à la station. Une courbe de Bézier cubique s'écrit
+\begin{equation}
+ B(\tau)=(1-\tau)^3P_0+3(1-\tau)^2\tau P_1+3(1-\tau)\tau^2P_2+\tau^3P_3,\quad\tau\in[0,1],
+\end{equation}
+où les quatre $P_i$ sont les points de contrôle. Les tangentes extrêmes sont $B'(0)=3(P_1-P_0)$ et $B'(1)=3(P_3-P_2)$ ; placer les deux derniers points sur l'axe final impose la direction d'arrivée.
+\fig{bezier_tangente.pdf}{.78}{Construction d'une trajectoire cubique : les points de contrôle organisent la courbure et l'orientation à l'arrivée.}{fig:bezier}
+
+La courbure $\kappa$ décrit la variation du cap par unité de longueur. La relation $\omega=v\kappa$ transforme le suivi du chemin en commandes différentielles. Le professeur recalcule la référence à partir de l'état courant, respecte $0\le v\le0{,}25$ m/s et $|\omega|\le0{,}20$ rad/s, et n'autorise pas le recul. Les démonstrations numériques couvrent les deux côtés de la station ; aucune réflexion des données n'est appliquée.
+
+Les vitesses de roue passent par une rampe coordonnée pour limiter leur variation. En cas d'inversion d'une roue, sa consigne passe d'abord par zéro, tandis que l'autre conserve sa propre cible. Ce traitement permet de corriger le cap sans annuler inutilement les deux commandes.
+
+\subsection{Mesures visuelles et mémoire du mouvement}
+La mesure visuelle contient les quatre coins rectifiés et normalisés $p_i=(u_i/W,v_i/H)$. Les coins cibles sont $g_i$. Avec $s_x,s_y$ les étendues du carré cible, les huit composantes visuelles sont
+\begin{equation}
+ z_{2i:2i+2}=\frac{p_i-g_i}{\max((s_x,s_y),0{,}01)}.
+\end{equation}
+Dix couples de vitesses passées complètent l'observation :
+\begin{equation}
+ z=\left[\operatorname{vec}(p-g),\ \frac{\hat v_k}{0{,}30},\frac{\hat\omega_k}{0{,}30},\ldots,
+ \frac{\hat v_{k-9}}{0{,}30},\frac{\hat\omega_{k-9}}{0{,}30}\right]\in\R^{28},
+\end{equation}
+où la première partie est normalisée comme ci-dessus. Les valeurs les plus récentes sont placées en premier dans les entrées du réseau.
+
+Dans les démonstrations numériques, l'historique contient les vitesses exécutées après la rampe cinématique. Dans Gazebo, il contient les vitesses calculées depuis les angles mesurés des joints :
+\begin{equation}
+ \hat u_i=\frac{r\,[\phi_i(t_k)-\phi_i(t_{k-1})]}{t_k-t_{k-1}},\quad
+ \hat v=\frac{\hat u_g+\hat u_d}{2},\quad
+ \hat\omega=\frac{\hat u_d-\hat u_g}{b}.
+\end{equation}
+Le pas nominal de décision est de $0{,}10$ s. Le calcul des vitesses utilise l'intervalle effectivement mesuré, ce qui conserve le sens du retour lorsque la cadence de réception varie.
+
+
+\subsection{Architecture du réseau et calcul des sorties}
+À partir des 28 valeurs, le programme calcule 15 caractéristiques supplémentaires : moyennes des coins, taille apparente, asymétrie et grandeurs géométriques dérivées des rayons calibrés. L'entrée interne possède donc 43 composantes. Ces caractéristiques sont calculées depuis les coins et la calibration ; la pose monde de Gazebo reste réservée au professeur et à l'évaluation.
+
+Les paramètres de normalisation du réseau d'initialisation sont conservés ; les valeurs centrées et réduites sont bornées entre $-12$ et $+12$. Le réseau est
+\begin{equation}
+ 43\longrightarrow128\longrightarrow128\longrightarrow64\longrightarrow6,
+\end{equation}
+avec des activations $\tanh$ entre les couches. Pour chaque couche cachée,
+\begin{equation}
+ h^{(l+1)}=\tanh(W_lh^{(l)}+b_l).
+\end{equation}
+La couche finale conserve six composantes, mais trois scores seulement sont actifs : arrêt, rotation et avance. Le score historique du recul n'intervient pas dans le choix. Si $o$ désigne les sorties brutes,
+\begin{equation}
+ m=\arg\max(o_0,o_1,o_3),\qquad
+ v=\begin{cases}0{,}25\,\sigma(o_4)&m=\text{avance},\\0&\text{sinon},\end{cases}
+\end{equation}
+\begin{equation}
+ \omega=\begin{cases}\operatorname{clip}(0{,}20o_5,-0{,}20,0{,}20)&m\ne\text{arrêt},\\0&m=\text{arrêt}.\end{cases}
+\end{equation}
+La fonction $\sigma(x)=1/(1+e^{-x})$ est la sigmoïde. La fonction $\operatorname{clip}(x,a,b)=\min(\max(x,a),b)$ borne $x$ entre $a$ et $b$. L'avance est donc non négative par construction ; elle ne résulte pas d'un simple écrêtage d'un ancien réseau autorisant le recul.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=9mm]
+ \node[bloc] (image) {Quatre coins\\rectifiés};\node[bloc,right=of image] (f) {28 observations\\43 caractéristiques};\node[bloc,right=of f] (n) {MLP\\$128,128,64$};
+ \node[bloc,below=of image] (hist) {Dix retours\\des roues};\node[bloc,below=of n] (out) {Manœuvre\\$v,\omega$};\node[bloc,below=of f] (sup) {Géométrie visuelle\\et propagation};
+ \node[bloc,below=of sup] (sel) {Sélection commande\\puis rampe};\node[bloc,right=of sel] (roues) {Gazebo\\mesures des joints};
+ \draw[fleche](image)--(f);\draw[fleche](hist.east)--++(4mm,0)|-([yshift=-2mm]f.west);\draw[fleche](f)--(n);\draw[fleche](n)--(out);\draw[fleche](f.south)--(sup.north);\draw[fleche](out.west)--++(-4mm,0)|-([xshift=8mm]sel.north)--(sel.north);\draw[fleche](sup)--(sel);\draw[fleche](sel)--(roues);\draw[fleche](roues.south)--++(0,-6mm)-|([xshift=-5mm]hist.west)--(hist.west);
+\end{tikzpicture}
+\caption{Architecture de la chaîne retenue. Les quatre coins et les mesures des roues alimentent la commande ; la branche de supervision est calculée à partir de ces mêmes observations.}\label{fig:architecture}
+\end{figure}
+
+\subsection{Constitution des démonstrations et apprentissage supervisé}
+La campagne de génération comprend 768 départs indépendants des deux côtés, sans réflexion des données ni symétrie d'inférence. La distance longitudinale est comprise entre 1 et $2{,}556$ m et l'angle de position est limité à $\pm30^\circ$. Le professeur atteint 768 cibles sur 768 sans perte de projection. Les démonstrations et les ancrages proches de la cible donnent 81\,607 observations.
+
+Le réseau est réentraîné à partir d'un état antérieur de même architecture. Les groupes de départ et d'ancrage restent entiers dans la séparation apprentissage--validation. Une démonstration associe une observation à la commande calculée par le professeur. Pour la classe experte $m^\star$ et les commandes cibles $(v^\star,\omega^\star)$, la perte est
+\begin{equation}
+ \mathcal L=\operatorname{CE}(o_{\{0,1,3\}},m^\star)
+ +3\,\mathbb E_{m^\star=\mathrm{avance}}\!\left[\left(\frac{0{,}25\sigma(o_4)-v^\star}{0{,}25}\right)^2\right]
+ +6\,\mathbb E\!\left[\left(\frac{0{,}20o_5-\omega^\star}{0{,}20}\right)^2\right].
+\end{equation}
+La fonction $\operatorname{CE}$ est l’entropie croisée pour les trois manœuvres ; $\mathbb E$ représente la moyenne sur les exemples du lot. AdamW utilise un taux de $2{,}5\times10^{-4}$, une décroissance de poids de $10^{-6}$ et une norme de gradient bornée à 2. L'entraînement dure 100 époques ; le meilleur état de validation est conservé. L'erreur absolue moyenne sur les exemples de validation vaut $0{,}00163$ m/s pour $v$ et $0{,}00246$ rad/s pour $\omega$. La parité entre les inférences PyTorch et NumPy est vérifiée à environ $10^{-7}$.
+
+Le modèle retenu est \texttt{avance25\_arret20\_v2}. Aucun réseau résiduel supplémentaire n'appartient à la chaîne publiée.
+\fig{apprentissage_retenu.pdf}{.96}{Évolution de la perte et des erreurs de validation pendant les 100 époques du réseau retenu.}{fig:apprentissage}
+\src{codes/generer.py ; codes/entrainer_sans_recul.py ; codes/politique.py}
+
+\subsection{Correction géométrique et conservation du champ de vision}
+La chaîne complète compare la commande du réseau à une référence géométrique issue des coins. Cette branche reproduit la logique du professeur avec une pose visuelle, sans lecture de la pose monde pour commander le robot.
+
+À grande distance, une petite fluctuation des coins peut perturber l'orientation estimée. On prédit donc d'abord la pose par la cinématique et le dernier retour des roues. Un ajustement des huit coordonnées image affine ensuite la pose, avec une régularisation du cap vers cette prédiction :
+\begin{equation}
+ \hat s_k=\arg\min_s\left\{\sum_{j=1}^{8}\rho\big([\Pi(s)-p]_j\big)
+ +\rho\left(\frac{\wrap(\theta-\theta_k^-)}{\sigma_\theta}\right)\right\}.
+\end{equation}
+$\Pi$ désigne la projection des quatre coins selon la calibration ; $\rho$ est une pénalité robuste et $\sigma_\theta$ règle le poids du cap prédit. La fonction robuste employée est \texttt{soft\_l1}. Le poids du cap dépend de la hauteur apparente du carré : la prédiction joue un rôle plus important lorsque le marqueur est petit. La translation est ajustée par la projection complète, avec le montage caméra connu.
+
+Dans les dix-huit derniers centimètres, lorsque l'erreur reste inférieure à 400 pixels, la correction utilise les erreurs des quatre coins $e$ et leur jacobienne par rapport aux commandes :
+\begin{equation}
+ J=\begin{bmatrix}\partial e/\partial v&\partial e/\partial\omega\end{bmatrix},\qquad
+ \begin{bmatrix}v_c\\\omega_c\end{bmatrix}=-0{,}8J^+e.
+\end{equation}
+La jacobienne est calculée par différences finies sur la projection complète et $J^+$ est sa pseudo-inverse. L'avance est bornée entre 0 et $0{,}12$ m/s dans cette correction et la rotation entre $-0{,}20$ et $+0{,}20$ rad/s. Le minimum positif nominal de finition est $0{,}02$ m/s. Les modifications de finition sont géométriques ; elles ne changent pas les poids du réseau.
+
+La transition vers ce servo ne doit pas provoquer de hausse brusque de l'avance : sa proposition est bornée par la vitesse d'approche cubique. Un freinage anticipé tient aussi compte de la distance longitudinale restante $D$. Avec une décélération de référence $a_d=0{,}08$ m/s$^2$, un horizon de réaction choisi $\tau=0{,}20$ s et une marge $d_m=0{,}008$ m, on impose
+\begin{equation}
+ v\tau+\frac{v^2}{2a_d}\leq\max(D-d_m,0),\qquad
+ v_b=\sqrt{(a_d\tau)^2+2a_d\max(D-d_m,0)}-a_d\tau.
+\end{equation}
+Dans les 30 derniers centimètres, la vitesse demandée ne dépasse pas $v_b$. Cette borne est appliquée après le minimum nominal ; elle garde la priorité sur celui-ci. La rampe est calculée avec la durée réellement écoulée entre deux décisions, afin qu'une interruption du calcul ne prolonge pas artificiellement le freinage. La vitesse maximale de croisière reste $0{,}25$ m/s. L'anticipation réduit la distance parcourue pendant la diminution de la consigne, au lieu d'attendre le franchissement du seuil pour commencer à freiner.
+
+Une protection de visibilité ralentit et réoriente le robot avant que le carré sorte de l'image. Si $l$ et $r$ sont ses coordonnées horizontales extrêmes normalisées,
+\begin{equation}
+ q_l=\operatorname{clip}\!\left(\frac{0{,}22-l}{0{,}12},0,1\right),\quad
+ q_r=\operatorname{clip}\!\left(\frac{r-0{,}78}{0{,}12},0,1\right),\quad q=\max(q_l,q_r),
+\end{equation}
+\begin{equation}
+ v\leftarrow(1-q)v,\qquad \omega\leftarrow(1-q)\omega+0{,}20(q_l-q_r).
+\end{equation}
+Ce freinage intervient après les minimums de vitesse : une marge insuffisante peut donc annuler l'avance. Les rotations sur place restent possibles.
+
+La référence géométrique remplace la sortie neuronale si leur écart dépasse $0{,}006$ m/s ou $0{,}008$ rad/s, si l'erreur maximale est inférieure à 30 pixels, ou si la marge horizontale descend sous 18\,\%. Les valeurs \emph{réseau}, \emph{corrigé}, \emph{envoyé} et \emph{encodeurs} sont distinctes et enregistrées. Le résultat concerne cette chaîne complète, pas le réseau seul.
+
+La détection est effectuée avec OpenCV 4.10.0 sur une image réduite, puis les coins sont raffinés. L'acquisition conserve la dernière image disponible et le calcul est séparé de l'affichage. PnP intervient dans la validation optique décrite précédemment, mais n'est pas un relais de pilotage dans cette méthode.
+
+
+\section{Évaluation de la commande et passage au robot}
+\subsection{Comparaison du réseau seul et de la chaîne corrigée}
+Le test numérique compare deux configurations des mêmes poids : la sortie neuronale seule et cette sortie associée à la correction géométrique. Les 200 positions initiales, la cinématique, les limites et le seuil de 20 pixels sont identiques ; aucun départ n'est supprimé après observation du résultat. Le domaine est défini par une distance longitudinale de 1 à $2{,}556$ m et un angle de position compris entre $-30^\circ$ et $+30^\circ$ par rapport à la normale à la station.
+
+\begin{table}[htbp]\centering\caption{Résultats sur les mêmes 200 départs numériques.}
+\begin{tabular}{lrr}\toprule Configuration & Arrivées & Départs évalués\\\midrule
+Réseau seul & 119 & 200\\
+Réseau et correction géométrique & 200 & 200\\\bottomrule\end{tabular}\end{table}
+\fig{comparaison_commande.pdf}{.88}{Résultats en boucle fermée avec les mêmes poids et les mêmes départs. Le résultat de la chaîne corrigée comprend la contribution de la branche géométrique.}{fig:comparaison}
+L'apprentissage fournit une commande de base, mais la régression des vitesses ne suffit pas à garantir le comportement en boucle fermée. La correction réduit les blocages et protège le champ de vision. Les 200 arrivées obtenues concernent le domaine testé et la cinématique numérique ; elles ne constituent pas une garantie sur toute position ni un taux de réussite matérielle.
+
+\subsection{Vérification sur les images et la dynamique de Gazebo}
+La validation Gazebo utilise de nouvelles détections ArUco sur les images rendues. Le retour de mouvement provient des angles mesurés des roues simulées ; la pose monde n'est utilisée que pour tracer et évaluer le trajet. Les poids, le montage optique et les fonctions de commande sont identiques à ceux préparés pour le robot.
+
+\fig{montage_gazebo_camera.jpg}{.98}{À gauche, configuration du robot et de la station dans Gazebo ; à droite, image de la caméra embarquée de cette même configuration.}{fig:montagegazebo}
+
+Deux cas vérifiés, situés de part et d'autre de la station, atteignent la référence avec des erreurs finales de $16{,}28$ et $17{,}57$ pixels. Les temps d'arrivée sont respectivement de $20{,}30$ et $22{,}45$ secondes simulées. L'arrivée en simulation requiert cinq images successives sous le seuil et des vitesses mesurées faibles. Le contrôle réel confirme l'arrêt sur trois images distinctes. Les traces permettent de comparer les commandes demandées au mouvement mesuré.
+Quatre départs supplémentaires, tirés indépendamment de ces deux exemples, atteignent également la référence. Ces quatre approches durent entre $13{,}05$ et $28{,}05$ secondes simulées. Les six essais terminés avec la version retenue satisfont le critère d'arrivée, sans retrait de départ après observation du résultat.
+\fig{convergence_retenue.pdf}{.96}{Erreur des coins, commandes envoyées et vitesses reconstruites des roues sur les deux vérifications Gazebo. La ligne pointillée indique le seuil de 20 pixels.}{fig:convergence}
+
+\subsection{Interface de commande et mesures du robot réel}
+La caméra et l'Arduino sont raccordés au PC par USB. Les quatre coins rectifiés et dix couples $(\hat v,\hat\omega)$ mesurés alimentent les 28 entrées externes. Le programme distingue la sortie brute du réseau, la sortie corrigée, la commande transmise et le retour des encodeurs. Une commande corrigée plus faible que la proposition du réseau n'est donc pas assimilée à une erreur de transmission.
+
+Pour des incréments signés $\Delta n_g,\Delta n_d$ mesurés pendant une durée réelle $\Delta t$, les vitesses périphériques sont
+\begin{equation}
+ \hat u_i=\frac{2\pi r_i\Delta n_i}{N_i\Delta t},\quad i\in\{g,d\},
+\end{equation}
+où $r_i$ est le rayon de roue et $N_i$ le nombre de comptes par tour. Le firmware utilise 8\,400 comptes par tour et un rayon de $0{,}10$ m. Les relations différentielles donnent ensuite $\hat v,\hat\omega$. Chaque mesure est ajoutée une seule fois à l'historique : les consignes ne remplacent pas les retours mesurés.
+
+L'acquisition d'encodeurs et la décision visuelle fonctionnent à environ 10 Hz ; la liaison série entretient la consigne à 20 Hz. Le calcul d'image est séparé de l'affichage et conserve l'observation récente pour limiter les retards. L'Arduino assure localement le suivi des vitesses des roues.
+\fig{entrees_robot_reel.pdf}{.97}{Boucle réelle : perception des quatre coins, décision, suivi des roues et retour des vitesses mesurées dans le contexte du réseau.}{fig:entreesreelles}
+
+\subsection{Essai expérimental d'approche et d'arrêt}\label{sec:essaisreels}
+Les essais supervisés sur le robot ont permis d'atteindre la pose visuelle attendue. La photographie suivante présente l'implantation de la caméra et du marqueur dans le dispositif de recharge. Elle situe les éléments qui interviennent dans l'expérience, sans remplacer les mesures enregistrées.
+\fig{robot_reel.jpeg}{.52}{Configuration expérimentale du robot, de sa caméra et du marqueur de la station.}{fig:robotreel}
+
+Un journal de mise au point des mêmes poids contient une arrivée confirmée dont la première erreur maximale enregistrée dans l'état d'arrivée est de $14{,}41$ pixels. Une image caméra acquise au voisinage de cet instant est présentée ci-dessous. L'essai a précédé le dernier réglage de vitesse de finition ; les dernières modifications de correction ont été vérifiées séparément en simulation. Le succès de cet essai est un résultat fonctionnel, sans en déduire un taux global de réussite réelle.
+\fig{camera_essai_reel.jpg}{.83}{Observation réelle pendant l'arrivée : les coins détectés sont superposés en vert et la référence visuelle en magenta.}{fig:camerareelle}
+
+\section{Perspectives d'amélioration}
+L'optimisation des vitesses doit réduire le temps d'approche sans provoquer de perte du marqueur ni reporter une rotation importante en fin de trajet. Elle demande de relier le profil de commande aux accélérations réalisables, aux délais de mesure et au comportement des moteurs à faible vitesse. Une comparaison des consignes et des retours encodeurs permet de quantifier ces limites.
+
+Le profil de vitesse doit également être dimensionné avec la capacité de calcul du PC. La fréquence nominale de la caméra ne suffit pas : une image doit être acquise, transférée, traitée pour détecter et rectifier les coins, puis utilisée par le réseau et le correcteur avant que la commande soit transmise aux moteurs. Le robot continue à se déplacer pendant ce délai. Une augmentation de la latence peut donc faire sortir le marqueur du champ avant que la correction suivante soit disponible, même si la commande était pertinente pour l'image précédente.
+
+L'optimisation doit mesurer ce délai de bout en bout et sa variabilité, à partir des horodatages d'acquisition et d'application. Le choix des vitesses d'avance et de rotation doit tenir compte des délais élevés observés, de l'âge de l'image utilisée et de la marge du marqueur par rapport aux bords, plutôt que du seul temps moyen de calcul. Un PC plus lent, ou temporairement chargé, doit conduire à un profil compatible avec sa capacité de réaction ; lorsque le traitement est plus rapide, cette marge peut permettre une approche plus soutenue. Il s'agit d'adapter le mouvement au traitement effectivement obtenu, et pas uniquement aux performances annoncées du matériel.
+
+Les leviers de calcul comprennent l'acquisition indépendante de l'affichage, la conservation de la dernière image disponible au lieu d'une file accumulée, la réduction des copies mémoire et l'ajustement de la résolution de détection. Chaque gain doit être comparé à la précision des coins conservée. L'objectif conjoint est de réduire le temps de docking et de maintenir le marqueur visible pendant les délais de perception et de commande.
+
+La correction géométrique constitue un second axe d'amélioration. Ses seuils de déclenchement, sa transition avec le réseau et son gain terminal peuvent être optimisés sur des départs plus nombreux. L'objectif est d'obtenir une commande continue, de diminuer les interventions correctives inutiles et de conserver l'alignement final. L'enrichissement des démonstrations avec les situations effectivement rencontrées sur le robot pourra ensuite réduire l'écart entre le comportement appris et celui de la chaîne corrigée.
+
+\begin{thebibliography}{9}
+\bibitem{zhang} Z. Zhang, \textit{A Flexible New Technique for Camera Calibration}, IEEE Transactions on Pattern Analysis and Machine Intelligence, 22(11), 1330--1334, 2000. Développement des homographies et des contraintes intrinsèques : \url{https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr98-71.pdf}.
+\bibitem{opencvcal} OpenCV, \textit{Camera Calibration and 3D Reconstruction}, documentation de \texttt{calibrateCamera\allowbreak Extended}, \texttt{projectPoints} et \texttt{undistortPoints}. \url{https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html}.
+\bibitem{opencvpnp} OpenCV, \textit{Perspective-n-Point pose computation}, conventions optiques, méthodes itérative et IPPE\_SQUARE. \url{https://docs.opencv.org/4.x/d5/d1f/calib3d_solvePnP.html}.
+\end{thebibliography}

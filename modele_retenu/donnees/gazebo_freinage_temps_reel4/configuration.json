@@ -1,0 +1,62 @@
+{
+  "arguments": {
+    "episodes": 4,
+    "seed": 121313,
+    "modele": "modeles/avance25_arret20_v2/modele_numpy.npz",
+    "mode": "hybride",
+    "tolerance_px": 20.0,
+    "angle_max": 30.0,
+    "distance_min": 1.0,
+    "sortie": "gazebo_freinage_temps_reel4",
+    "indices": "",
+    "timeout": 60.0
+  },
+  "opencv": "4.10.0",
+  "K_natif": [
+    [
+      939.5149574360745,
+      0.0,
+      662.5682626716413
+    ],
+    [
+      0.0,
+      939.5149574360745,
+      350.02462928995067
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "K_compare": [
+    [
+      939.5149574360745,
+      0.0,
+      662.5682626716413
+    ],
+    [
+      0.0,
+      941.3941884358467,
+      350.02462928995067
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "symetrie": false,
+  "source_entrees": "quatre coins rendus rectifies + dix vitesses issues des joints",
+  "pose_monde_entree_controle": false,
+  "sha256_poids": "7672a17c76684223430dddb20fe1e7a325f5842d3d84e0ed1061d05bf2070637",
+  "sha256_sources": {
+    "src/geometrie.py": "4449e9519ccf5d129a5107bbee66eb375c9ae8847b88cd821d4a9dc68c18853a",
+    "src/politique.py": "794463362bbaa936a31c78f967e16a40a9bc62350f9cbe0433fa5ec707fb9812",
+    "src/projection.py": "879c9121508f8b6f1302525bddb5b59b51abf1a978e5a149e31cb37eb2fe9c5e",
+    "src/detection.py": "fe4716ed6a016d0e071ae7f066cd3a0a193fa66872fe3d5fb2014dcca01f0b7e",
+    "simulation/evaluer.py": "106f746d3b9941f68081a00c5c091cdd35820b331584e8fc73b74b77459a05b1",
+    "simulation/robot.world": "8cdb0dcab0abeabab8af21df146e031cb0c8045ec01c8ffd83cf123118c6babd",
+    "simulation/interne.sh": "95e1a177e003a573189972cd8f99c4a69c150fb327688a505661724ca2a9bf91"
+  }
+}

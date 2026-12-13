@@ -1,0 +1,2 @@
+Compiler main.tex avec pdfLaTeX, deux passes. Le chapitre commence directement au numero7.
+Integrer chapitre_retour_station.tex dans la partie retour station du rapport global ; integrer annexes_calibration.tex dans les annexes du rapport global, apres sa commande appendix. Le preambule et les couleurs d origine sont conserves.

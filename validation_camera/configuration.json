@@ -1,0 +1,54 @@
+{
+  "marker_id": 23,
+  "dictionary": "DICT_4X4_100",
+  "marker_side_m": 0.1,
+  "calibration_source": "/home/soufiane/Projects/ArUco_Docking/Calibration_Zhang_7x8_20261209/resultats/calibration_20261209T125928_305424Z/calibration.json",
+  "calibration_sha256": "8ab9f0604cf4878a155bc05502d6fe219caa97f9ff3ebb13eb26dd64bdab13dd",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "frame_marker": "X droite, Y haut, Z sort de la face imprimee",
+  "frame_optical": "X droite, Y bas, Z avant",
+  "pose_imposee": false,
+  "source": "Photos reelles arbitraires ; pose complete estimee par PnP pour chaque photo",
+  "comparaison": "reel rectifie avec P=K contre Gazebo pinhole de meme K",
+  "portee": "coherence PnP/rendu ; pas une validation independante de K sans poses mesurees",
+  "camera": "/dev/v4l/by-id/usb-046d_HD_Pro_Webcam_C920-video-index0",
+  "focus_demande": null,
+  "focus_lu": 0.0,
+  "autofocus_lu": 1.0,
+  "gazebo_projection": {
+    "K": [
+      [
+        1409.2724361541118,
+        0.0,
+        993.852394007462
+      ],
+      [
+        0.0,
+        1412.0912826537701,
+        525.0369439349261
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "distortion": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "image_size": [
+      1920,
+      1080
+    ],
+    "real_rectification": "cv2.undistort(..., newCameraMatrix=K)",
+    "world_marker": "marqueur dans XY, centre origine, face imprimee vers +Z",
+    "camera_placement": "positions mesurees au metre et angles saisis ; aucun PnP"
+  }
+}

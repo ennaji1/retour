@@ -1,8 +1,8 @@
+.venv*/
 __pycache__/
 *.pyc
-*.lock
-.venv/
-solutions/*/donnees/reexecutions/
 *.aux
 *.log
 *.out
+*.toc
+modele_retenu/donnees/reel/

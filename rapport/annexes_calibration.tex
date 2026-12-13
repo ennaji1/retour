@@ -1,0 +1,119 @@
+\chapter{Fondements mathématiques de la calibration et de la pose}\label{ann:calibration}
+Cette annexe détaille l'initialisation planaire de Zhang et l'estimation de pose employées pour construire et vérifier le modèle de caméra. Les procédures expérimentales et les résultats restent présentés dans le chapitre principal.
+\section{Construction de l'homographie \texorpdfstring{$H$}{H}}
+Dans le modèle sans distorsion, la planéité $Z_W=0$ simplifie l'équation~\eqref{eq:projectionprincipale}. Si $r_1,r_2,r_3$ désignent les colonnes de $R_{CW}$,
+\begin{equation}
+ \lambda\widetilde p
+ =K\big(r_1X_W+r_2Y_W+t\big)
+ =H\begin{bmatrix}X_W\\Y_W\\1\end{bmatrix},\qquad
+ H=K[r_1\ r_2\ t].\label{eq:H}
+\end{equation}
+Le développement des coefficients rend cette relation explicite :
+\begin{equation}
+ H=\begin{bmatrix}
+ f_xr_{11}+sr_{21}+c_xr_{31}&f_xr_{12}+sr_{22}+c_xr_{32}&f_xt_x+st_y+c_xt_z\\
+ f_yr_{21}+c_yr_{31}&f_yr_{22}+c_yr_{32}&f_yt_y+c_yt_z\\
+ r_{31}&r_{32}&t_z
+ \end{bmatrix}.
+\end{equation}
+Pour $H=(h_{ij})$, la division homogène donne
+\begin{equation}
+ u=\frac{h_{11}X_W+h_{12}Y_W+h_{13}}{h_{31}X_W+h_{32}Y_W+h_{33}},\quad
+ v=\frac{h_{21}X_W+h_{22}Y_W+h_{23}}{h_{31}X_W+h_{32}Y_W+h_{33}}.
+\end{equation}
+En multipliant par le dénominateur, chaque correspondance fournit deux équations linéaires pour les neuf coefficients de $H$, définis à une échelle près :
+\begin{equation}
+ \begin{bmatrix}
+ X&Y&1&0&0&0&-uX&-uY&-u\\
+ 0&0&0&X&Y&1&-vX&-vY&-v
+ \end{bmatrix}\mathbf h=0,
+ \quad
+ \mathbf h=(h_{11},h_{12},h_{13},h_{21},h_{22},h_{23},h_{31},h_{32},h_{33})^T.
+\end{equation}
+Les points de chaque vue sont empilés dans une matrice. Après normalisation des coordonnées pour améliorer le conditionnement, sa décomposition en valeurs singulières fournit la solution de norme unité associée à la plus petite valeur singulière. Les homographies sont ensuite dénormalisées. La relation~\eqref{eq:H} concerne les pixels idéaux ; la distorsion est intégrée dans l'ajustement décrit plus loin.
+
+\section{Retrouver \texorpdfstring{$K$}{K} à partir des homographies}
+Les deux premières colonnes d'une rotation sont orthogonales et de même norme. Puisque $r_i$ est proportionnel à $K^{-1}h_i$, avec $h_i$ la colonne $i$ de $H$, on obtient
+\begin{equation}
+ h_1^TK^{-T}K^{-1}h_2=0,\qquad
+ h_1^TK^{-T}K^{-1}h_1=h_2^TK^{-T}K^{-1}h_2.
+\end{equation}
+On pose $B=K^{-T}K^{-1}$, matrice symétrique, et
+$\mathbf b=(B_{11},B_{12},B_{22},B_{13},B_{23},B_{33})^T$.
+Pour deux colonnes $i,j$, le produit $h_i^TBh_j$ devient $v_{ij}^T\mathbf b$, où
+\begin{equation}
+ v_{ij}=\begin{bmatrix}
+ h_{1i}h_{1j}\\h_{1i}h_{2j}+h_{2i}h_{1j}\\h_{2i}h_{2j}\\
+ h_{3i}h_{1j}+h_{1i}h_{3j}\\h_{3i}h_{2j}+h_{2i}h_{3j}\\h_{3i}h_{3j}
+ \end{bmatrix},\qquad
+ V_j=\begin{bmatrix}v_{12}^T\\(v_{11}-v_{22})^T\end{bmatrix}.
+\end{equation}
+Chaque vue apporte deux contraintes. Leur empilement donne $V\mathbf b=0$, résolu par décomposition en valeurs singulières. Une fois le signe choisi pour obtenir $B$ définie positive, une factorisation de Cholesky $B=U^TU$, avec $U$ triangulaire supérieure, permet de calculer
+\begin{equation}
+ K_0=U^{-1},\qquad K=\frac{K_0}{(K_0)_{33}}.
+\end{equation}
+L'échelle inconnue est ainsi supprimée. Les poses initiales de la mire sont retrouvées avec
+\begin{align}
+ \lambda&=1/\|K^{-1}h_1\|, &r_1&=\lambda K^{-1}h_1, &r_2&=\lambda K^{-1}h_2,\\
+ r_3&=r_1\times r_2, &t&=\lambda K^{-1}h_3.
+\end{align}
+La matrice approchée $\widetilde R=[r_1\ r_2\ r_3]$ est projetée sur $SO(3)$ : si $\widetilde R=U_R\Sigma V_R^T$, on utilise $R=U_R\operatorname{diag}(1,1,\det(U_RV_R^T))V_R^T$.
+
+Ce développement expose le principe géométrique de Zhang. Le code utilise \texttt{calibrateCamera\allowbreak Extended} d'OpenCV, avec skew nul, pour l'initialisation planaire et l'optimisation des paramètres\cite{opencvcal}.
+
+\section{Distorsion et ajustement final}
+Avec $\rho^2=x^2+y^2$, le modèle à cinq coefficients est
+\begin{align}
+ L(\rho)&=1+k_1\rho^2+k_2\rho^4+k_3\rho^6,\\
+ x_d&=xL(\rho)+2p_1xy+p_2(\rho^2+2x^2),\\
+ y_d&=yL(\rho)+p_1(\rho^2+2y^2)+2p_2xy,\\
+ u&=f_xx_d+c_x,\qquad v=f_yy_d+c_y.
+\end{align}
+Les coefficients $k_i$ décrivent la distorsion radiale ; $p_1,p_2$ la distorsion tangentielle. Les intrinsèques, les coefficients de distorsion et les poses sont ajustés conjointement en minimisant
+\begin{equation}
+ \min_{K,d,\{R_j,t_j\}}\sum_{j=1}^{26}\sum_{i=1}^{56}
+ \left\|p_{ij}-\pi(K,d,R_j,t_j,P_i)\right\|^2.
+\end{equation}
+Le RMS global renvoyé par OpenCV sur ces observations est $0{,}2783$ pixel. La matrice conservée et les coefficients, dans l'ordre $(k_1,k_2,p_1,p_2,k_3)$, sont
+\begin{equation}
+ K_r=\begin{bmatrix}1409{,}2724&0&993{,}8524\\0&1412{,}0913&525{,}0369\\0&0&1\end{bmatrix},
+\end{equation}
+\begin{equation}
+ d=\begin{bmatrix}0{,}02583&-0{,}17809&-0{,}000215&-0{,}001455&0{,}11312\end{bmatrix}^T.
+\end{equation}
+Les quatre coins observés sont détectés directement dans l'image. La calibration permet ensuite de convertir ces pixels en rayons corrigés de la distorsion. Pour la grille de calcul $1280\times720$, le changement de résolution sans recadrage donne
+\begin{equation}
+ K_s=\operatorname{diag}(2/3,2/3,1)K_r
+ =\begin{bmatrix}939{,}5150&0&662{,}5683\\0&941{,}3942&350{,}0246\\0&0&1\end{bmatrix}.
+\end{equation}
+L'appel \texttt{undistortPoints(coins, K\_reel, dist, P=K\_s)} exprime les mêmes directions dans cette grille. La normalisation $(u/W,v/H)$ facilite le traitement des tailles d'image ; les paramètres optiques restent nécessaires pour conserver la même signification géométrique.
+\src{codes/calibrer.py : detect(), calibrate() ; donnees/calibration_originale.json}
+
+\section{Transformation caméra--marqueur}
+\subsection{Correspondances métriques et transformation}
+Une fois $K$ connue, les quatre coins du carré fournissent les correspondances 3D--2D nécessaires à l'estimation de pose. Le marqueur est l'ArUco ID 23 du dictionnaire \texttt{DICT\_4X4\_100}, avec un côté noir de $a=0{,}10$ m. Dans son repère $\mathcal M$, $X_M$ pointe à droite, $Y_M$ vers le haut et $Z_M$ sort de la face imprimée. L'ordre des points est
+\begin{equation}
+ P_0=(-a/2,a/2,0),\quad P_1=(a/2,a/2,0),\quad
+ P_2=(a/2,-a/2,0),\quad P_3=(-a/2,-a/2,0).
+\end{equation}
+PnP recherche la rotation et la translation qui projettent ces points au plus près des coins détectés :
+\begin{equation}
+ (\widehat R_{CM},\widehat t_{CM})=
+ \arg\min_{R,t}\sum_{i=0}^3\|p_i-\pi(K,d,RP_i+t)\|^2.
+\end{equation}
+La taille du carré fixe l'échelle des translations. OpenCV renvoie une rotation sous forme de vecteur de Rodrigues, \texttt{rvec}, et une translation \texttt{tvec}. La relation obtenue est $P_C=R_{CM}P_M+t_{CM}$\cite{opencvpnp}.
+
+Dans le programme, \texttt{solvePnPGeneric} avec \texttt{SOLVEPNP\_IPPE\_SQUARE} examine les solutions planes. Une solution itérative est également calculée, puis \texttt{solvePnPRefineLM} affine les candidats. La sélection conserve une solution dont les profondeurs sont positives, avec la caméra devant la face imprimée, et dont l'erreur de reprojection est minimale. Une faible erreur de reprojection renseigne sur l'accord avec les pixels observés ; la géométrie plane peut conserver des ambiguïtés de pose.
+
+\subsection{Placer la caméra dans le repère de la scène}
+La translation $t_{CM}$ exprime l'origine du marqueur dans le repère optique. Le centre de la caméra dans le repère du marqueur est obtenu en posant $P_C=0$ :
+\begin{equation}
+ C_M=-R_{CM}^Tt_{CM}.
+\end{equation}
+Pour le rendu, la caméra Gazebo utilise les axes avant, gauche et haut. La conversion d'un vecteur de ce repère vers le repère optique est
+\begin{equation}
+ A=\begin{bmatrix}0&-1&0\\0&0&-1\\1&0&0\end{bmatrix},\qquad
+ R_{MG}=R_{CM}^TA.
+\end{equation}
+La position $C_M$ et la rotation $R_{MG}$ permettent de replacer la caméra virtuelle. Les angles d'Euler sont calculés après cette conversion de repères ; les composantes de \texttt{rvec} ne sont pas directement des angles de roulis, tangage et lacet.
+\src{codes/vision_pnp.py : marker_points(), estimate()}
