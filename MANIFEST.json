@@ -12,8 +12,8 @@
     "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
   },
   "README.md": {
-    "octets": 6385,
-    "sha256": "d22d7eb89dda8c2378e66e56b4214c97f6f50008f451ee49756df6f2f61023a3"
+    "octets": 6527,
+    "sha256": "f3c5f3c5112171affae4ae9ffc5ee03f63ec1cf43e98151bd88333a3ae65a3d8"
   },
   "medias/PROVENANCE.json": {
     "octets": 1850,
@@ -299,13 +299,13 @@
     "octets": 774,
     "sha256": "f99ee8fbb6394c821dd5f2c0097854b03df7107fd245ad4edb0e3f911335831d"
   },
-  "rapport/Retour_station.docx": {
-    "octets": 2090179,
-    "sha256": "388f0bcf6103dabcf9e2304018f7296774a54887f8d2bdab4a4ece24fee72a09"
-  },
   "rapport/Retour_station.pdf": {
     "octets": 837054,
     "sha256": "1cb5f2adae332ef94133f67edaa697d7f3ad8406fb00d528292f1041ba096638"
+  },
+  "rapport/Retour_station_final.docx": {
+    "octets": 680175,
+    "sha256": "dda8c1619d7d14394ca35427576358fc4dc7683b26d2b79112827aeb8ce222d5"
   },
   "validation_camera/calibration.yaml": {
     "octets": 421,
