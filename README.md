@@ -8,7 +8,7 @@ Une seule méthode est retenue : un réseau d’imitation propose `(v, ω)` à p
 - [Modèle et programmes](modele_retenu/)
 - [Validation de la caméra](validation_camera/)
 
-Le dossier du rapport contient uniquement les versions PDF et Word du même chapitre. Les équations sont conservées au format Word. Les calculs détaillés de calibration sont regroupés en annexe.
+Le dossier du rapport contient uniquement les versions PDF et Word du même chapitre. Les équations sont conservées au format Word. Dix graphiques de performance sont modifiables dans Word, avec leurs données intégrées ; les autres schémas utilisent des figures vectorielles et des images de remplacement haute définition. Les calculs détaillés de calibration sont regroupés en annexe.
 
 ## Configuration sélectionnée
 
